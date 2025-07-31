@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      // Don't bundle these modules on the client
+      config.externals.push('bufferutil', 'utf-8-validate');
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
