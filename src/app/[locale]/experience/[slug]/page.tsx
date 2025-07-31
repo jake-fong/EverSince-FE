@@ -36,13 +36,20 @@ export async function generateStaticParams() {
   try {
     const response = await fetch(apiUrl);
     const { data } = await response.json();
-    return data.map((exp:  { slug: string; locale: string  }) => ({
-      slug: exp.slug,
-      locale: exp.locale,
-    }));
+
+    // Add a check to ensure 'data' is an array before mapping
+    if (Array.isArray(data)) {
+      return data.map((exp: { slug: string; locale: string }) => ({
+        slug: exp.slug,
+        locale: exp.locale,
+      }));
+    }
+
+    // If data is null or not an array, return an empty array
+    return [];
   } catch (error) {
     console.error("Error fetching slugs for static generation:", error);
-    return [];
+    return []; // Return empty array on error to prevent build failure
   }
 }
 
