@@ -1,0 +1,133 @@
+{
+  "homepage": {
+    "current_experiences_title": "當前體驗",
+    "upcoming_experiences_title": "Upcoming Experiences",
+    "past_experiences_title": "Past Experiences"
+  },
+
+  "banner_load_error": "無法加載橫幅。",
+
+  "navigation": {
+    "experience": "所有體驗",
+    "sweepstakes": "所有抽獎",
+    "categories": "所有類別",
+    "locations": "所有地點",
+    "account": "Account",
+    "login": "Login",
+    "logout": "Logout"
+  },
+
+  "login_page": {
+    "title": "歡迎回來！",
+    "subtitle": "登入您的帳戶",
+    "email_label": "電子郵件地址",
+    "password_label": "密碼",
+    "forgot_password": "忘記密碼？",
+    "submit_button": "登入",
+    "logging_in_button": "正在登入...",
+    "no_account_prompt": "還沒有帳戶？",
+    "sign_up_link": "註冊",
+    "error_email_required": "電子郵件是必填的",
+    "error_email_password_required": "電子郵件和密碼是必填的。",
+    "error_account_not_confirmed": "您的帳戶尚未確認。請檢查您的電子郵件。",
+    "error_login_failed": "登入失敗。請檢查您的憑據。",
+    "error_unexpected": "發生了意外錯誤。",
+    "tab_magic_link": "使用 Magic 登入",
+    "tab_password": "使用密碼登入",
+    "magic_submit_button": "發送 Magic 連結",
+    "magic_sending_button": "正在發送連結...",
+    "magic_sending_link": "正在向您的電子郵件發送 Magic 連結...",
+    "magic_link_sent_success": "Magic 連結已發送！請檢查您的電子郵件以完成登入。",
+    "magic_verifying_token": "正在驗證令牌...",
+    "error_email_required_magic": "Magic 連結需要電子郵件地址。",
+    "error_magic_link_failed": "發送 Magic 連結失敗。請重試。",
+    "error_magic_login_failed_strapi": "Magic 連結登入伺服器失敗。請重試。"
+  },
+
+  "register_page": {
+    "title": "建立您的帳戶",
+    "subtitle": "立即加入我們！",
+    "email_label": "電子郵件地址",
+    "password_label": "密碼",
+    "confirm_password_label": "確認密碼",
+    "submit_button": "註冊",
+    "registering_button": "正在註冊...",
+    "already_account_prompt": "已經有帳戶了？",
+    "login_link": "在這裡登入",
+    "error_all_fields_required": "所有欄位都是必填的。",
+    "error_password_length": "密碼長度至少為6個字符。",
+    "error_passwords_match": "密碼不匹配。",
+    "error_invalid_email": "無效的電子郵件地址。",
+    "error_registration_failed": "註冊失敗。請重試。",
+    "success_message": "註冊成功！正在跳轉到登入頁面...",
+    "success_email_confirmation": "註冊成功！請檢查您的電子郵件以確認您的帳戶。",
+    "error_unexpected": "發生了意外錯誤。"
+  },
+
+  "emailConfirmationPage": {
+    "loadingMessage": "正在確認您的電子郵件...",
+    "successTitle": "電子郵件已確認！",
+    "successMessage": "您的電子郵件已成功確認！您現在可以登入。",
+    "errorTitle": "確認失敗",
+    "errorMessageMissingToken": "確認令牌缺失。請確保您點擊了正確的連結。",
+    "errorMessageFailedConfirmation": "無法確認您的電子郵件。該連結可能無效或已過期。",
+    "errorMessageUnexpected": "確認過程中發生了意外錯誤。請稍後再試。",
+    "goToLogin": "前往登入頁面",
+    "tryRegisteringAgain": "再次嘗試註冊"
+  },
+
+  "accountPage": {
+    "welcomeMessage": "歡迎",
+    "profileInformation": "個人資料",
+    "orderHistory": "訂單歷史",
+    "settings": "設定",
+    "userId": "用戶ID",
+    "name": "姓名",
+    "email": "電子郵件",
+    "noOrdersYet": "您尚未下任何訂單。",
+    "changePassword": "更改密碼",
+    "manageAddresses": "管理地址",
+    "logout": "登出",
+    "loggingOut": "正在登出..."
+  },
+
+  "checkout_page": {
+    "title": "結帳",
+    "payment_information_heading": "付款資訊",
+    "order_summary_heading": "訂單摘要",
+    "auth_required_title": "需要驗證",
+    "auth_required_message_redirecting": "請登入以繼續。您將很快被重定向...",
+    "go_to_login_button": "立即前往登入頁面",
+    "payment_success_message": "您的付款已成功處理！",
+    "payment_failed_message": "付款失敗。請重試。",
+    "payment_error_message": "您的付款出現問題。請重試。",
+    "paypal_error_message": "PayPal 發生錯誤。請重試。",
+    "payment_confirmation_failed": "付款確認失敗。",
+    "auth_required_message_paypal": "需要驗證。請登入以繼續。",
+    "success_alert_title": "成功！",
+    "error_alert_title": "付款錯誤！",
+    "view_order_button": "查看訂單確認",
+    "pay_with_card_heading": "使用信用卡付款",
+    "pay_with_paypal_heading": "使用 PayPal 付款",
+    "loading_payment_options_message": "正在加載付款選項...",
+    "total_label": "總計",
+    "empty_cart_message": "您的購物車是空的。"
+  },
+  "loading": "正在加載...",
+
+  "footer": {
+    "experience": "體驗",
+    "experiences": "所有體驗",
+    "sweepstakes": "所有抽獎",
+    "categories": "所有類別",
+    "locations": "所有地點",
+    "aboutUs": "關於我們",
+    "eversince": "EverSince",
+    "press": "新聞",
+    "impact": "影響",
+    "support": "支援",
+    "privacy": "隱私",
+    "termsandconditions": "條款和條件",
+    "copyright_notice": "© {year} EverSince. 版權所有。"
+  }
+}

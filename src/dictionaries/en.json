@@ -1,0 +1,133 @@
+{
+  "homepage": {
+    "current_experiences_title": "Current Experiences",
+    "upcoming_experiences_title": "Upcoming Experiences",
+    "past_experiences_title": "Past Experiences"
+  },
+
+  "banner_load_error": "Banners could not be loaded.",
+
+  "navigation": {
+    "experiences": "Experiences",
+    "sweepstakes": "Sweepstakes",
+    "categories": "Categories",
+    "locations": "Locations",
+    "account": "Account",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  
+  "login_page": {
+    "title": "Welcome Back!",
+    "subtitle": "Sign in to your account",
+    "email_label": "Email address",
+    "password_label": "Password",
+    "forgot_password": "Forgot password?",
+    "submit_button": "Sign in",
+    "logging_in_button": "Logging in...",
+    "no_account_prompt": "Don't have an account?",
+    "sign_up_link": "Sign up",
+    "error_email_required": "Email is required",
+    "error_email_password_required": "Email and password are required.",
+    "error_account_not_confirmed": "Your account is not confirmed yet. Please check your email.",
+    "error_login_failed": "Login failed. Please check your credentials.",
+    "error_unexpected": "An unexpected error occurred.",
+    "tab_magic_link": "Login with Magic", 
+    "tab_password": "Login with Password",
+    "magic_submit_button": "Send Magic Link", 
+    "magic_sending_button": "Sending Link...", 
+    "magic_sending_link": "Sending magic link to your email...", 
+    "magic_link_sent_success": "Magic link sent! Check your email to complete login.",
+    "magic_verifying_token": "Verifying token...", 
+    "error_email_required_magic": "Email address is required for Magic Link.", 
+    "error_magic_link_failed": "Failed to send Magic Link. Please try again.", 
+    "error_magic_login_failed_strapi": "Magic Link login failed with server. Please try again." 
+  },
+
+  "register_page": {
+    "title": "Create Your Account",
+    "subtitle": "Join us today!",
+    "email_label": "Email address",
+    "password_label": "Password",
+    "confirm_password_label": "Confirm Password",
+    "submit_button": "Register",
+    "registering_button": "Registering...",
+    "already_account_prompt": "Already have an account?",
+    "login_link": "Login here",
+    "error_all_fields_required": "All fields are required.",
+    "error_password_length": "Password must be at least 6 characters long.",
+    "error_passwords_match": "Passwords do not match.",
+    "error_invalid_email": "Invalid email address.",
+    "error_registration_failed": "Registration failed. Please try again.",
+    "success_message": "Registration successful! Redirecting to login...",
+    "success_email_confirmation": "Registration successful! Please check your email to confirm your account.",
+    "error_unexpected": "An unexpected error occurred."
+  },
+
+  "emailConfirmationPage": {
+    "loadingMessage": "Confirming your email...",
+    "successTitle": "Email Confirmed!",
+    "successMessage": "Your email has been successfully confirmed! You can now log in.",
+    "errorTitle": "Confirmation Failed",
+    "errorMessageMissingToken": "Confirmation token is missing. Please ensure you clicked the correct link.",
+    "errorMessageFailedConfirmation": "Failed to confirm your email. The link might be invalid or expired.",
+    "errorMessageUnexpected": "An unexpected error occurred during confirmation. Please try again later.",
+    "goToLogin": "Go to Login",
+    "tryRegisteringAgain": "Try Registering Again"
+  },
+
+  "accountPage": {
+    "welcomeMessage": "Welcome",
+    "profileInformation": "Profile Information",
+    "orderHistory": "Order History",
+    "settings": "Settings",
+    "userId": "User ID",
+    "name": "Name",
+    "email": "Email",
+    "noOrdersYet": "You haven't placed any orders yet.",
+    "changePassword": "Change Password",
+    "manageAddresses": "Manage Addresses",
+    "logout": "Logout",
+    "loggingOut": "Logging out..."
+  },
+
+  "checkout_page": {
+    "title": "Checkout",
+    "payment_information_heading": "Payment Information",
+    "order_summary_heading": "Order Summary",
+    "auth_required_title": "Authentication Required",
+    "auth_required_message_redirecting": "Please log in to continue. You will be redirected shortly...",
+    "go_to_login_button": "Go to Login Page Now",
+    "payment_success_message": "Your payment was processed successfully!",
+    "payment_failed_message": "Payment failed. Please try again.",
+    "payment_error_message": "There was an issue with your payment. Please try again.",
+    "paypal_error_message": "An error occurred with PayPal. Please try again.",
+    "payment_confirmation_failed": "Payment confirmation failed.",
+    "auth_required_message_paypal": "Authentication required. Please log in to proceed.",
+    "success_alert_title": "Success!",
+    "error_alert_title": "Payment Error!",
+    "view_order_button": "View Order Confirmation",
+    "pay_with_card_heading": "Pay with Credit Card",
+    "pay_with_paypal_heading": "Pay with PayPal",
+    "loading_payment_options_message": "Loading payment options...",
+    "total_label": "Total",
+    "empty_cart_message": "Your cart is empty."
+  },
+  "loading": "Loading...",
+
+  "footer": {
+    "experience": "Experiences",
+    "experiences": "All Experiences",
+    "sweepstakes": "Sweepstakes",
+    "categories": "Categories",
+    "locations": "Locations",
+    "aboutUs": "About Us",
+    "eversince": "EverSince",
+    "press": "Press",
+    "impact": "Impact",
+    "support": "Support",
+    "privacy": "Privacy",
+    "termsandconditions": "Terms and Conditions",
+    "copyright_notice": "© {year} EverSince. All Rights Reserved."
+  }
+}
