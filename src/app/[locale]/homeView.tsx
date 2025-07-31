@@ -10,6 +10,7 @@ import HomePastGrid from '../components/homepage/homePastGrid';
 import Footer from '../components/footer/footer';
 import { type Dictionary } from '../lib/dictionaries';
 import { type Locale } from '../lib/locale';
+import { Experience } from '../core/types';
 
 interface Banner {
   id: number;
@@ -20,24 +21,6 @@ interface Banner {
     url: string;
     alternativeText: string | null;
   };
-}
-
-interface Experience {
-  id: number;
-  documentId: string;
-  title: string;
-  slug: string;
-  experienceImage: {
-    url: string;
-    alternativeText: string | null;
-  }[];
-  luminary: {
-    luminaryName: string;
-  } | null;
-  charity: {
-    charityName: string;
-  } | null;
-  createdAt: string;
 }
 
 export default function HomeView({ 

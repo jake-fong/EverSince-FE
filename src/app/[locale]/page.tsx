@@ -1,9 +1,15 @@
-import HomeView from './homeView';
 import { getDictionary } from '../lib/dictionaries';
 import { Locale } from '../lib/locale';
+import HomeView from './homeView';
 
 // --- Data Fetching Functions ---
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+interface PageProps {
+  params: Promise<{
+    locale: Locale;
+  }>;
+}
 
 async function getHomeBannerData(locale: Locale) {
   const apiUrl = `${strapiUrl}/api/home-banners?populate=*&locale=${locale}`;
@@ -40,7 +46,7 @@ async function getAllExperiences(locale: Locale) {
 }
 
 
-export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   
   // Fetch all necessary data in parallel

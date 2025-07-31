@@ -77,11 +77,14 @@ export default function LoginView({
             login(jwt, user); // Log in to AuthContext
             // Redirect is handled by the useEffect above.
             setMagicLinkMessage("Successfully logged in!");
-        } catch (backendError: any) {
+        } catch (backendError: unknown) {
             console.error("LoginView: Backend authentication failed after Magic DID Token:", backendError);
-            setError(backendError.message || dictionary.login_page.error_magic_login_failed_strapi || 'Login failed after magic link.');
-            setMagicLinkMessageType('error');
-        } finally {
+            if (backendError instanceof Error) {
+              setError(backendError.message);
+            } else {
+              setError('Login failed after magic link.');
+            }
+          } finally {
             setLoading(false);
         }
     } else {

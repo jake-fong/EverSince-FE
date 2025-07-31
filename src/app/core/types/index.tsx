@@ -1,4 +1,5 @@
-// src/app/core/types/index.ts
+import { BlocksContent } from '@strapi/blocks-react-renderer';
+
 export interface User {
   id: number;
   username: string;
@@ -29,4 +30,53 @@ export interface AppliedPromo {
   type: 'Fixed Price' | 'Sweepstakes';
   value: number;
   applicableItemIds: string[];
+}
+
+export interface Experience {
+  id: number;
+  documentId: string;
+  title?: string;
+  slug?: string;
+  experienceImage?: {
+    url: string;
+    alternativeText: string;
+  }[];
+  luminary?: {
+    luminaryName: string;
+    luminaryDescription: BlocksContent;
+    luminaryProfilePic: {
+      url: string
+      alternativeText: string;
+    }
+  } | null;
+  charity?: {
+    charityName: string;
+    charityDescription: BlocksContent;
+    charityProfilePic: {
+      url: string;
+      alternativeText: string;
+    }
+  } | null;
+  createdAt: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  type?: string;
+  experienceDescription?: BlocksContent;
+  experienceDetails?: BlocksContent;
+  termsAndConditions?: BlocksContent;
+  experienceVideo?: string;
+  sweepstakesPricing?: {
+    priceOption1: number;
+    priceOption2: number;
+    priceOption3: number;
+    priceOption4: number;
+    priceDescription1: string;
+    priceDescription2: string;
+    priceDescription3: string;
+    priceDescription4: string;
+  };
+  fixedPricing?: {
+    price: number;
+    quantity: number;
+  };
 }

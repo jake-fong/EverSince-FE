@@ -1,23 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-
-interface Experience {
-  id: number;
-  documentId: string;
-  title: string;
-  slug: string;
-  experienceImage: {
-    url: string;
-    alternativeText: string | null;
-  }[];
-  luminary: {
-    luminaryName: string;
-  } | null;
-  charity: {
-    charityName: string;
-  } | null;
-  createdAt: string;
-}
+import { Experience } from '../../core/types';
 
 export default function HomeUpcomingGrid({ experiences }: { experiences: Experience[] }) {
   if (!experiences || experiences.length === 0) {
@@ -31,14 +14,17 @@ export default function HomeUpcomingGrid({ experiences }: { experiences: Experie
   const sortedExperiences = [...experiences].sort((a, b) => {
     const dateA = new Date(a.createdAt).getTime();
     const dateB = new Date(b.createdAt).getTime();
-    return dateB - dateA; // Descending order (newest date comes first)
+    return dateB - dateA; 
   })
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {sortedExperiences.map((experience) => { // Map over the sorted array
+      {sortedExperiences.map((experience) => { 
         const imageUrl = experience.experienceImage?.[0]?.url;
-        const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title;
+        if (!imageUrl) {
+          return null;
+        }
+        const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || "Experience Image";
         const luminaryName = experience.luminary?.luminaryName;
         const charityName = experience.charity?.charityName;
 

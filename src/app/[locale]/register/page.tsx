@@ -2,9 +2,8 @@ import { getDictionary } from '../../lib/dictionaries';
 import { Locale } from '../../lib/locale';
 import RegisterView from './registerView'; // Import the new client view
 
-export default async function RegisterPage({ params }: { params: { locale: Locale } }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
+export default async function RegisterPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
 
   // Fetch the dictionary for the registration page on the server
   const dictionary = await getDictionary(locale);

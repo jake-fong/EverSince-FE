@@ -6,8 +6,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useCart } from '../../../context/cartContext';
 import { useAuth } from '../../../context/authContext';
 import { Locale } from '../../lib/locale';
-// Removed getDictionary import as it will be passed as a prop
-// import { getDictionary } from '@/app/lib/dictionaries';
+import { type Dictionary } from '../../lib/dictionaries';
 
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
@@ -24,7 +23,7 @@ if (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY === undefined) {
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 
 // MODIFIED: checkoutView now receives 'dictionary' and 'currentLocale' as props
-export default function CheckoutView({ dictionary, currentLocale }: { dictionary: any, currentLocale: Locale }) {
+export default function CheckoutView({ dictionary, currentLocale }: { dictionary: Dictionary, currentLocale: Locale }) {
 	const router = useRouter();
 	// const params = useParams(); // No longer need useParams, currentLocale is passed
 

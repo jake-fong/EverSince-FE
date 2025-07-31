@@ -1,63 +1,17 @@
-// src/app/[locale]/experience/[slug]/page.tsx
-// IMPORTANT: REMOVE 'use client'; from here. This is now a Server Component.
-
 import { notFound } from 'next/navigation';
-import { BlocksContent } from '@strapi/blocks-react-renderer'; 
-import { getDictionary } from '../../../lib/dictionaries'; // This is a server-only import
+import { getDictionary } from '../../../lib/dictionaries';
 import { Locale } from '../../../lib/locale';
+import { Experience } from '@/app/core/types';
 import ExperienceClientWrapper from './experienceWrapper';
 
-// Define the Experience interface here. Make fixedPricing optional.
-// It's highly recommended to move this to a central types file.
-interface Experience {
-  id: number;
-  documentId: string;
-	title: string;
-	metaTitle: string;
-	metaDescription: string;
-	type: string;
-	slug: string;
-	experienceDescription: BlocksContent;
-	experienceDetails: BlocksContent;
-  termsAndConditions: BlocksContent;
-	experienceImage: {
-		url: string;
-		alternativeText: string | null;
-	}[]
-  experienceVideo: string
-  sweepstakesPricing?: {
-    priceOption1: number;
-    priceOption2: number;
-    priceOption3: number;
-    priceOption4: number;
-    priceDescription1: string;
-    priceDescription2: string;
-    priceDescription3: string;
-    priceDescription4: string;
-  }
-  fixedPricing?: { // Made fixedPricing optional here
-    price: number;
-    quantity: number;
-  }
-  luminary: {
-    luminaryName: string;
-    luminaryDescription: BlocksContent;
-    luminaryProfilePic: {
-      url: string;
-      alternativeText: string | null;
-    }
-  }
-  charity: {
-    charityName: string;
-    charityDescription: BlocksContent;
-    charityProfilePic: {
-      url: string;
-      alternativeText: string | null;
-    }
-  }
-}
-
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+interface PageProps {
+  params: Promise<{
+    slug: string;
+    locale: Locale;
+  }>;
+}
 
 // --- Data Fetching Functions (These are Server Functions) ---
 async function getExperience(slug: string, locale: Locale): Promise<Experience | null> {
@@ -93,9 +47,8 @@ export async function generateStaticParams() {
 }
 
 // --- Page Component (Now a Server Component) ---
-export default async function ExperiencePage({ params }: { params: { slug: string; locale: Locale } }) {
-  const resolvedParams = await params;
-  const { slug, locale } = resolvedParams;
+export default async function ExperiencePage({ params }: PageProps ) {
+  const { slug, locale } = await params;
 
   // Fetch data on the server side
   const [dictionary, experienceData] = await Promise.all([
