@@ -298,7 +298,12 @@ export default function ExperienceView({ experience, onAddToCart }: ExperienceVi
 
         {experience.type === 'Fixed Price' && fixedPrice && (
             <div className="bg-neutral-100 shadow-xl p-8 flex flex-col items-center">
-                <div className="text-2xl font-bold mb-2">${fixedPrice.price.toFixed(2)}</div>
+                <div className="text-2xl font-bold mb-2">
+                  {fixedPrice.price !== null && fixedPrice.price !== undefined ? 
+                    `$${fixedPrice.price.toFixed(2)}` : 
+                    'Price not available' // Or a default value like "$0.00"
+                  }
+                </div>
                 <div className="text-sm text-gray-700 mb-4">{fixedPrice.quantity} items</div>
                 <button
                     className="bg-black text-white px-8 py-3"
