@@ -91,6 +91,35 @@
     "loggingOut": "Logging out..."
   },
 
+  "experiencePage": {
+    "description_tab": "Description",
+    "luminary_fallback": "Luminary",
+    "charity_fallback": "Charity",
+    "items_text": "items",
+    "notify_success_message_start": "Thank you! We will notify",
+    "notify_success_message_end": "when the experience launches.",
+    "landing_page_cover_alt": "Landing Page Cover",
+    "coming_soon": "Coming Soon",
+    "coming_soon_text": "A new and exciting experience is on its way. Be the first to know when it launches!",
+    "email_placeholder": "Enter your email address",
+    "notify_me_button": "Notify Me",
+    "experience_image_alt": "Experience image",
+    "video_unsupported_text": "Your browser does not support the video tag.",
+    "buy_now_button": "Buy Now",
+    "enter_now_button": "Enter Now",
+    "details_heading": "Details",
+    "terms_heading": "Terms and Conditions",
+    "enter_button": "Enter",
+    "price_not_available": "Price not available",
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "launching_soon": "Launching Soon!"
+    }
+  },
+
   "checkout_page": {
     "title": "Checkout",
     "payment_information_heading": "Payment Information",
@@ -113,6 +142,7 @@
     "total_label": "Total",
     "empty_cart_message": "Your cart is empty."
   },
+  
   "loading": "Loading...",
 
   "footer": {
