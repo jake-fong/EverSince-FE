@@ -105,10 +105,10 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
     { key: 'past', label: expGridDict.filter_past },
   ];
 
-  return (
+   return (
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
-      <main className="container mx-auto px-4 py-12">
+      <main className="px-8 py-12">
         {/* Filter Buttons Section */}
         <div className="flex justify-center items-center gap-4 mb-12">
           {filters.map(filter => (
@@ -128,7 +128,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
 
         {/* Experiences Grid */}
         {filteredAndSortedExperiences.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredAndSortedExperiences.map((experience) => {
               const imageUrl = experience.experienceImage?.[0]?.url;
               const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
@@ -136,7 +136,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
               const charityName = experience.charity?.charityName;
 
               return (
-                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl rounded-lg">
+                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
                   <div className="relative">
                     <Image
                       src={imageUrl || '/images/default-banner.jpg'}
