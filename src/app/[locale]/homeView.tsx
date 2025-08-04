@@ -8,7 +8,6 @@ import HomeCurrentGrid from '../components/homepage/homeCurrentGrid';
 import HomeUpcomingGrid from '../components/homepage/homeUpcomingGrid';
 import HomePastGrid from '../components/homepage/homePastGrid';
 import Footer from '../components/footer/footer';
-import { type Dictionary } from '../lib/dictionaries';
 import { type Locale } from '../lib/locale';
 import { Experience } from '../core/types';
 
@@ -23,17 +22,50 @@ interface Banner {
   };
 }
 
+// Define a specific interface for the props to ensure type safety
+interface HomeViewProps {
+  banners: Banner[];
+  dictionary: {
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsandconditions: string;
+      copyright_notice: string;
+    };
+    homepage: {
+      current_experiences_title: string;
+      upcoming_experiences_title: string;
+      past_experiences_title: string;
+    };
+  };
+  currentLocale: Locale;
+  experiences: Experience[];
+}
+
 export default function HomeView({ 
   banners, 
   dictionary, 
   currentLocale,
   experiences
-}: { 
-  banners: Banner[], 
-  dictionary: any, 
-  currentLocale: Locale,
-  experiences: Experience[]
-}) {
+}: HomeViewProps) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
