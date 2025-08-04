@@ -11,8 +11,30 @@ import { Locale } from '@/app/lib/locale';
 interface ExperienceGridViewProps {
   experiences: Experience[];
   dictionary: {
-    navigation: any; // Kept as any to match other components, can be tightened
-    footer: any; // Kept as any to match other components, can be tightened
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsandconditions: string;
+      copyright_notice: string;
+    };
     experience_grid: {
       filter_all: string;
       filter_current: string;
