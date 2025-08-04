@@ -16,7 +16,7 @@ export default function HomePastGrid({ experiences }: { experiences: Experience[
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {sortedExperiences.map((experience) => { 
+      {sortedExperiences.slice(0, 4).map((experience) => { 
         const imageUrl = experience.experienceImage?.[0]?.url;
         if (!imageUrl) {
           return null;
