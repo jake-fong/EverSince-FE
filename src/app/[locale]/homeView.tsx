@@ -53,11 +53,15 @@ export default function HomeView({
 
   // Filter for Upcoming Experiences
   // Condition: type=Sweepstakes and startDate > today
-  const upcomingExperiences = experiences.filter(exp =>
-    exp.type === 'Sweepstakes' &&
-    exp.sweepstakesPricing?.startDate &&
-    new Date(exp.sweepstakesPricing.startDate) > today
-  );
+  const upcomingExperiences = experiences.filter(exp => {
+    if (exp.type !== 'Sweepstakes') {
+      return false;
+    }
+    const hasFutureStartDate = exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
+    const hasNoStartDate = !exp.sweepstakesPricing?.startDate;
+    
+    return hasFutureStartDate || hasNoStartDate;
+  });
 
   // Filter for Past Experiences
   // Condition: type=Sweepstakes and endDate < today OR type=Fixed Price and quantity = 0
