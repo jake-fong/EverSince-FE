@@ -4,12 +4,11 @@ import { useState, useRef, useEffect, FormEvent } from 'react';
 import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import useEmblaCarousel from 'embla-carousel-react';
-
-import Nav from '../../../components/navigation/nav';
-import Footer from '../../../components/footer/footer';
 import { useCart } from '../../../../context/cartContext';
 import { Locale } from '../../../lib/locale';
 import { Experience, CartItem } from '../../../core/types';
+import Nav from '../../../components/navigation/nav';
+import Footer from '../../../components/footer/footer';
 
 // Props for the component
 interface ExperienceViewProps {
@@ -24,10 +23,13 @@ interface ExperienceViewProps {
       landing_page_cover_alt: string;
       coming_soon: string;
       coming_soon_text: string;
+      first_name_placeholder: string;
+      last_name_placeholder: string;
       email_placeholder: string;
       notify_me_button: string;
       experience_image_alt: string;
       video_unsupported_text: string;
+      ends_in: string;
       buy_now_button: string;
       enter_now_button: string;
       details_heading: string;
@@ -84,11 +86,12 @@ interface CountdownTimerProps {
         minutes: string;
         seconds: string;
         launching_soon: string;
-    }
+    };
+    size?: 'large' | 'small';
 }
 
 // Helper component for the countdown timer
-const CountdownTimer = ({ targetDate, dictionary }: CountdownTimerProps) => {
+const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTimerProps) => {
   const calculateTimeLeft = () => {
     const difference = +new Date(targetDate) - +new Date();
     let timeLeft: { [key: string]: number } = {};
@@ -113,13 +116,26 @@ const CountdownTimer = ({ targetDate, dictionary }: CountdownTimerProps) => {
     return () => clearTimeout(timer);
   });
 
+  // Conditionally set styles based on the size prop
+  const numberStyles = size === 'large' ? 'text-5xl' : 'text-4xl';
+  const labelStyles = size === 'large' ? 'text-xs' : 'text-xs';
+
   const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
     if (value === undefined) return null;
     const key = interval as 'days' | 'hours' | 'minutes' | 'seconds';
     return (
       <div key={interval} className="flex flex-col items-center mx-2">
-        <span className="text-4xl font-bold">{String(value).padStart(2, '0')}</span>
-        <span className="text-xs uppercase">{dictionary[key]}</span>
+        
+        {/* 1. Style for the numbers*/}
+        <span className={`${numberStyles} font-medium`}>
+          {String(value).padStart(2, '0')}
+        </span>
+        
+        {/* 2. Style for the labels (e.g., change text-xs to text-sm for bigger labels) */}
+        <span className={`${labelStyles} uppercase`}>
+          {dictionary[key]}
+        </span>
+
       </div>
     );
   });
@@ -208,23 +224,62 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
       
       {isUpcoming ? (
         // Upcoming Experience Landing Page
-        <main className="h-screen w-full overflow-hidden relative">
-          <Image src={experience.landingPageImage?.url || '/images/default-banner.jpg'} alt={experience.landingPageImage?.alternativeText || expDict.landing_page_cover_alt} fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="relative h-full w-full flex flex-col justify-center items-center text-white text-center p-8">
-            <div className="max-w-3xl">
-              <div className="text-4xl md:text-6xl font-bold mb-4">
+        <main>
+          <div className="flex flex-col sm:flex-row w-full gap-8 p-8">
+            {/* Image Column */}
+            <div className="w-1/2 flex justify-center items-center relative"> 
+              <Image 
+                src={experience.landingPageImage?.url || '/images/default-banner.jpg'} 
+                alt={experience.landingPageImage?.alternativeText || expDict.landing_page_cover_alt}  
+                fill
+                className="object-cover" 
+              />   
+            </div>
+
+            {/* Form Column */}
+            <div className="flex flex-col w-1/2 justify-center items-center bg-neutral-100 shadow-xl p-16">
+              <div className="text-4xl mb-4">
                 {experience.landingPageHeading ? <BlocksRenderer content={experience.landingPageHeading} /> : <h1>{expDict.coming_soon}</h1>}
               </div>
-              <div className="prose prose-invert lg:prose-xl max-w-2xl text-lg text-neutral-200 leading-relaxed mx-auto mb-8">
+
+              <div className="prose prose-invert lg:prose-xl max-w-2xl text-lg text-black leading-relaxed mx-auto mb-8">
                 {experience.landingPageText ? <BlocksRenderer content={experience.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
               </div>
-              {startDate && <CountdownTimer targetDate={startDate} dictionary={expDict.countdown} />}
-              <form onSubmit={handleNotifySubmit} className="w-full max-w-md mx-auto mt-8">
+
+              {startDate && <CountdownTimer targetDate={startDate} dictionary={expDict.countdown} size="large" />}
+
+              <form onSubmit={handleNotifySubmit} className="w-full">
                 <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
-                <div className="flex flex-col sm:flex-row items-center gap-2">
-                  <input id="email-signup" type="email" name="email" required placeholder={expDict.email_placeholder} className="w-full px-4 py-3 text-black rounded-md border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
-                  <button type="submit" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md transition-colors duration-300 whitespace-nowrap">{expDict.notify_me_button}</button>
+
+                <div className="flex flex-col w-full gap-4">
+                  <div className="flex flex-row gap-x-4">
+                    <input 
+                      id="email-signup" 
+                      type="name" 
+                      name="firstName" 
+                      required placeholder={expDict.first_name_placeholder} 
+                      className="w-full px-2 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+
+                    <input 
+                      id="email-signup" 
+                      type="name" 
+                      name="lastName" 
+                      required placeholder={expDict.last_name_placeholder} 
+                      className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+                  </div>
+
+                  <input 
+                    id="email-signup" 
+                    type="email" 
+                    name="email" 
+                    required placeholder={expDict.email_placeholder} 
+                    className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+
+                  <button 
+                    type="submit" 
+                    className="w-full sm:w-2/5 self-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 transition-colors duration-300 whitespace-nowrap cursor-pointer">
+                      {expDict.notify_me_button}
+                  </button>
                 </div>
               </form>
             </div>
@@ -295,11 +350,21 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
                 <h1 className="text-4xl font-bold text-gray-900 mb-4">{experience.title}</h1>
                 {experience.charity?.charityName && <h3 className="text-sm text-gray-900 mb-4">{experience.charity.charityName}</h3>}
+
+                {/* Active Sweepstakes Countdown Timer */}
+                {!isUpcoming && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
+                  <div className="text-center text-black mb-4">
+                    <h3 className="text-lg font-semibold mb-2">{expDict.ends_in}</h3>
+                    <CountdownTimer targetDate={sweepstakesPrices.endDate.toString()} dictionary={expDict.countdown} size="small" />
+                  </div>
+                )}
+
                 {experience.type === 'Fixed Price' ? (
                   <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
                 ) : (
                   <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>{expDict.enter_now_button}</button>
                 )}
+
                 <div className="bg-neutral-100 px-3 py-4 border-t border-l border-r border-neutral-300">
                   <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsDetailsOpen(!isDetailsOpen)} aria-expanded={isDetailsOpen}>
                     <h2>{expDict.details_heading}</h2>
