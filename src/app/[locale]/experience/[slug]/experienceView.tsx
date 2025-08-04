@@ -13,7 +13,60 @@ import { Experience, CartItem } from '../../../core/types';
 
 // Props for the component
 interface ExperienceViewProps {
-  dictionary: any; // Using any to prevent TS errors from library, should be 'Dictionary'
+  dictionary: {
+    experiencePage: {
+      description_tab: string;
+      luminary_fallback: string;
+      charity_fallback: string;
+      items_text: string;
+      notify_success_message_start: string;
+      notify_success_message_end: string;
+      landing_page_cover_alt: string;
+      coming_soon: string;
+      coming_soon_text: string;
+      email_placeholder: string;
+      notify_me_button: string;
+      experience_image_alt: string;
+      video_unsupported_text: string;
+      buy_now_button: string;
+      enter_now_button: string;
+      details_heading: string;
+      terms_heading: string;
+      enter_button: string;
+      price_not_available: string;
+      countdown: {
+        days: string;
+        hours: string;
+        minutes: string;
+        seconds: string;
+        launching_soon: string;
+      };
+    };
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsandconditions: string;
+      copyright_notice: string;
+    };
+  };
   experienceData: Experience;
   locale: Locale;
 }
