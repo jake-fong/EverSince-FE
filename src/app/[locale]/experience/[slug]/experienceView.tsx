@@ -15,19 +15,17 @@ export default function ExperienceView({ experience, onAddToCart }: ExperienceVi
   const images = experience.experienceImage;
   const sweepstakesPrices = experience.sweepstakesPricing;
   const fixedPrice = experience.fixedPricing;
-
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
   const charityProfilePicUrl = experience.charity?.charityProfilePic?.url;
 
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
-
   const [emblaRef] = useEmblaCarousel({ loop: true });
-
   const isYouTubeEmbed = (url: string) => {
     return url.includes('youtube.com/embed/') || url.includes('youtu.be/');
   };
 
+  // Experience Tabs
   const tabs = [];
 
   if (experience.experienceDescription) {
@@ -60,6 +58,14 @@ export default function ExperienceView({ experience, onAddToCart }: ExperienceVi
 
   const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
+  // Sweepstakes scroll to price options
+  const priceSectionRef = useRef<HTMLDivElement>(null);
+  const scrollToPriceSection = () => {
+    if (priceSectionRef.current) {
+      priceSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleSweepstakesEnterClick = (price: number, desc: string) => {
     const item: CartItem = {
       id: `${experience.slug}-sweepstakes-${price}`,
@@ -72,6 +78,7 @@ export default function ExperienceView({ experience, onAddToCart }: ExperienceVi
     onAddToCart(item);
   };
 
+  // Fixed Price Buy Function
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
         const item: CartItem = {
@@ -86,14 +93,63 @@ export default function ExperienceView({ experience, onAddToCart }: ExperienceVi
     }
   };
 
-  const priceSectionRef = useRef<HTMLDivElement>(null);
+  // Landing Page Section
+  const startDate = sweepstakesPrices?.startDate
+  
+  let dateObject: Date | null = null;
+  if (startDate) {
+    dateObject = new Date(startDate);
+  }
+  
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-  const scrollToPriceSection = () => {
-    if (priceSectionRef.current) {
-      priceSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  let upcoming: boolean = false;
 
+  if (dateObject) {
+    const dateToCompare = new Date(dateObject);
+    dateToCompare.setHours(0, 0, 0, 0);
+    upcoming = dateToCompare > today;
+  }
+
+  if (experience.type === 'Sweepstakes' && upcoming) {
+    const landingPageImage = experience.landingPageImage?.url || '/images/default-banner.jpg'
+    const landingPageImageAltText = experience.landingPageImage?.alternativeText || 'Landing Page Cover';
+
+    return (
+      <main> {/* Remove container mx-auto px-4 from main */}
+        {/* Image Banner Section - This will now span full width */}
+        <div className="w-full aspect-video mb-8 overflow-hidden">
+          <Image
+            src={landingPageImage}
+            alt={landingPageImageAltText}
+            fill // Essential for the image to fill its parent
+            className="object-cover"
+            priority
+          />
+        </div>
+
+        {/* Rest of the content, now within a container for readability */}
+        <article className="container mx-auto px-4 py-8 flex flex-col items-center text-center">
+          {/* Heading Text */}
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            {experience.landingPageHeading ? (
+              <BlocksRenderer content={experience.landingPageHeading} />
+            ) : ( <></> )}
+          </h2>
+
+          {/* Body Text (e.g., description or custom message) */}
+          <div className="prose lg:prose-xl max-w-2xl text-lg text-gray-700 leading-relaxed">
+            {experience.landingPageText ? (
+              <BlocksRenderer content={experience.landingPageText} />
+            ) : ( <></> )}
+          </div>
+        </article>
+      </main>
+    );
+  }
+
+  // Render either sweepstakes or fixed price view
   return (
     <main className="container mx-auto px-4 py-8">
       <article className="flex flex-col gap-y-8">

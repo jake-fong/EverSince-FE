@@ -11,11 +11,12 @@ export default function HomeUpcomingGrid({ experiences }: { experiences: Experie
     );
   }
 
+  // Sort by start date, soonest first
   const sortedExperiences = [...experiences].sort((a, b) => {
-    const dateA = new Date(a.createdAt).getTime();
-    const dateB = new Date(b.createdAt).getTime();
-    return dateB - dateA; 
-  })
+    const dateA = a.sweepstakesPricing?.startDate ? new Date(a.sweepstakesPricing.startDate).getTime() : Infinity;
+    const dateB = b.sweepstakesPricing?.startDate ? new Date(b.sweepstakesPricing.startDate).getTime() : Infinity;
+    return dateA - dateB;
+  });
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

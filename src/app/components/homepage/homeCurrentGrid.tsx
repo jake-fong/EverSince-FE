@@ -11,11 +11,23 @@ export default function HomeCurrentGrid({ experiences }: { experiences: Experien
     );
   }
 
+  // Sort experiences: sweepstakes ending soonest appear first.
   const sortedExperiences = [...experiences].sort((a, b) => {
-    const dateA = new Date(a.createdAt).getTime();
-    const dateB = new Date(b.createdAt).getTime();
-    return dateB - dateA; 
-  })
+    const getSortDate = (exp: Experience) => {
+      // Prioritize sorting by end date for active sweepstakes
+      if (exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate) {
+        return new Date(exp.sweepstakesPricing.endDate).getTime();
+      }
+      // Fallback to creation date for Fixed Price items
+      return new Date(exp.createdAt).getTime();
+    };
+
+    const dateA = getSortDate(a);
+    const dateB = getSortDate(b);
+
+    // Sort in ascending order to show items ending soonest first
+    return dateA - dateB;
+  });
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

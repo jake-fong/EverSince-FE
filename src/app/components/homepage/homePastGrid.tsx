@@ -11,11 +11,20 @@ export default function HomePastGrid({ experiences }: { experiences: Experience[
     );
   }
 
+  // Sort by end date (most recent first) or creation date as a fallback.
   const sortedExperiences = [...experiences].sort((a, b) => {
-    const dateA = new Date(a.createdAt).getTime();
-    const dateB = new Date(b.createdAt).getTime();
-    return dateB - dateA; 
-  })
+    const getSortDate = (exp: Experience) => {
+        if (exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate) {
+            return new Date(exp.sweepstakesPricing.endDate).getTime();
+        }
+        return new Date(exp.createdAt).getTime();
+    };
+
+    const dateA = getSortDate(a);
+    const dateB = getSortDate(b);
+
+    return dateB - dateA; // Descending order
+  });
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

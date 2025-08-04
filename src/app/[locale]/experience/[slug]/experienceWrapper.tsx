@@ -1,6 +1,5 @@
 'use client'; 
 
-import { BlocksContent } from '@strapi/blocks-react-renderer';
 import Nav from '../../../components/navigation/nav';
 import Footer from '../../../components/footer/footer';
 import ExperienceView from './experienceView'; 

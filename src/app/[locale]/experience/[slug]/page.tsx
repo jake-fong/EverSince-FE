@@ -15,7 +15,7 @@ interface PageProps {
 
 // --- Data Fetching Functions (These are Server Functions) ---
 async function getExperience(slug: string, locale: Locale): Promise<Experience | null> {
-  const refinedApiUrl = `${strapiUrl}/api/experiences?filters[slug][$eq]=${slug}&locale=${locale}&populate[experienceImage]=true&populate[luminary][populate][luminaryProfilePic]=true&populate[charity][populate][charityProfilePic]=true&populate[sweepstakesPricing]=true&populate[fixedPricing]=true`;
+  const refinedApiUrl = `${strapiUrl}/api/experiences?filters[slug][$eq]=${slug}&locale=${locale}&populate[experienceImage]=true&populate[landingPageImage]=true&populate[luminary][populate][luminaryProfilePic]=true&populate[charity][populate][charityProfilePic]=true&populate[sweepstakesPricing]=true&populate[fixedPricing]=true`;
   try {
     const response = await fetch(refinedApiUrl, { next: { revalidate: 60 } });
     if (!response.ok) return null;

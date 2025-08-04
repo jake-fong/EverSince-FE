@@ -34,6 +34,44 @@ export default function HomeView({
   currentLocale: Locale,
   experiences: Experience[]
 }) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // Normalize date for consistent comparisons
+
+  // Filter for Current Experiences
+  const currentExperiences = experiences.filter(exp => {
+    const isSweepstakes = exp.type === 'Sweepstakes' &&
+      exp.sweepstakesPricing?.startDate &&
+      exp.sweepstakesPricing?.endDate &&
+      new Date(exp.sweepstakesPricing.startDate) <= today &&
+      new Date(exp.sweepstakesPricing.endDate) >= today;
+
+    const isFixedPrice = exp.type === 'Fixed Price' &&
+      exp.fixedPricing && exp.fixedPricing.quantity > 0;
+
+    return isSweepstakes || isFixedPrice;
+  });
+
+  // Filter for Upcoming Experiences
+  // Condition: type=Sweepstakes and startDate > today
+  const upcomingExperiences = experiences.filter(exp =>
+    exp.type === 'Sweepstakes' &&
+    exp.sweepstakesPricing?.startDate &&
+    new Date(exp.sweepstakesPricing.startDate) > today
+  );
+
+  // Filter for Past Experiences
+  // Condition: type=Sweepstakes and endDate < today OR type=Fixed Price and quantity = 0
+  const pastExperiences = experiences.filter(exp => {
+    const isPastSweepstakes = exp.type === 'Sweepstakes' &&
+      exp.sweepstakesPricing?.endDate &&
+      new Date(exp.sweepstakesPricing.endDate) < today;
+
+    const isSoldOutFixedPrice = exp.type === 'Fixed Price' &&
+      exp.fixedPricing?.quantity === 0;
+
+    return isPastSweepstakes || isSoldOutFixedPrice;
+  });
+
   return (
     <main>
       <Nav dictionary={dictionary.navigation} currentLocale={currentLocale} />
@@ -50,7 +88,7 @@ export default function HomeView({
               View All
             </Link>
           </div>
-          <HomeCurrentGrid experiences={experiences} />
+          <HomeCurrentGrid experiences={currentExperiences} />
         </div>
         
         <div className="flex flex-col px-8 pb-12">
@@ -62,7 +100,7 @@ export default function HomeView({
               View All
             </Link>
           </div>
-          <HomeUpcomingGrid experiences={experiences} />
+          <HomeUpcomingGrid experiences={upcomingExperiences} />
         </div>
 
         <div className="flex flex-col px-8">
@@ -74,7 +112,7 @@ export default function HomeView({
               View All
             </Link>
           </div>
-          <HomePastGrid experiences={experiences} />
+          <HomePastGrid experiences={pastExperiences} />
         </div>
       </div>
 
