@@ -1,12 +1,4 @@
 {
-  "homepage": {
-    "current_experiences_title": "當前體驗",
-    "upcoming_experiences_title": "Upcoming Experiences",
-    "past_experiences_title": "Past Experiences"
-  },
-
-  "banner_load_error": "無法加載橫幅。",
-
   "navigation": {
     "experiences": "所有體驗",
     "sweepstakes": "所有抽獎",
@@ -34,6 +26,15 @@
     "termsandconditions": "條款和條件",
     "copyright_notice": "© {year} EverSince. 版權所有。"
   },
+
+  "homepage": {
+    "current_experiences_title": "最新體驗",
+    "upcoming_experiences_title": "即將開始",
+    "past_experiences_title": "過往的體驗",
+    "view_all": "查看更多"
+  },
+
+  "banner_load_error": "無法加載橫幅。",
 
   "login_page": {
     "title": "歡迎回來！",

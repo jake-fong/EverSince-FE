@@ -1,12 +1,4 @@
 {
-  "homepage": {
-    "current_experiences_title": "Current Experiences",
-    "upcoming_experiences_title": "Upcoming Experiences",
-    "past_experiences_title": "Past Experiences"
-  },
-
-  "banner_load_error": "Banners could not be loaded.",
-
   "navigation": {
     "experiences": "Experiences",
     "sweepstakes": "Sweepstakes",
@@ -34,6 +26,15 @@
     "termsandconditions": "Terms and Conditions",
     "copyright_notice": "© {year} EverSince. All Rights Reserved."
   },
+
+  "homepage": {
+    "current_experiences_title": "Current Experiences",
+    "upcoming_experiences_title": "Upcoming Experiences",
+    "past_experiences_title": "Past Experiences",
+    "view_all": "View All"
+  },
+
+  "banner_load_error": "Banners could not be loaded.",
   
   "login_page": {
     "title": "Welcome Back!",

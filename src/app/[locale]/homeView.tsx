@@ -56,6 +56,7 @@ interface HomeViewProps {
       current_experiences_title: string;
       upcoming_experiences_title: string;
       past_experiences_title: string;
+      view_all: string;
     };
   };
   currentLocale: Locale;
@@ -118,7 +119,7 @@ export default function HomeView({
               {dictionary.homepage.current_experiences_title}
             </h2>
             <Link href="/experience?filter=current" className="text-sm underline">
-              View All
+              {dictionary.homepage.view_all}
             </Link>
           </div>
           <HomeCurrentGrid experiences={currentExperiences} />
