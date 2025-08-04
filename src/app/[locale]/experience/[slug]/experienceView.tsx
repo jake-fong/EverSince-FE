@@ -206,9 +206,12 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   };
   
   const startDate = sweepstakesPrices?.startDate;
+  const endDate = sweepstakesPrices?.endDate;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
   const isUpcoming = experience.type === 'Sweepstakes' && (!startDate || new Date(startDate) > today);
+  const isPast = experience.type === 'Sweepstakes' && endDate && new Date(endDate) < today;
 
   const handleNotifySubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -390,29 +393,36 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               </div>
             </div>
 
-            {experience.type !== 'Fixed Price' && sweepstakesPrices && (
-              <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
-                <div className="flex flex-col justify-center items-center border-1 aspect-square">
-                  <div>{sweepstakesPrices.priceOption1}</div>
-                  <div>{sweepstakesPrices.priceDescription1}</div>
-                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceDescription1)}>{expDict.enter_button}</button>
-                </div>
-                <div className="flex flex-col justify-center items-center border-1 aspect-square">
-                  <div>{sweepstakesPrices.priceOption2}</div>
-                  <div>{sweepstakesPrices.priceDescription2}</div>
-                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceDescription2)}>{expDict.enter_button}</button>
-                </div>
-                <div className="flex flex-col justify-center items-center border-1 aspect-square">
-                  <div>{sweepstakesPrices.priceOption3}</div>
-                  <div>{sweepstakesPrices.priceDescription3}</div>
-                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceDescription3)}>{expDict.enter_button}</button>
-                </div>
-                <div className="flex flex-col justify-center items-center border-1 aspect-square">
-                  <div>{sweepstakesPrices.priceOption4}</div>
-                  <div>{sweepstakesPrices.priceDescription4}</div>
-                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceDescription4)}>{expDict.enter_button}</button>
-                </div>
-              </div>
+            {/* Conditionally render sweepstakes pricing or an empty div */}
+            {experience.type === 'Sweepstakes' && (
+              isPast ? (
+                <div>Show Winner</div> // Render empty div if the sweepstakes is over
+              ) : (
+                sweepstakesPrices && (
+                  <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
+                    <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                      <div>{sweepstakesPrices.priceOption1}</div>
+                      <div>{sweepstakesPrices.priceDescription1}</div>
+                      <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceDescription1)}>{expDict.enter_button}</button>
+                    </div>
+                    <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                      <div>{sweepstakesPrices.priceOption2}</div>
+                      <div>{sweepstakesPrices.priceDescription2}</div>
+                      <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceDescription2)}>{expDict.enter_button}</button>
+                    </div>
+                    <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                      <div>{sweepstakesPrices.priceOption3}</div>
+                      <div>{sweepstakesPrices.priceDescription3}</div>
+                      <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceDescription3)}>{expDict.enter_button}</button>
+                    </div>
+                    <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                      <div>{sweepstakesPrices.priceOption4}</div>
+                      <div>{sweepstakesPrices.priceDescription4}</div>
+                      <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceDescription4)}>{expDict.enter_button}</button>
+                    </div>
+                  </div>
+                )
+              )
             )}
 
             {experience.type === 'Fixed Price' && fixedPrice && (
