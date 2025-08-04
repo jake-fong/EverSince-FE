@@ -5,6 +5,7 @@ interface FooterProps {
     experience: string;
     experiences: string;
     sweepstakes: string;
+    fixed_price: string;
     categories: string;
     locations: string;
     aboutUs: string;
@@ -44,11 +45,14 @@ export default function Footer({ dictionary }: FooterProps) {
             <div className="font-semibold">
               {dictionary.experience}
             </div>
-            <Link href="/experiences">
+            <Link href="/experience?filter=all">
               {dictionary.experiences}
             </Link>
-            <Link href="/experiences">
+            <Link href="/experience?filter=sweepstakes">
               {dictionary.sweepstakes}
+            </Link>
+            <Link href="/experience?filter=fixed-price">
+              {dictionary.fixed_price}
             </Link>
             <Link href="/experiences">
               {dictionary.categories}

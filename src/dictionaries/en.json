@@ -17,6 +17,23 @@
     "login": "Login",
     "logout": "Logout"
   },
+
+  "footer": {
+    "experience": "Experiences",
+    "experiences": "All Experiences",
+    "sweepstakes": "Sweepstakes",
+    "fixed_price": "Fixed Price",
+    "categories": "Categories",
+    "locations": "Locations",
+    "aboutUs": "About Us",
+    "eversince": "EverSince",
+    "press": "Press",
+    "impact": "Impact",
+    "support": "Support",
+    "privacy": "Privacy",
+    "termsandconditions": "Terms and Conditions",
+    "copyright_notice": "© {year} EverSince. All Rights Reserved."
+  },
   
   "login_page": {
     "title": "Welcome Back!",
@@ -155,21 +172,5 @@
     "empty_cart_message": "Your cart is empty."
   },
   
-  "loading": "Loading...",
-
-  "footer": {
-    "experience": "Experiences",
-    "experiences": "All Experiences",
-    "sweepstakes": "Sweepstakes",
-    "categories": "Categories",
-    "locations": "Locations",
-    "aboutUs": "About Us",
-    "eversince": "EverSince",
-    "press": "Press",
-    "impact": "Impact",
-    "support": "Support",
-    "privacy": "Privacy",
-    "termsandconditions": "Terms and Conditions",
-    "copyright_notice": "© {year} EverSince. All Rights Reserved."
-  }
+  "loading": "Loading..."
 }

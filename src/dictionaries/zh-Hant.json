@@ -18,6 +18,23 @@
     "logout": "Logout"
   },
 
+  "footer": {
+    "experience": "體驗",
+    "experiences": "所有體驗",
+    "sweepstakes": "所有抽獎",
+    "fixed_price": "所有定價",
+    "categories": "所有類別",
+    "locations": "所有地點",
+    "aboutUs": "關於我們",
+    "eversince": "EverSince",
+    "press": "新聞",
+    "impact": "影響",
+    "support": "支援",
+    "privacy": "隱私",
+    "termsandconditions": "條款和條件",
+    "copyright_notice": "© {year} EverSince. 版權所有。"
+  },
+
   "login_page": {
     "title": "歡迎回來！",
     "subtitle": "登入您的帳戶",
@@ -154,21 +171,6 @@
     "total_label": "總計",
     "empty_cart_message": "您的購物車是空的。"
   },
-  "loading": "正在加載...",
 
-  "footer": {
-    "experience": "體驗",
-    "experiences": "所有體驗",
-    "sweepstakes": "所有抽獎",
-    "categories": "所有類別",
-    "locations": "所有地點",
-    "aboutUs": "關於我們",
-    "eversince": "EverSince",
-    "press": "新聞",
-    "impact": "影響",
-    "support": "支援",
-    "privacy": "隱私",
-    "termsandconditions": "條款和條件",
-    "copyright_notice": "© {year} EverSince. 版權所有。"
-  }
+  "loading": "正在加載..."
 }

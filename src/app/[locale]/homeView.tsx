@@ -40,6 +40,7 @@ interface HomeViewProps {
       experience: string;
       experiences: string;
       sweepstakes: string;
+      fixed_price: string;
       categories: string;
       locations: string;
       aboutUs: string;
