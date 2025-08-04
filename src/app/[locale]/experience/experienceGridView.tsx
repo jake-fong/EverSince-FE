@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Experience } from '@/app/core/types';
@@ -49,8 +50,17 @@ interface ExperienceGridViewProps {
 
 type FilterType = 'all' | 'current' | 'upcoming' | 'past';
 
-export default function ExperienceGridView({ experiences, dictionary, locale }: ExperienceGridViewProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+function GridViewContent({ experiences, dictionary, locale }: ExperienceGridViewProps) {
+  const searchParams = useSearchParams();
+  const filterQuery = searchParams.get('filter');
+
+  const [activeFilter, setActiveFilter] = useState<FilterType>(() => {
+    if (filterQuery === 'current' || filterQuery === 'upcoming' || filterQuery === 'past') {
+      return filterQuery;
+    }
+    return 'all';
+  });
+  
   const expGridDict = dictionary.experience_grid;
 
   const filteredExperiences = useMemo(() => {
@@ -95,7 +105,6 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
       <main className="container mx-auto px-4 py-12">
-        {/* Filter Buttons Section */}
         <div className="flex justify-center items-center gap-4 mb-12">
           {filters.map(filter => (
             <button
@@ -112,7 +121,6 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
           ))}
         </div>
 
-        {/* Experiences Grid */}
         {filteredExperiences.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {filteredExperiences.map((experience) => {
@@ -151,5 +159,14 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
       </main>
       <Footer dictionary={dictionary.footer} />
     </>
+  );
+}
+
+export default function ExperienceGridView(props: ExperienceGridViewProps) {
+  // Wrap the main content in Suspense to allow use of useSearchParams
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <GridViewContent {...props} />
+    </Suspense>
   );
 }

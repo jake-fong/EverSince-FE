@@ -30,14 +30,13 @@ export default function HomeView({
   experiences
 }: { 
   banners: Banner[], 
-  dictionary: Dictionary, 
+  dictionary: any, 
   currentLocale: Locale,
   experiences: Experience[]
 }) {
   const today = new Date();
-  today.setHours(0, 0, 0, 0); // Normalize date for consistent comparisons
+  today.setHours(0, 0, 0, 0);
 
-  // Filter for Current Experiences
   const currentExperiences = experiences.filter(exp => {
     const isSweepstakes = exp.type === 'Sweepstakes' &&
       exp.sweepstakesPricing?.startDate &&
@@ -51,8 +50,6 @@ export default function HomeView({
     return isSweepstakes || isFixedPrice;
   });
 
-  // Filter for Upcoming Experiences
-  // Condition: type=Sweepstakes and startDate > today
   const upcomingExperiences = experiences.filter(exp => {
     if (exp.type !== 'Sweepstakes') {
       return false;
@@ -63,8 +60,6 @@ export default function HomeView({
     return hasFutureStartDate || hasNoStartDate;
   });
 
-  // Filter for Past Experiences
-  // Condition: type=Sweepstakes and endDate < today OR type=Fixed Price and quantity = 0
   const pastExperiences = experiences.filter(exp => {
     const isPastSweepstakes = exp.type === 'Sweepstakes' &&
       exp.sweepstakesPricing?.endDate &&
@@ -84,11 +79,11 @@ export default function HomeView({
       
       <div className="py-16">
         <div className="flex flex-col px-8 pb-12">
-          <div className="flex flex-row w-full justify-between items-start">
+          <div className="flex flex-row w-full justify-between items-center">
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.current_experiences_title}
             </h2>
-            <Link href="/upcoming" className="text-sm underline">
+            <Link href="/experience?filter=current" className="text-sm underline">
               View All
             </Link>
           </div>
@@ -96,11 +91,11 @@ export default function HomeView({
         </div>
         
         <div className="flex flex-col px-8 pb-12">
-          <div className="flex flex-row w-full justify-between items-start">
+          <div className="flex flex-row w-full justify-between items-center">
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.upcoming_experiences_title}
             </h2>
-            <Link href="/upcoming" className="text-sm underline">
+            <Link href="/experience?filter=upcoming" className="text-sm underline">
               View All
             </Link>
           </div>
@@ -108,11 +103,11 @@ export default function HomeView({
         </div>
 
         <div className="flex flex-col px-8">
-          <div className="flex flex-row w-full justify-between items-start">
+          <div className="flex flex-row w-full justify-between items-center">
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.past_experiences_title}
             </h2>
-            <Link href="/upcoming" className="text-sm underline">
+            <Link href="/experience?filter=past" className="text-sm underline">
               View All
             </Link>
           </div>
