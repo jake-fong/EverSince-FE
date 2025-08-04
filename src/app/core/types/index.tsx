@@ -63,9 +63,11 @@ export interface Experience {
   type?: string;
   experienceDescription?: BlocksContent;
   experienceDetails?: BlocksContent;
-  termsAndConditions?: BlocksContent;
+  termsofuse?: BlocksContent;
   experienceVideo?: string;
   sweepstakesPricing?: {
+    startDate: string;
+    endDate: Date;
     priceOption1: number;
     priceOption2: number;
     priceOption3: number;
@@ -79,4 +81,10 @@ export interface Experience {
     price: number;
     quantity: number;
   };
+  landingPageImage?: {
+    url: string;
+    alternativeText: string;
+  }
+  landingPageHeading?: BlocksContent;
+  landingPageText?: BlocksContent;
 }

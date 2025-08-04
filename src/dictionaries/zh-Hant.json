@@ -1,21 +1,42 @@
 {
-  "homepage": {
-    "current_experiences_title": "當前體驗",
-    "upcoming_experiences_title": "Upcoming Experiences",
-    "past_experiences_title": "Past Experiences"
-  },
-
-  "banner_load_error": "無法加載橫幅。",
-
   "navigation": {
     "experiences": "所有體驗",
     "sweepstakes": "所有抽獎",
+    "fixed_price": "所有定價",
     "categories": "所有類別",
     "locations": "所有地點",
     "account": "Account",
     "login": "Login",
     "logout": "Logout"
   },
+
+  "footer": {
+    "connect_with_us": "關注我們",
+    "need_help": "需要幫助？請發送電子郵件至:",
+    "experience": "體驗",
+    "experiences": "所有體驗",
+    "sweepstakes": "所有抽獎",
+    "fixed_price": "所有定價",
+    "categories": "所有類別",
+    "locations": "所有地點",
+    "aboutUs": "關於我們",
+    "eversince": "EverSince",
+    "press": "新聞",
+    "impact": "影響",
+    "support": "支援",
+    "privacy": "隱私條例",
+    "termsofuse": "使用條例",
+    "copyright_notice": "© {year} EverSince. 版權所有。"
+  },
+
+  "homepage": {
+    "current_experiences_title": "最新體驗",
+    "upcoming_experiences_title": "即將開始",
+    "past_experiences_title": "過往的體驗",
+    "view_all": "查看更多"
+  },
+
+  "banner_load_error": "無法加載橫幅。",
 
   "login_page": {
     "title": "歡迎回來！",
@@ -91,6 +112,46 @@
     "loggingOut": "正在登出..."
   },
 
+  "experience_grid": {
+    "filter_all": "全部",
+    "filter_current": "進行中",
+    "filter_upcoming": "即將推出",
+    "filter_past": "已結束",
+    "filter_sweepstakes": "抽獎體驗",
+    "filter_fixed_price": "定價體驗",
+    "no_results": "找不到符合此篩選條件的體驗活動。",
+    "experience_image_alt": "體驗圖片"
+  },
+
+  "experiencePage": {
+    "description_tab": "說明",
+    "luminary_fallback": "名人",
+    "charity_fallback": "慈善機構",
+    "items_text": "件",
+    "notify_success_message_start": "謝謝您！我們將在體驗活動開始時通知",
+    "notify_success_message_end": "。",
+    "landing_page_cover_alt": "登陸頁面封面",
+    "coming_soon": "即將推出",
+    "coming_soon_text": "一個全新且激動人心的體驗即將到來。成為第一位在活動推出時收到通知的人！",
+    "email_placeholder": "請輸入您的電子郵件地址",
+    "notify_me_button": "通知我",
+    "experience_image_alt": "體驗圖片",
+    "video_unsupported_text": "您的瀏覽器不支持影片標籤。",
+    "buy_now_button": "立即購買",
+    "enter_now_button": "立即參加",
+    "details_heading": "詳細資訊",
+    "terms_heading": "條款與細則",
+    "enter_button": "參加",
+    "price_not_available": "價格暫無",
+    "countdown": {
+      "days": "天",
+      "hours": "小時",
+      "minutes": "分鐘",
+      "seconds": "秒",
+      "launching_soon": "即將開始！"
+    }
+  },
+
   "checkout_page": {
     "title": "結帳",
     "payment_information_heading": "付款資訊",
@@ -113,21 +174,6 @@
     "total_label": "總計",
     "empty_cart_message": "您的購物車是空的。"
   },
-  "loading": "正在加載...",
 
-  "footer": {
-    "experience": "體驗",
-    "experiences": "所有體驗",
-    "sweepstakes": "所有抽獎",
-    "categories": "所有類別",
-    "locations": "所有地點",
-    "aboutUs": "關於我們",
-    "eversince": "EverSince",
-    "press": "新聞",
-    "impact": "影響",
-    "support": "支援",
-    "privacy": "隱私",
-    "termsandconditions": "條款和條件",
-    "copyright_notice": "© {year} EverSince. 版權所有。"
-  }
+  "loading": "正在加載..."
 }

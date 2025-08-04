@@ -1,315 +1,369 @@
 'use client';
 
+import { useState, useRef, useEffect, FormEvent } from 'react';
 import Image from 'next/image';
-import { useState, useRef } from 'react';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import useEmblaCarousel from 'embla-carousel-react';
-import { CartItem, Experience } from '../../../core/types';
 
+import Nav from '../../../components/navigation/nav';
+import Footer from '../../../components/footer/footer';
+import { useCart } from '../../../../context/cartContext';
+import { Locale } from '../../../lib/locale';
+import { Experience, CartItem } from '../../../core/types';
+
+// Props for the component
 interface ExperienceViewProps {
-  experience: Experience;
-  onAddToCart: (item: CartItem) => void;
+  dictionary: {
+    experiencePage: {
+      description_tab: string;
+      luminary_fallback: string;
+      charity_fallback: string;
+      items_text: string;
+      notify_success_message_start: string;
+      notify_success_message_end: string;
+      landing_page_cover_alt: string;
+      coming_soon: string;
+      coming_soon_text: string;
+      email_placeholder: string;
+      notify_me_button: string;
+      experience_image_alt: string;
+      video_unsupported_text: string;
+      buy_now_button: string;
+      enter_now_button: string;
+      details_heading: string;
+      terms_heading: string;
+      enter_button: string;
+      price_not_available: string;
+      countdown: {
+        days: string;
+        hours: string;
+        minutes: string;
+        seconds: string;
+        launching_soon: string;
+      };
+    };
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      connect_with_us: string;
+      need_help: string;
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsofuse: string;
+      copyright_notice: string;
+    };
+  };
+  experienceData: Experience;
+  locale: Locale;
 }
 
-export default function ExperienceView({ experience, onAddToCart }: ExperienceViewProps) {
+// Props for the CountdownTimer helper
+interface CountdownTimerProps {
+    targetDate: string;
+    dictionary: {
+        days: string;
+        hours: string;
+        minutes: string;
+        seconds: string;
+        launching_soon: string;
+    }
+}
+
+// Helper component for the countdown timer
+const CountdownTimer = ({ targetDate, dictionary }: CountdownTimerProps) => {
+  const calculateTimeLeft = () => {
+    const difference = +new Date(targetDate) - +new Date();
+    let timeLeft: { [key: string]: number } = {};
+
+    if (difference > 0) {
+      timeLeft = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60),
+      };
+    }
+    return timeLeft;
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+    return () => clearTimeout(timer);
+  });
+
+  const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
+    if (value === undefined) return null;
+    const key = interval as 'days' | 'hours' | 'minutes' | 'seconds';
+    return (
+      <div key={interval} className="flex flex-col items-center mx-2">
+        <span className="text-4xl font-bold">{String(value).padStart(2, '0')}</span>
+        <span className="text-xs uppercase">{dictionary[key]}</span>
+      </div>
+    );
+  });
+
+  return (
+    <div className="flex justify-center my-8">
+      {timerComponents.length ? timerComponents : <span>{dictionary.launching_soon}</span>}
+    </div>
+  );
+};
+
+// The main view component
+export default function ExperienceView({ dictionary, experienceData, locale }: ExperienceViewProps) {
+  // Hooks must be called at the top level, before any conditional returns.
+  const { addToCart } = useCart();
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const [emblaRef] = useEmblaCarousel({ loop: true });
+  const priceSectionRef = useRef<HTMLDivElement>(null);
+  
+  // This state is now derived after the hooks
+  const tabs = [];
+  if (experienceData.experienceDescription) {
+    tabs.push({ id: 'experience-desc', title: dictionary.experiencePage?.description_tab, content: experienceData.experienceDescription });
+  }
+  if (experienceData.luminary?.luminaryDescription) {
+    tabs.push({ id: 'luminary-desc', title: `${experienceData.luminary.luminaryName || dictionary.experiencePage?.luminary_fallback}`, content: experienceData.luminary.luminaryDescription });
+  }
+  if (experienceData.charity?.charityDescription) {
+    tabs.push({ id: 'charity-desc', title: `${experienceData.charity.charityName || dictionary.experiencePage?.charity_fallback}`, content: experienceData.charity.charityDescription });
+  }
+
+  const [activeTabId, setActiveTabId] = useState(tabs.length > 0 ? tabs[0].id : null);
+
+  // Guard against undefined dictionary to prevent runtime crash.
+  if (!dictionary || !dictionary.experiencePage) {
+    console.error("Error: The 'dictionary' or 'dictionary.experiencePage' prop is undefined. Check that it is being passed correctly from the parent Server Component (page.tsx) and that your dictionary JSON files contain the 'experiencePage' key.");
+    return <div>Loading...</div>; 
+  }
+
+  // All other component logic comes after hooks and the early return.
+  const experience = experienceData;
+  const expDict = dictionary.experiencePage;
   const images = experience.experienceImage;
   const sweepstakesPrices = experience.sweepstakesPricing;
   const fixedPrice = experience.fixedPricing;
-
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
   const charityProfilePicUrl = experience.charity?.charityProfilePic?.url;
 
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
-
-  const [emblaRef] = useEmblaCarousel({ loop: true });
-
-  const isYouTubeEmbed = (url: string) => {
-    return url.includes('youtube.com/embed/') || url.includes('youtu.be/');
-  };
-
-  const tabs = [];
-
-  if (experience.experienceDescription) {
-    tabs.push({
-      id: 'experience-desc',
-      title: 'Description',
-      content: experience.experienceDescription,
-    });
-  }
-
-  if (experience.luminary?.luminaryDescription) {
-    tabs.push({
-      id: 'luminary-desc',
-      title: `${experience.luminary.luminaryName || 'Luminary'}`,
-      content: experience.luminary.luminaryDescription,
-    });
-  }
-
-  if (experience.charity?.charityDescription) {
-    tabs.push({
-      id: 'charity-desc',
-      title: `${experience.charity.charityName || 'Charity'}`,
-      content: experience.charity.charityDescription,
-    });
-  }
-
-  const [activeTabId, setActiveTabId] = useState(
-    tabs.length > 0 ? tabs[0].id : null
-  );
-
   const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
+  const isYouTubeEmbed = (url: string) => url.includes('youtube.com/embed/') || url.includes('youtu.be/');
+
+  const scrollToPriceSection = () => {
+    priceSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const handleSweepstakesEnterClick = (price: number, desc: string) => {
-    const item: CartItem = {
-      id: `${experience.slug}-sweepstakes-${price}`,
-      experienceDocumentId: experience.documentId,
-      name: `${experience.title}`,
-      description: desc,
-      price: price,
-      type: 'Sweepstakes',
-    };
-    onAddToCart(item);
+    const item: CartItem = { id: `${experience.slug}-sweepstakes-${price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: desc, price: price, type: 'Sweepstakes' };
+    addToCart(item);
   };
 
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
-        const item: CartItem = {
-            id: `${experience.slug}-fixed-${fixedPrice.price}`,
-            experienceDocumentId: experience.documentId,
-            name: `${experience.title}`,
-            description: `${fixedPrice.quantity} items`,
-            price: fixedPrice.price,
-            type: 'Fixed Price',
-        };
-        onAddToCart(item);
+      const item: CartItem = { id: `${experience.slug}-fixed-${fixedPrice.price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: `${fixedPrice.quantity} ${expDict.items_text}`, price: fixedPrice.price, type: 'Fixed Price' };
+      addToCart(item);
     }
   };
+  
+  const startDate = sweepstakesPrices?.startDate;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const isUpcoming = experience.type === 'Sweepstakes' && (!startDate || new Date(startDate) > today);
 
-  const priceSectionRef = useRef<HTMLDivElement>(null);
-
-  const scrollToPriceSection = () => {
-    if (priceSectionRef.current) {
-      priceSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleNotifySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const email = new FormData(event.currentTarget).get('email');
+    console.log('Email submitted for notification:', email);
+    alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
   };
 
+  // The main return combines the layout from the wrapper and the view logic
   return (
-    <main className="container mx-auto px-4 py-8">
-      <article className="flex flex-col gap-y-8">
-
-        <div className="flex flex-row gap-x-8">
-          <div className="w-2/3 mb-8">
-            {images && images.length > 0 && (
-                <div className="embla shadow-2xl mb-8" ref={emblaRef}>
-                  <div className="embla__container">
-                    {images.map((img) => (
-                      <div key={img.url} className="embla__slide">
-                        <div className="relative aspect-video w-full h-full">
-                          <Image
-                            src={img.url}
-                            alt={img.alternativeText || experience.title || 'Experience image'}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+    <>
+      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      
+      {isUpcoming ? (
+        // Upcoming Experience Landing Page
+        <main className="h-screen w-full overflow-hidden relative">
+          <Image src={experience.landingPageImage?.url || '/images/default-banner.jpg'} alt={experience.landingPageImage?.alternativeText || expDict.landing_page_cover_alt} fill className="object-cover" priority />
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="relative h-full w-full flex flex-col justify-center items-center text-white text-center p-8">
+            <div className="max-w-3xl">
+              <div className="text-4xl md:text-6xl font-bold mb-4">
+                {experience.landingPageHeading ? <BlocksRenderer content={experience.landingPageHeading} /> : <h1>{expDict.coming_soon}</h1>}
+              </div>
+              <div className="prose prose-invert lg:prose-xl max-w-2xl text-lg text-neutral-200 leading-relaxed mx-auto mb-8">
+                {experience.landingPageText ? <BlocksRenderer content={experience.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
+              </div>
+              {startDate && <CountdownTimer targetDate={startDate} dictionary={expDict.countdown} />}
+              <form onSubmit={handleNotifySubmit} className="w-full max-w-md mx-auto mt-8">
+                <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
+                <div className="flex flex-col sm:flex-row items-center gap-2">
+                  <input id="email-signup" type="email" name="email" required placeholder={expDict.email_placeholder} className="w-full px-4 py-3 text-black rounded-md border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+                  <button type="submit" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md transition-colors duration-300 whitespace-nowrap">{expDict.notify_me_button}</button>
                 </div>
-            )}
+              </form>
+            </div>
+          </div>
+        </main>
+      ) : (
+        // Main Experience View
+        <main className="container mx-auto px-4 py-8">
+          <article className="flex flex-col gap-y-8">
+            <div className="flex flex-row gap-x-8">
+              <div className="w-2/3 mb-8">
+                {images && images.length > 0 && (
+                    <div className="embla shadow-2xl mb-8" ref={emblaRef}>
+                      <div className="embla__container">
+                        {images.map((img) => (
+                          <div key={img.url} className="embla__slide">
+                            <div className="relative aspect-video w-full h-full">
+                              <Image src={img.url} alt={img.alternativeText || experience.title || expDict.experience_image_alt} fill className="object-cover" />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                )}
 
-            {experience.experienceVideo && (
-              <div className="mb-8 overflow-hidden shadow-xl">
-                {isYouTubeEmbed(experience.experienceVideo) ? (
-                  <div className="relative" style={{ paddingBottom: '56.25%', height: 0 }}>
-                    <iframe
-                      src={experience.experienceVideo.startsWith('https://youtu.be/') ? experience.experienceVideo.replace('https://youtu.be/', 'https://www.youtube.com/embed/') : experience.experienceVideo}
-                      title="Experience Video"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute top-0 left-0 w-full h-full"
-                    ></iframe>
+                {experience.experienceVideo && (
+                  <div className="mb-8 overflow-hidden shadow-xl">
+                    {isYouTubeEmbed(experience.experienceVideo) ? (
+                      <div className="relative" style={{ paddingBottom: '56.25%', height: 0 }}>
+                        <iframe src={experience.experienceVideo.startsWith('https://youtu.be/') ? experience.experienceVideo.replace('https://youtu.be/', 'https://www.youtube.com/embed/') : experience.experienceVideo} title="Experience Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="absolute top-0 left-0 w-full h-full"></iframe>
+                      </div>
+                    ) : (
+                      <video controls className="w-full h-auto" src={experience.experienceVideo} preload="metadata">
+                        {expDict.video_unsupported_text}
+                      </video>
+                    )}
                   </div>
+                )}
+
+                {tabs.length > 0 && (
+                  <div className="bg-neutral-100 shadow-xl mb-8">
+                    <div className="flex border-b border-gray-200">
+                      {tabs.map((tab) => (
+                        <button key={tab.id} className={`flex-1 py-4 text-sm font-semibold focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-black bg-neutral-200' : 'text-gray-600 hover:text-gray-800'}`} onClick={() => setActiveTabId(tab.id)}>
+                          {tab.title}
+                        </button>
+                      ))}
+                    </div>
+                    {currentTabContent && (
+                      <div className="prose lg:prose-xl text-sm px-6 py-4 max-w-none min-h-[300px] overflow-y-auto">
+                        <BlocksRenderer content={currentTabContent} />
+                        {activeTabId === 'luminary-desc' && luminaryProfilePicUrl && (
+                          <div className="mt-6 flex justify-center">
+                            <Image src={luminaryProfilePicUrl} alt="Luminary Profile Pic" height={300} width={200} />
+                          </div>
+                        )}
+                        {activeTabId === 'charity-desc' && charityProfilePicUrl && (
+                          <div className="mt-6 flex justify-center">
+                            <Image src={charityProfilePicUrl} alt="Charity Profile Pic" height={300} width={200} className="rounded-lg shadow-md" />
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+              
+              <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
+                <h1 className="text-4xl font-bold text-gray-900 mb-4">{experience.title}</h1>
+                {experience.charity?.charityName && <h3 className="text-sm text-gray-900 mb-4">{experience.charity.charityName}</h3>}
+                {experience.type === 'Fixed Price' ? (
+                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
                 ) : (
-                  <video
-                    controls
-                    className="w-full h-auto"
-                    src={experience.experienceVideo}
-                    preload="metadata"
-                  >
-                    Your browser does not support the video tag.
-                  </video>
+                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>{expDict.enter_now_button}</button>
                 )}
+                <div className="bg-neutral-100 px-3 py-4 border-t border-l border-r border-neutral-300">
+                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsDetailsOpen(!isDetailsOpen)} aria-expanded={isDetailsOpen}>
+                    <h2>{expDict.details_heading}</h2>
+                    <span className="text-neutral-500 cursor-pointer">{isDetailsOpen ? '▲' : '▼'}</span>
+                  </button>
+                  {isDetailsOpen && experience.experienceDetails && (
+                    <div className="prose lg:prose-xl max-w-none text-sm mt-4">
+                      <BlocksRenderer content={experience.experienceDetails} />
+                    </div>
+                  )}
+                </div>
+                <div className="bg-neutral-100 px-3 py-4 border-1 border-neutral-300">
+                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsTermsOpen(!isTermsOpen)} aria-expanded={isTermsOpen}>
+                    <h2>{expDict.terms_heading}</h2>
+                    <span className="text-neutral-500 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
+                  </button>
+                  {isTermsOpen && experience.termsofuse && (
+                    <div className="prose lg:prose-xl max-w-none text-sm mt-4">
+                      <BlocksRenderer content={experience.termsofuse} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {experience.type !== 'Fixed Price' && sweepstakesPrices && (
+              <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
+                <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                  <div>{sweepstakesPrices.priceOption1}</div>
+                  <div>{sweepstakesPrices.priceDescription1}</div>
+                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceDescription1)}>{expDict.enter_button}</button>
+                </div>
+                <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                  <div>{sweepstakesPrices.priceOption2}</div>
+                  <div>{sweepstakesPrices.priceDescription2}</div>
+                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceDescription2)}>{expDict.enter_button}</button>
+                </div>
+                <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                  <div>{sweepstakesPrices.priceOption3}</div>
+                  <div>{sweepstakesPrices.priceDescription3}</div>
+                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceDescription3)}>{expDict.enter_button}</button>
+                </div>
+                <div className="flex flex-col justify-center items-center border-1 aspect-square">
+                  <div>{sweepstakesPrices.priceOption4}</div>
+                  <div>{sweepstakesPrices.priceDescription4}</div>
+                  <button className="bg-black text-white px-3 py-2 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceDescription4)}>{expDict.enter_button}</button>
+                </div>
               </div>
             )}
 
-            {tabs.length > 0 && (
-              <div className="bg-neutral-100 shadow-xl mb-8">
-                <div className="flex border-b border-gray-200">
-                  {tabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      className={`flex-1 py-4 text-sm font-semibold focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${
-                        activeTabId === tab.id
-                          ? 'text-black bg-neutral-200'
-                          : 'text-gray-600 hover:text-gray-800'
-                      }`}
-                      onClick={() => setActiveTabId(tab.id)}
-                    >
-                      {tab.title}
-                    </button>
-                  ))}
+            {experience.type === 'Fixed Price' && fixedPrice && (
+                <div className="bg-neutral-100 shadow-xl p-8 flex flex-col items-center">
+                    <div className="text-2xl font-bold mb-2">
+                      {fixedPrice.price !== null && fixedPrice.price !== undefined ? `$${fixedPrice.price.toFixed(2)}` : expDict.price_not_available}
+                    </div>
+                    <div className="text-sm text-gray-700 mb-4">{fixedPrice.quantity} {expDict.items_text}</div>
+                    <button className="bg-black text-white px-8 py-3" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
                 </div>
-
-                {currentTabContent && (
-                  <div className="prose lg:prose-xl text-sm px-6 py-4 max-w-none min-h-[300px] overflow-y-auto">
-                    <BlocksRenderer content={currentTabContent} />
-
-                    {activeTabId === 'luminary-desc' && luminaryProfilePicUrl && (
-                      <div className="mt-6 flex justify-center">
-                        <Image
-                          src={luminaryProfilePicUrl}
-                          alt="Luminary Profile Pic"
-                          height={300}
-                          width={200}
-                        />
-                      </div>
-                    )}
-
-                    {activeTabId === 'charity-desc' && charityProfilePicUrl && (
-                      <div className="mt-6 flex justify-center">
-                        <Image
-                          src={charityProfilePicUrl}
-                          alt="Charity Profile Pic"
-                          height={300}
-                          width={200}
-                          className="rounded-lg shadow-md"
-                        />
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
             )}
-          </div>
-          
-          <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">{experience.title}</h1>
+          </article>
+        </main>
+      )}
 
-            {experience.charity?.charityName && (
-              <h3 className="text-sm text-gray-900 mb-4">{experience.charity.charityName}</h3>
-            )}
-
-            {experience.type === 'Fixed Price' ? (
-              <button
-                className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer"
-                onClick={handleFixedPriceBuyClick}
-              >
-                Buy Now
-              </button>
-            ) : (
-              <button
-                className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer"
-                onClick={scrollToPriceSection}
-              >
-                Enter Now
-              </button>
-            )}
-            
-            <div className="bg-neutral-100 px-3 py-4 border-t border-l border-r border-neutral-300">
-              <button
-                className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none"
-                onClick={() => setIsDetailsOpen(!isDetailsOpen)}
-                aria-expanded={isDetailsOpen}
-              >
-                <h2>Details</h2>
-                <span className="text-neutral-500 cursor-pointer">{isDetailsOpen ? '▲' : '▼'}</span>
-              </button>
-              {isDetailsOpen && experience.experienceDetails && (
-                <div className="prose lg:prose-xl max-w-none text-sm mt-4">
-                  <BlocksRenderer content={experience.experienceDetails} />
-                </div>
-              )}
-            </div>
-
-            <div className="bg-neutral-100 px-3 py-4 border-1 border-neutral-300">
-              <button
-                className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none"
-                onClick={() => setIsTermsOpen(!isTermsOpen)}
-                aria-expanded={isTermsOpen}
-              >
-                <h2>Terms and Conditions</h2>
-                <span className="text-neutral-500 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
-              </button>
-              {isTermsOpen && experience.termsAndConditions && (
-                <div className="prose lg:prose-xl max-w-none text-sm mt-4">
-                  <BlocksRenderer content={experience.termsAndConditions} />
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {experience.type !== 'Fixed Price' && sweepstakesPrices && (
-          <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
-            <div className="flex flex-col justify-center items-center border-1 aspect-square">
-              <div>{sweepstakesPrices.priceOption1}</div>
-              <div>{sweepstakesPrices.priceDescription1}</div>
-              <button
-                className="bg-black text-white px-3 py-2 cursor-pointer"
-                onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceDescription1)}
-              >
-                Enter
-              </button>
-            </div>
-            <div className="flex flex-col justify-center items-center border-1 aspect-square">
-              <div>{sweepstakesPrices.priceOption2}</div>
-              <div>{sweepstakesPrices.priceDescription2}</div>
-              <button
-                className="bg-black text-white px-3 py-2 cursor-pointer"
-                onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceDescription2)}
-              >
-                Enter
-              </button>
-            </div>
-            <div className="flex flex-col justify-center items-center border-1 aspect-square">
-              <div>{sweepstakesPrices.priceOption3}</div>
-              <div>{sweepstakesPrices.priceDescription3}</div>
-              <button
-                className="bg-black text-white px-3 py-2 cursor-pointer"
-                onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceDescription3)}
-              >
-                Enter
-              </button>
-            </div>
-            <div className="flex flex-col justify-center items-center border-1 aspect-square">
-              <div>{sweepstakesPrices.priceOption4}</div>
-              <div>{sweepstakesPrices.priceDescription4}</div>
-              <button
-                className="bg-black text-white px-3 py-2 cursor-pointer"
-                onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceDescription4)}
-              >
-                Enter
-              </button>
-            </div>
-          </div>
-        )}
-
-        {experience.type === 'Fixed Price' && fixedPrice && (
-            <div className="bg-neutral-100 shadow-xl p-8 flex flex-col items-center">
-                <div className="text-2xl font-bold mb-2">${fixedPrice.price.toFixed(2)}</div>
-                <div className="text-sm text-gray-700 mb-4">{fixedPrice.quantity} items</div>
-                <button
-                    className="bg-black text-white px-8 py-3"
-                    onClick={handleFixedPriceBuyClick}
-                >
-                    Buy Now
-                </button>
-            </div>
-        )}
-
-      </article>
-    </main>
+      <Footer dictionary={dictionary.footer} />
+    </>
   );
 }

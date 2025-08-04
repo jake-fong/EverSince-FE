@@ -28,8 +28,6 @@ async function getHomeBannerData(locale: Locale) {
 async function getAllExperiences(locale: Locale) {
   const apiUrl = `${strapiUrl}/api/experiences?populate=*&locale=${locale}`;
 
-  console.log("Fetching experience from URL:", apiUrl);
-
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
 

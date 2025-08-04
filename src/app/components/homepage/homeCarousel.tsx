@@ -36,7 +36,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           return (
             <div className="embla__slide" key={banner.id}>
               <Link href={absoluteLink} className="block">
-                <div className="relative w-full" style={{ height: '400px' }}>
+                <div className="relative w-full aspect-[4/1]">
                   <Image
                     src={banner.heroBanner.url}
                     alt={banner.heroBanner.alternativeText || 'Hero Banner'}

@@ -1,0 +1,197 @@
+'use client';
+
+import { useState, useMemo, Suspense, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Experience } from '@/app/core/types';
+import Nav from '@/app/components/navigation/nav';
+import Footer from '@/app/components/footer/footer';
+import { Locale } from '@/app/lib/locale';
+
+interface ExperienceGridViewProps {
+  experiences: Experience[];
+  dictionary: {
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+      fixed_price: string;
+    };
+    footer: {
+      connect_with_us: string;
+      need_help: string;
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsofuse: string;
+      copyright_notice: string;
+    };
+    experience_grid: {
+      filter_all: string;
+      filter_current: string;
+      filter_upcoming: string;
+      filter_past: string;
+      filter_sweepstakes: string;
+      filter_fixed_price: string;
+      no_results: string;
+      experience_image_alt: string;
+    };
+  };
+  locale: Locale;
+}
+
+type FilterType = 'all' | 'current' | 'upcoming' | 'past' | 'sweepstakes' | 'fixed-price';
+
+function GridViewContent({ experiences, dictionary, locale }: ExperienceGridViewProps) {
+  const searchParams = useSearchParams();
+  const filterQuery = searchParams.get('filter');
+
+  const getValidFilter = (filter: string | null): FilterType => {
+    const validFilters: FilterType[] = ['current', 'upcoming', 'past', 'sweepstakes', 'fixed-price'];
+    if (filter && validFilters.includes(filter as FilterType)) {
+      return filter as FilterType;
+    }
+    return 'all';
+  };
+
+  const [activeFilter, setActiveFilter] = useState<FilterType>(() => getValidFilter(filterQuery));
+  
+  // This useEffect hook listens for changes in the URL and updates the filter state
+  useEffect(() => {
+    setActiveFilter(getValidFilter(filterQuery));
+  }, [filterQuery]);
+
+  const expGridDict = dictionary.experience_grid;
+
+  const filteredAndSortedExperiences = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let filtered = experiences;
+
+    if (activeFilter !== 'all') {
+        filtered = experiences.filter(exp => {
+            switch (activeFilter) {
+                case 'current':
+                  const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
+                  const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
+                  return isCurrentSweepstakes || isCurrentFixedPrice;
+                
+                case 'upcoming':
+                  const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
+                  const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
+                  return hasFutureStartDate || hasNoStartDate;
+
+                case 'past':
+                  const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
+                  const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
+                  return isPastSweepstakes || isSoldOutFixedPrice;
+                
+                case 'sweepstakes':
+                  return exp.type === 'Sweepstakes';
+
+                case 'fixed-price':
+                  return exp.type === 'Fixed Price';
+
+                default:
+                  return true;
+            }
+        });
+    }
+    
+    // Sort the filtered results by ID in descending order
+    return filtered.sort((a, b) => b.id - a.id);
+
+  }, [activeFilter, experiences]);
+
+  const filters: { key: FilterType; label: string }[] = [
+    { key: 'all', label: expGridDict.filter_all },
+    { key: 'current', label: expGridDict.filter_current },
+    { key: 'upcoming', label: expGridDict.filter_upcoming },
+    { key: 'past', label: expGridDict.filter_past },
+    { key: 'sweepstakes', label: expGridDict.filter_sweepstakes },
+    { key: 'fixed-price', label: expGridDict.filter_fixed_price },
+  ];
+
+  return (
+    <>
+      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <main className="px-8 py-12">
+        <div className="flex justify-center items-center flex-wrap gap-4 mb-12">
+          {filters.map(filter => (
+            <button
+              key={filter.key}
+              onClick={() => setActiveFilter(filter.key)}
+              className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
+                activeFilter === filter.key
+                  ? 'bg-neutral-900 text-white'
+                  : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
+        {filteredAndSortedExperiences.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredAndSortedExperiences.map((experience) => {
+              const imageUrl = experience.experienceImage?.[0]?.url;
+              const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
+              const luminaryName = experience.luminary?.luminaryName;
+              const charityName = experience.charity?.charityName;
+
+              return (
+                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
+                  <div className="relative">
+                    <Image
+                      src={imageUrl || '/images/default-banner.jpg'}
+                      alt={imageAlt}
+                      width={600}
+                      height={400}
+                      className="w-full h-48 object-cover"
+                    />
+                  </div>
+                  <div className="p-4 bg-white">
+                    <h3 className="text-lg font-semibold text-gray-800 truncate">
+                      {experience.title}
+                    </h3>
+                    {luminaryName && <p className="text-sm text-gray-600 mt-1">{luminaryName}</p>}
+                    {charityName && <p className="text-sm text-gray-500 mt-1">{charityName}</p>}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-center text-gray-500 py-20">
+            <p>{expGridDict.no_results}</p>
+          </div>
+        )}
+      </main>
+      <Footer dictionary={dictionary.footer} />
+    </>
+  );
+}
+
+export default function ExperienceGridView(props: ExperienceGridViewProps) {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <GridViewContent {...props} />
+    </Suspense>
+  );
+}
