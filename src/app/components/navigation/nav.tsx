@@ -14,6 +14,7 @@ interface NavProps {
   dictionary: {
     experiences: string;
     sweepstakes: string;
+    fixed_price: string;
     categories: string;
     locations: string;
     account: string;
@@ -300,7 +301,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
             </li>
             <li>
               <Link href="/experience?filter=fixed-price" className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.experiences}
+                {dictionary.fixed_price}
               </Link>
             </li>
             <li>
