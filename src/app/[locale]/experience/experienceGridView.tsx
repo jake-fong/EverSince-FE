@@ -1,0 +1,121 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Experience } from '@/app/core/types';
+import Nav from '@/app/components/navigation/nav';
+import Footer from '@/app/components/footer/footer';
+import { Locale } from '@/app/lib/locale';
+
+interface ExperienceGridViewProps {
+  experiences: Experience[];
+  dictionary: any; // Using 'any' for simplicity, should be typed more strictly
+  locale: Locale;
+}
+
+type FilterType = 'all' | 'current' | 'upcoming' | 'past';
+
+export default function ExperienceGridView({ experiences, dictionary, locale }: ExperienceGridViewProps) {
+  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+
+  const filteredExperiences = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (activeFilter === 'all') {
+      return experiences;
+    }
+
+    return experiences.filter(exp => {
+      switch (activeFilter) {
+        case 'current':
+          const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
+          const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
+          return isCurrentSweepstakes || isCurrentFixedPrice;
+        
+        case 'upcoming':
+          const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
+          const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
+          return hasFutureStartDate || hasNoStartDate;
+
+        case 'past':
+          const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
+          const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
+          return isPastSweepstakes || isSoldOutFixedPrice;
+        
+        default:
+          return true;
+      }
+    });
+  }, [activeFilter, experiences]);
+
+  const filters: { key: FilterType; label: string }[] = [
+    { key: 'all', label: 'All' }, // Replace with dictionary keys later
+    { key: 'current', label: 'Current' },
+    { key: 'upcoming', label: 'Upcoming' },
+    { key: 'past', label: 'Past' },
+  ];
+
+  return (
+    <>
+      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <main className="container mx-auto px-4 py-12">
+        {/* Filter Buttons Section */}
+        <div className="flex justify-center items-center gap-4 mb-12">
+          {filters.map(filter => (
+            <button
+              key={filter.key}
+              onClick={() => setActiveFilter(filter.key)}
+              className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors duration-200 ${
+                activeFilter === filter.key
+                  ? 'bg-neutral-900 text-white'
+                  : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Experiences Grid */}
+        {filteredExperiences.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {filteredExperiences.map((experience) => {
+              const imageUrl = experience.experienceImage?.[0]?.url;
+              const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || "Experience Image";
+              const luminaryName = experience.luminary?.luminaryName;
+              const charityName = experience.charity?.charityName;
+
+              return (
+                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl rounded-lg">
+                  <div className="relative">
+                    <Image
+                      src={imageUrl || '/images/default-banner.jpg'}
+                      alt={imageAlt}
+                      width={600}
+                      height={400}
+                      className="w-full h-48 object-cover"
+                    />
+                  </div>
+                  <div className="p-4 bg-white">
+                    <h3 className="text-lg font-semibold text-gray-800 truncate">
+                      {experience.title}
+                    </h3>
+                    {luminaryName && <p className="text-sm text-gray-600 mt-1">{luminaryName}</p>}
+                    {charityName && <p className="text-sm text-gray-500 mt-1">{charityName}</p>}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-center text-gray-500 py-20">
+            <p>No experiences found for this filter.</p>
+          </div>
+        )}
+      </main>
+      <Footer dictionary={dictionary.footer} />
+    </>
+  );
+}
