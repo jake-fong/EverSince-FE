@@ -9,7 +9,6 @@ import Nav from '../../../components/navigation/nav';
 import Footer from '../../../components/footer/footer';
 import { useCart } from '../../../../context/cartContext';
 import { Locale } from '../../../lib/locale';
-import { Dictionary } from '../../../lib/dictionaries';
 import { Experience, CartItem } from '../../../core/types';
 
 // Props for the component
@@ -77,15 +76,34 @@ const CountdownTimer = ({ targetDate, dictionary }: CountdownTimerProps) => {
 
 // The main view component
 export default function ExperienceView({ dictionary, experienceData, locale }: ExperienceViewProps) {
-  // Logic from the original ExperienceWrapper
+  // Hooks must be called at the top level, before any conditional returns.
   const { addToCart } = useCart();
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const [emblaRef] = useEmblaCarousel({ loop: true });
+  const priceSectionRef = useRef<HTMLDivElement>(null);
+  
+  // This state is now derived after the hooks
+  const tabs = [];
+  if (experienceData.experienceDescription) {
+    tabs.push({ id: 'experience-desc', title: dictionary.experiencePage?.description_tab, content: experienceData.experienceDescription });
+  }
+  if (experienceData.luminary?.luminaryDescription) {
+    tabs.push({ id: 'luminary-desc', title: `${experienceData.luminary.luminaryName || dictionary.experiencePage?.luminary_fallback}`, content: experienceData.luminary.luminaryDescription });
+  }
+  if (experienceData.charity?.charityDescription) {
+    tabs.push({ id: 'charity-desc', title: `${experienceData.charity.charityName || dictionary.experiencePage?.charity_fallback}`, content: experienceData.charity.charityDescription });
+  }
+
+  const [activeTabId, setActiveTabId] = useState(tabs.length > 0 ? tabs[0].id : null);
 
   // Guard against undefined dictionary to prevent runtime crash.
   if (!dictionary || !dictionary.experiencePage) {
-    console.error("Error: The 'dictionary' or 'dictionary.experience_page' prop is undefined. Check that it is being passed correctly from the parent Server Component (page.tsx) and that your dictionary JSON files contain the 'experience_page' key.");
-    return
+    console.error("Error: The 'dictionary' or 'dictionary.experiencePage' prop is undefined. Check that it is being passed correctly from the parent Server Component (page.tsx) and that your dictionary JSON files contain the 'experiencePage' key.");
+    return <div>Loading...</div>; 
   }
 
+  // All other component logic comes after hooks and the early return.
   const experience = experienceData;
   const expDict = dictionary.experiencePage;
   const images = experience.experienceImage;
@@ -94,26 +112,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
   const charityProfilePicUrl = experience.charity?.charityProfilePic?.url;
 
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
-  const [emblaRef] = useEmblaCarousel({ loop: true });
-  const priceSectionRef = useRef<HTMLDivElement>(null);
+  const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
   const isYouTubeEmbed = (url: string) => url.includes('youtube.com/embed/') || url.includes('youtu.be/');
-
-  const tabs = [];
-  if (experience.experienceDescription) {
-    tabs.push({ id: 'experience-desc', title: expDict.description_tab, content: experience.experienceDescription });
-  }
-  if (experience.luminary?.luminaryDescription) {
-    tabs.push({ id: 'luminary-desc', title: `${experience.luminary.luminaryName || expDict.luminary_fallback}`, content: experience.luminary.luminaryDescription });
-  }
-  if (experience.charity?.charityDescription) {
-    tabs.push({ id: 'charity-desc', title: `${experience.charity.charityName || expDict.charity_fallback}`, content: experience.charity.charityDescription });
-  }
-
-  const [activeTabId, setActiveTabId] = useState(tabs.length > 0 ? tabs[0].id : null);
-  const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
   const scrollToPriceSection = () => {
     priceSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -121,13 +122,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
   const handleSweepstakesEnterClick = (price: number, desc: string) => {
     const item: CartItem = { id: `${experience.slug}-sweepstakes-${price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: desc, price: price, type: 'Sweepstakes' };
-    addToCart(item); // Directly use addToCart from the hook
+    addToCart(item);
   };
 
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
       const item: CartItem = { id: `${experience.slug}-fixed-${fixedPrice.price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: `${fixedPrice.quantity} ${expDict.items_text}`, price: fixedPrice.price, type: 'Fixed Price' };
-      addToCart(item); // Directly use addToCart from the hook
+      addToCart(item);
     }
   };
   
@@ -143,6 +144,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
   };
 
+  // The main return combines the layout from the wrapper and the view logic
   return (
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
