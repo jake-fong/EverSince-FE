@@ -45,6 +45,7 @@ interface ExperienceViewProps {
     navigation: {
       experiences: string;
       sweepstakes: string;
+      fixed_price: string;
       categories: string;
       locations: string;
       account: string;
