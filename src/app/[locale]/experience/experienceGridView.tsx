@@ -23,6 +23,8 @@ interface ExperienceGridViewProps {
       fixed_price: string;
     };
     footer: {
+      connect_with_us: string;
+      need_help: string;
       experience: string;
       experiences: string;
       sweepstakes: string;
@@ -35,7 +37,7 @@ interface ExperienceGridViewProps {
       impact: string;
       support: string;
       privacy: string;
-      termsandconditions: string;
+      termsofuse: string;
       copyright_notice: string;
     };
     experience_grid: {

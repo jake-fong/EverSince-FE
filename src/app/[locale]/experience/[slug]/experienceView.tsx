@@ -53,6 +53,8 @@ interface ExperienceViewProps {
       logout: string;
     };
     footer: {
+      connect_with_us: string;
+      need_help: string;
       experience: string;
       experiences: string;
       sweepstakes: string;
@@ -65,7 +67,7 @@ interface ExperienceViewProps {
       impact: string;
       support: string;
       privacy: string;
-      termsandconditions: string;
+      termsofuse: string;
       copyright_notice: string;
     };
   };
@@ -314,9 +316,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     <h2>{expDict.terms_heading}</h2>
                     <span className="text-neutral-500 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
                   </button>
-                  {isTermsOpen && experience.termsAndConditions && (
+                  {isTermsOpen && experience.termsofuse && (
                     <div className="prose lg:prose-xl max-w-none text-sm mt-4">
-                      <BlocksRenderer content={experience.termsAndConditions} />
+                      <BlocksRenderer content={experience.termsofuse} />
                     </div>
                   )}
                 </div>

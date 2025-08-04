@@ -63,7 +63,7 @@ export interface Experience {
   type?: string;
   experienceDescription?: BlocksContent;
   experienceDetails?: BlocksContent;
-  termsAndConditions?: BlocksContent;
+  termsofuse?: BlocksContent;
   experienceVideo?: string;
   sweepstakesPricing?: {
     startDate: string;

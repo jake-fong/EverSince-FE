@@ -17,7 +17,7 @@ interface FooterProps {
     impact: string;
     support: string;
     privacy: string;
-    termsandconditions: string;
+    termsofuse: string;
     copyright_notice: string;
   };
 }
@@ -106,8 +106,8 @@ export default function Footer({ dictionary }: FooterProps) {
             <Link href="/privacy">
               {dictionary.privacy}
             </Link>
-            <Link href="/termsandconditions">
-              {dictionary.termsandconditions}
+            <Link href="/termsofuse">
+              {dictionary.termsofuse}
             </Link>
           </div>
         </div>

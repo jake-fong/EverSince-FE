@@ -37,6 +37,8 @@ interface HomeViewProps {
       logout: string;
     };
     footer: {
+      connect_with_us: string;
+      need_help: string;
       experience: string;
       experiences: string;
       sweepstakes: string;
@@ -49,7 +51,7 @@ interface HomeViewProps {
       impact: string;
       support: string;
       privacy: string;
-      termsandconditions: string;
+      termsofuse: string;
       copyright_notice: string;
     };
     homepage: {
