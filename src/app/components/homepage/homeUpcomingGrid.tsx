@@ -13,9 +13,24 @@ export default function HomeUpcomingGrid({ experiences }: { experiences: Experie
 
   // Sort by start date, soonest first
   const sortedExperiences = [...experiences].sort((a, b) => {
-    const dateA = a.sweepstakesPricing?.startDate ? new Date(a.sweepstakesPricing.startDate).getTime() : Infinity;
-    const dateB = b.sweepstakesPricing?.startDate ? new Date(b.sweepstakesPricing.startDate).getTime() : Infinity;
-    return dateA - dateB;
+    const aHasDate = a.sweepstakesPricing?.startDate;
+    const bHasDate = b.sweepstakesPricing?.startDate;
+
+    // Group experiences with a startDate first, then those without.
+    if (aHasDate && bHasDate) {
+      // If both have a date, sort by date in descending order (newest first).
+      // Corrected: Use the aHasDate and bHasDate variables directly.
+      return new Date(bHasDate).getTime() - new Date(aHasDate).getTime();
+    } else if (aHasDate) {
+      // If only 'a' has a date, it should come first.
+      return -1;
+    } else if (bHasDate) {
+      // If only 'b' has a date, it should come first.
+      return 1;
+    } else {
+      // If neither has a date, sort by ID in descending order.
+      return b.id - a.id;
+    }
   });
 
   return (
