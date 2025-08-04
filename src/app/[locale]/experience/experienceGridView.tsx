@@ -63,35 +63,39 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
   
   const expGridDict = dictionary.experience_grid;
 
-  const filteredExperiences = useMemo(() => {
+  const filteredAndSortedExperiences = useMemo(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    if (activeFilter === 'all') {
-      return experiences;
+    let filtered = experiences;
+
+    if (activeFilter !== 'all') {
+        filtered = experiences.filter(exp => {
+            switch (activeFilter) {
+                case 'current':
+                const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
+                const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
+                return isCurrentSweepstakes || isCurrentFixedPrice;
+                
+                case 'upcoming':
+                const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
+                const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
+                return hasFutureStartDate || hasNoStartDate;
+
+                case 'past':
+                const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
+                const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
+                return isPastSweepstakes || isSoldOutFixedPrice;
+                
+                default:
+                return true;
+            }
+        });
     }
+    
+    // Sort the filtered results by ID in descending order
+    return filtered.sort((a, b) => b.id - a.id);
 
-    return experiences.filter(exp => {
-      switch (activeFilter) {
-        case 'current':
-          const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
-          const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
-          return isCurrentSweepstakes || isCurrentFixedPrice;
-        
-        case 'upcoming':
-          const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
-          const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
-          return hasFutureStartDate || hasNoStartDate;
-
-        case 'past':
-          const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
-          const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
-          return isPastSweepstakes || isSoldOutFixedPrice;
-        
-        default:
-          return true;
-      }
-    });
   }, [activeFilter, experiences]);
 
   const filters: { key: FilterType; label: string }[] = [
@@ -105,6 +109,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
       <main className="container mx-auto px-4 py-12">
+        {/* Filter Buttons Section */}
         <div className="flex justify-center items-center gap-4 mb-12">
           {filters.map(filter => (
             <button
@@ -121,9 +126,10 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
           ))}
         </div>
 
-        {filteredExperiences.length > 0 ? (
+        {/* Experiences Grid */}
+        {filteredAndSortedExperiences.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filteredExperiences.map((experience) => {
+            {filteredAndSortedExperiences.map((experience) => {
               const imageUrl = experience.experienceImage?.[0]?.url;
               const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
               const luminaryName = experience.luminary?.luminaryName;
