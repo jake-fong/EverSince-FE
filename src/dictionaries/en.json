@@ -91,6 +91,15 @@
     "loggingOut": "Logging out..."
   },
 
+  "experience_grid": {
+    "filter_all": "All",
+    "filter_current": "Current",
+    "filter_upcoming": "Upcoming",
+    "filter_past": "Past",
+    "no_results": "No experiences found for this filter.",
+    "experience_image_alt": "Experience Image"
+  },
+
   "experiencePage": {
     "description_tab": "Description",
     "luminary_fallback": "Luminary",

@@ -91,6 +91,15 @@
     "loggingOut": "正在登出..."
   },
 
+  "experience_grid": {
+    "filter_all": "全部",
+    "filter_current": "進行中",
+    "filter_upcoming": "即將推出",
+    "filter_past": "已結束",
+    "no_results": "找不到符合此篩選條件的體驗活動。",
+    "experience_image_alt": "體驗圖片"
+  },
+
   "experiencePage": {
     "description_tab": "說明",
     "luminary_fallback": "名人",

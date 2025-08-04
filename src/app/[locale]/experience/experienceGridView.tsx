@@ -10,7 +10,18 @@ import { Locale } from '@/app/lib/locale';
 
 interface ExperienceGridViewProps {
   experiences: Experience[];
-  dictionary: any; // Using 'any' for simplicity, should be typed more strictly
+  dictionary: {
+    navigation: any; // Kept as any to match other components, can be tightened
+    footer: any; // Kept as any to match other components, can be tightened
+    experience_grid: {
+      filter_all: string;
+      filter_current: string;
+      filter_upcoming: string;
+      filter_past: string;
+      no_results: string;
+      experience_image_alt: string;
+    };
+  };
   locale: Locale;
 }
 
@@ -18,6 +29,7 @@ type FilterType = 'all' | 'current' | 'upcoming' | 'past';
 
 export default function ExperienceGridView({ experiences, dictionary, locale }: ExperienceGridViewProps) {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const expGridDict = dictionary.experience_grid;
 
   const filteredExperiences = useMemo(() => {
     const today = new Date();
@@ -51,10 +63,10 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
   }, [activeFilter, experiences]);
 
   const filters: { key: FilterType; label: string }[] = [
-    { key: 'all', label: 'All' }, // Replace with dictionary keys later
-    { key: 'current', label: 'Current' },
-    { key: 'upcoming', label: 'Upcoming' },
-    { key: 'past', label: 'Past' },
+    { key: 'all', label: expGridDict.filter_all },
+    { key: 'current', label: expGridDict.filter_current },
+    { key: 'upcoming', label: expGridDict.filter_upcoming },
+    { key: 'past', label: expGridDict.filter_past },
   ];
 
   return (
@@ -83,7 +95,7 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {filteredExperiences.map((experience) => {
               const imageUrl = experience.experienceImage?.[0]?.url;
-              const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || "Experience Image";
+              const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
               const luminaryName = experience.luminary?.luminaryName;
               const charityName = experience.charity?.charityName;
 
@@ -111,7 +123,7 @@ export default function ExperienceGridView({ experiences, dictionary, locale }: 
           </div>
         ) : (
           <div className="text-center text-gray-500 py-20">
-            <p>No experiences found for this filter.</p>
+            <p>{expGridDict.no_results}</p>
           </div>
         )}
       </main>
