@@ -96,6 +96,8 @@
     "filter_current": "Current",
     "filter_upcoming": "Upcoming",
     "filter_past": "Past",
+    "filter_sweepstakes": "Sweepstakes",
+    "filter_fixed_price": "Fixed Price",
     "no_results": "No experiences found for this filter.",
     "experience_image_alt": "Experience Image"
   },

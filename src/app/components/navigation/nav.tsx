@@ -266,7 +266,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
 
       {/* Left Sidebar Content */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 bg-neutral-800 text-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-full w-80 bg-neutral-800 text-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
           isLeftSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -289,13 +289,18 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
 
           <ul className="text-center my-4 space-y-4">
             <li>
-              <Link href="/experience" className="text-sm" onClick={toggleLeftSidebar}>
+              <Link href="/experience?filter=all" className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.experiences}
               </Link>
             </li>
             <li>
-              <Link href="/sweepstakes" className="text-sm" onClick={toggleLeftSidebar}>
+              <Link href="/experience?filter=sweepstakes" className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.sweepstakes}
+              </Link>
+            </li>
+            <li>
+              <Link href="/experience?filter=fixed-price" className="text-sm" onClick={toggleLeftSidebar}>
+                {dictionary.experiences}
               </Link>
             </li>
             <li>
@@ -306,11 +311,6 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
             <li>
               <Link href="/locations" className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.locations}
-              </Link>
-            </li>
-            <li>
-              <Link href="/experience" className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.experiences}
               </Link>
             </li>
           </ul>

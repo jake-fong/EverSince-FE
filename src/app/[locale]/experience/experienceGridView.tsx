@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+import { useState, useMemo, Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,6 +20,7 @@ interface ExperienceGridViewProps {
       account: string;
       login: string;
       logout: string;
+      fixed_price: string;
     };
     footer: {
       experience: string;
@@ -41,6 +42,8 @@ interface ExperienceGridViewProps {
       filter_current: string;
       filter_upcoming: string;
       filter_past: string;
+      filter_sweepstakes: string;
+      filter_fixed_price: string;
       no_results: string;
       experience_image_alt: string;
     };
@@ -48,19 +51,27 @@ interface ExperienceGridViewProps {
   locale: Locale;
 }
 
-type FilterType = 'all' | 'current' | 'upcoming' | 'past';
+type FilterType = 'all' | 'current' | 'upcoming' | 'past' | 'sweepstakes' | 'fixed-price';
 
 function GridViewContent({ experiences, dictionary, locale }: ExperienceGridViewProps) {
   const searchParams = useSearchParams();
   const filterQuery = searchParams.get('filter');
 
-  const [activeFilter, setActiveFilter] = useState<FilterType>(() => {
-    if (filterQuery === 'current' || filterQuery === 'upcoming' || filterQuery === 'past') {
-      return filterQuery;
+  const getValidFilter = (filter: string | null): FilterType => {
+    const validFilters: FilterType[] = ['current', 'upcoming', 'past', 'sweepstakes', 'fixed-price'];
+    if (filter && validFilters.includes(filter as FilterType)) {
+      return filter as FilterType;
     }
     return 'all';
-  });
+  };
+
+  const [activeFilter, setActiveFilter] = useState<FilterType>(() => getValidFilter(filterQuery));
   
+  // This useEffect hook listens for changes in the URL and updates the filter state
+  useEffect(() => {
+    setActiveFilter(getValidFilter(filterQuery));
+  }, [filterQuery]);
+
   const expGridDict = dictionary.experience_grid;
 
   const filteredAndSortedExperiences = useMemo(() => {
@@ -73,22 +84,28 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
         filtered = experiences.filter(exp => {
             switch (activeFilter) {
                 case 'current':
-                const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
-                const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
-                return isCurrentSweepstakes || isCurrentFixedPrice;
+                  const isCurrentSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.startDate) <= today && new Date(exp.sweepstakesPricing.endDate) >= today;
+                  const isCurrentFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing && exp.fixedPricing.quantity > 0;
+                  return isCurrentSweepstakes || isCurrentFixedPrice;
                 
                 case 'upcoming':
-                const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
-                const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
-                return hasFutureStartDate || hasNoStartDate;
+                  const hasFutureStartDate = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.startDate && new Date(exp.sweepstakesPricing.startDate) > today;
+                  const hasNoStartDate = exp.type === 'Sweepstakes' && !exp.sweepstakesPricing?.startDate;
+                  return hasFutureStartDate || hasNoStartDate;
 
                 case 'past':
-                const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
-                const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
-                return isPastSweepstakes || isSoldOutFixedPrice;
+                  const isPastSweepstakes = exp.type === 'Sweepstakes' && exp.sweepstakesPricing?.endDate && new Date(exp.sweepstakesPricing.endDate) < today;
+                  const isSoldOutFixedPrice = exp.type === 'Fixed Price' && exp.fixedPricing?.quantity === 0;
+                  return isPastSweepstakes || isSoldOutFixedPrice;
                 
+                case 'sweepstakes':
+                  return exp.type === 'Sweepstakes';
+
+                case 'fixed-price':
+                  return exp.type === 'Fixed Price';
+
                 default:
-                return true;
+                  return true;
             }
         });
     }
@@ -103,19 +120,20 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
     { key: 'current', label: expGridDict.filter_current },
     { key: 'upcoming', label: expGridDict.filter_upcoming },
     { key: 'past', label: expGridDict.filter_past },
+    { key: 'sweepstakes', label: expGridDict.filter_sweepstakes },
+    { key: 'fixed-price', label: expGridDict.filter_fixed_price },
   ];
 
-   return (
+  return (
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
       <main className="px-8 py-12">
-        {/* Filter Buttons Section */}
-        <div className="flex justify-center items-center gap-4 mb-12">
+        <div className="flex justify-center items-center flex-wrap gap-4 mb-12">
           {filters.map(filter => (
             <button
               key={filter.key}
               onClick={() => setActiveFilter(filter.key)}
-              className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors duration-200 ${
+              className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
                 activeFilter === filter.key
                   ? 'bg-neutral-900 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
@@ -126,7 +144,6 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
           ))}
         </div>
 
-        {/* Experiences Grid */}
         {filteredAndSortedExperiences.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredAndSortedExperiences.map((experience) => {
@@ -169,7 +186,6 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
 }
 
 export default function ExperienceGridView(props: ExperienceGridViewProps) {
-  // Wrap the main content in Suspense to allow use of useSearchParams
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <GridViewContent {...props} />
