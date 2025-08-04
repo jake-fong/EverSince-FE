@@ -2,15 +2,15 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '../../../lib/dictionaries';
 import { Locale } from '../../../lib/locale';
 import { Experience } from '@/app/core/types';
-import ExperienceView from './experienceView';
+import ExperienceView from './experienceView'; // Corrected: Import ExperienceView
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
     locale: Locale;
-  };
+  }>;
 }
 
 // --- Data Fetching Functions (These are Server Functions) ---
