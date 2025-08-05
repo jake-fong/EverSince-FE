@@ -118,7 +118,10 @@
     "current_password_placeholder": "Current Password",
     "new_password_placeholder": "New Password",
     "confirm_password_placeholder": "Confirm New Password",
-    "update_password_button": "Update Password"
+    "update_password_button": "Update Password",
+    "edit_button": "Edit",
+    "save_button": "Save",
+    "cancel_button": "Cancel"
   },
 
   "experience_grid": {

@@ -9,6 +9,7 @@
     "login": "登入",
     "logout": "登出"
   },
+  
   "footer": {
     "connect_with_us": "關注我們",
     "need_help": "需要幫助？請發送電子郵件至:",
@@ -27,13 +28,16 @@
     "termsofuse": "使用條例",
     "copyright_notice": "© {year} EverSince. 版權所有。"
   },
+
   "homepage": {
     "current_experiences_title": "最新體驗",
     "upcoming_experiences_title": "即將開始",
     "past_experiences_title": "過往的體驗",
     "view_all": "查看更多"
   },
+
   "banner_load_error": "無法加載橫幅。",
+
   "login_page": {
     "title": "歡迎回來！",
     "subtitle": "登入您的帳戶",
@@ -60,6 +64,7 @@
     "error_magic_link_failed": "發送 Magic 連結失敗。請重試。",
     "error_magic_login_failed_strapi": "Magic 連結登入伺服器失敗。請重試。"
   },
+
   "register_page": {
     "title": "建立您的帳戶",
     "subtitle": "立即加入我們！",
@@ -79,6 +84,7 @@
     "success_email_confirmation": "註冊成功！請檢查您的電子郵件以確認您的帳戶。",
     "error_unexpected": "發生了意外錯誤。"
   },
+
   "emailConfirmationPage": {
     "loadingMessage": "正在確認您的電子郵件...",
     "successTitle": "電子郵件已確認！",
@@ -90,6 +96,7 @@
     "goToLogin": "前往登入頁面",
     "tryRegisteringAgain": "再次嘗試註冊"
   },
+
   "accountPage": {
     "welcomeMessage": "歡迎",
     "profileInformation": "個人資料",
@@ -111,8 +118,12 @@
     "current_password_placeholder": "目前密碼",
     "new_password_placeholder": "新密碼",
     "confirm_password_placeholder": "確認新密碼",
-    "update_password_button": "更新密碼"
+    "update_password_button": "更新密碼",
+    "edit_button": "編輯",
+    "save_button": "儲存",
+    "cancel_button": "取消"
   },
+
   "experience_grid": {
     "filter_all": "全部",
     "filter_current": "進行中",
@@ -123,6 +134,7 @@
     "no_results": "找不到符合此篩選條件的體驗活動。",
     "experience_image_alt": "體驗圖片"
   },
+
   "experiencePage": {
     "description_tab": "說明",
     "luminary_fallback": "名人",
@@ -156,6 +168,7 @@
     },
     "winner_images_not_available": "得獎者照片尚不可用。"
   },
+
   "checkout_page": {
     "title": "結帳",
     "payment_information_heading": "付款資訊",
@@ -178,5 +191,6 @@
     "total_label": "總計",
     "empty_cart_message": "您的購物車是空的。"
   },
+
   "loading": "正在加載..."
 }
