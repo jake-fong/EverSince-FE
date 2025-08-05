@@ -129,7 +129,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main className="px-8 py-12">
         <div className="flex justify-center items-center flex-wrap gap-4 mb-12">
           {filters.map(filter => (
@@ -183,7 +183,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
           </div>
         )}
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }

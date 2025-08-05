@@ -10,10 +10,10 @@ import { type Locale } from '../../lib/locale';
 
 interface RegisterViewProps {
   dictionary: Dictionary;
-  currentLocale: Locale;
+  locale: Locale;
 }
 
-export default function RegisterView({ dictionary, currentLocale }: RegisterViewProps) {
+export default function RegisterView({ dictionary, locale }: RegisterViewProps) {
   const router = useRouter();
 
   const [email, setEmail] = useState('');
@@ -71,7 +71,7 @@ export default function RegisterView({ dictionary, currentLocale }: RegisterView
         return;
       }
 
-      router.push(`/${currentLocale}/register/success`);
+      router.push(`/${locale}/register/success`);
 
     } catch (err: unknown) {
       console.error('Network or unexpected error during registration:', err);
@@ -98,7 +98,7 @@ export default function RegisterView({ dictionary, currentLocale }: RegisterView
 
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        <LoginNav currentLocale={currentLocale} />
+        <LoginNav locale={locale} />
 
         {/* Centering container for the form */}
         <div className="flex-grow flex items-center justify-center p-4">
@@ -171,7 +171,7 @@ export default function RegisterView({ dictionary, currentLocale }: RegisterView
 
             <p className="text-sm text-center text-gray-300">
               {dictionary.register_page.already_account_prompt}{' '}
-              <Link href={`/${currentLocale}/login`} className="font-medium text-indigo-400 hover:text-indigo-300 cursor-pointer">
+              <Link href={`/${locale}/login`} className="font-medium text-indigo-400 hover:text-indigo-300 cursor-pointer">
                 {dictionary.register_page.login_link}
               </Link>
             </p>

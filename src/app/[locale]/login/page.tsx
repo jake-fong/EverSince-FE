@@ -8,5 +8,5 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
 
   const dictionary = await getDictionary(locale);
 
-  return <LoginView dictionary={dictionary} currentLocale={locale} />;
+  return <LoginView dictionary={dictionary} locale={locale} />;
 }

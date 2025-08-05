@@ -88,8 +88,8 @@ function OrderConfirmationPageContent() {
         setError('Your session has expired or you are not logged in. Please log in again.');
         console.warn("SuccessPage: Auth state missing for Stripe success page after load.");
         // Optional: Redirect to login after a short delay if this is a persistent issue
-        // const currentLocale = params.locale;
-        // setTimeout(() => router.push(`/${currentLocale}/login`), 3000);
+        // const locale = params.locale;
+        // setTimeout(() => router.push(`/${locale}/login`), 3000);
       }
     } else { // This handles non-Stripe payments (e.g., PayPal redirect)
       if (!hasProcessed) {

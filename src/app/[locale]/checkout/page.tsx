@@ -9,5 +9,5 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
 
   const dictionary = await getDictionary(locale);
 
-  return <CheckoutView dictionary={dictionary} currentLocale={locale} />;
+  return <CheckoutView dictionary={dictionary} locale={locale} />;
 }

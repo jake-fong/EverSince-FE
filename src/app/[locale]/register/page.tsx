@@ -9,5 +9,5 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
   const dictionary = await getDictionary(locale);
 
   // Render the client component and pass both the dictionary and the current locale
-  return <RegisterView dictionary={dictionary} currentLocale={locale} />;
+  return <RegisterView dictionary={dictionary} locale={locale} />;
 }

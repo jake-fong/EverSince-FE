@@ -21,10 +21,10 @@ interface NavProps {
     login: string;
     logout: string;
   };
-  currentLocale: Locale;
+  locale: Locale;
 }
 
-export default function Nav({ dictionary, currentLocale }: NavProps) {
+export default function Nav({ dictionary, locale }: NavProps) {
   const router = useRouter();
   const { isLoggedIn, logout, isAuthLoaded } = useAuth();
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(false);
@@ -45,7 +45,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
 
   const handleLogoutClick = () => {
     logout(); // Call the context's logout function
-    router.push(`/${currentLocale}`);
+    router.push(`/${locale}`);
   };
 
   // --- NEW: Handler to validate and apply the promo code ---
@@ -165,7 +165,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
             </svg>
           </button>
 
-          <Link href={`/`}>
+          <Link href={`/${locale}`}>
             <Image
               src="/logo/logo.png"
               alt='Logo'
@@ -179,7 +179,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
         <div className="flex flex-row items-center space-x-2">
           {/* Gear Icon */}
           {isLoggedIn && ( // Only show when logged in
-            <Link href={`/${currentLocale}/account`} className="text-white hover:text-yellow-500">
+            <Link href={`/${locale}/account`} className="text-white hover:text-yellow-500">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -244,7 +244,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
             </button>
           ) : (
             // Login Icon when logged out
-            <Link href="/login" className="text-white cursor-pointer" aria-label="Login">
+            <Link href={`${locale}/login`} className="text-white cursor-pointer" aria-label="Login">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -273,7 +273,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
       >
         <div className="flex flex-col h-full p-4">
           <div className="flex justify-between items-center mb-4">
-            <LanguageSwitcher currentLocale={currentLocale} />
+            <LanguageSwitcher locale={locale} />
             <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white cursor-pointer">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -290,30 +290,30 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
 
           <ul className="text-center my-4 space-y-4">
             <li>
-              <Link href="/experience?filter=all" className="text-sm" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=all`} className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.experiences}
               </Link>
             </li>
             <li>
-              <Link href="/experience?filter=sweepstakes" className="text-sm" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=sweepstakes`} className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.sweepstakes}
               </Link>
             </li>
             <li>
-              <Link href="/experience?filter=fixed-price" className="text-sm" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=fixed-price`} className="text-sm" onClick={toggleLeftSidebar}>
                 {dictionary.fixed_price}
               </Link>
             </li>
-            <li>
-              <Link href="/categories" className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.categories}
-              </Link>
-            </li>
-            <li>
-              <Link href="/locations" className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.locations}
-              </Link>
-            </li>
+            {/* <li> */}
+              {/* <Link href={`/${locale}/categories`} className="text-sm" onClick={toggleLeftSidebar}> */}
+                {/* {dictionary.categories} */}
+              {/* </Link> */}
+            {/* </li> */}
+            {/* <li> */}
+              {/* <Link href={`/${locale}/locations`} className="text-sm" onClick={toggleLeftSidebar}> */}
+                {/* {dictionary.locations} */}
+              {/* </Link> */}
+            {/* </li> */}
           </ul>
         </div>
       </div>
@@ -416,7 +416,7 @@ export default function Nav({ dictionary, currentLocale }: NavProps) {
               </div>
 
               <Link 
-                href={`/${currentLocale}/checkout`}
+                href={`/${locale}/checkout`}
                 onClick={toggleRightSidebar}
                 className="block w-full text-center mt-4 px-3 py-2 text-sm text-white bg-green-600 hover:bg-green-500 rounded-md cursor-pointer">
                 Checkout

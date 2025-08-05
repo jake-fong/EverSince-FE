@@ -61,14 +61,14 @@ interface HomeViewProps {
       view_all: string;
     };
   };
-  currentLocale: Locale;
+  locale: Locale;
   experiences: Experience[];
 }
 
 export default function HomeView({ 
   banners, 
   dictionary, 
-  currentLocale,
+  locale,
   experiences
 }: HomeViewProps) {
   const today = new Date();
@@ -110,7 +110,7 @@ export default function HomeView({
 
   return (
     <main>
-      <Nav dictionary={dictionary.navigation} currentLocale={currentLocale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
 
       {banners.length > 0 && <BannerCarousel banners={banners} />}
       
@@ -152,7 +152,7 @@ export default function HomeView({
         </div>
       </div>
 
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </main>
   );
 }
