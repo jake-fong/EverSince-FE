@@ -304,16 +304,16 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 {dictionary.fixed_price}
               </Link>
             </li>
-            <li>
-              <Link href={`/${locale}/categories`} className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.categories}
-              </Link>
-            </li>
-            <li>
-              <Link href={`/${locale}/locations`} className="text-sm" onClick={toggleLeftSidebar}>
-                {dictionary.locations}
-              </Link>
-            </li>
+            {/* <li> */}
+              {/* <Link href={`/${locale}/categories`} className="text-sm" onClick={toggleLeftSidebar}> */}
+                {/* {dictionary.categories} */}
+              {/* </Link> */}
+            {/* </li> */}
+            {/* <li> */}
+              {/* <Link href={`/${locale}/locations`} className="text-sm" onClick={toggleLeftSidebar}> */}
+                {/* {dictionary.locations} */}
+              {/* </Link> */}
+            {/* </li> */}
           </ul>
         </div>
       </div>

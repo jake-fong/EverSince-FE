@@ -78,12 +78,12 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <Link href={`/${locale}/experience?filter=fixed-price`}>
               {dictionary.fixed_price}
             </Link>
-            <Link href={`/${locale}/experiences`}>
-              {dictionary.categories}
-            </Link>
-            <Link href={`/${locale}/experiences`}>
-              {dictionary.locations}
-            </Link>
+            {/* <Link href={`/${locale}/experiences`}> */}
+              {/* {dictionary.categories} */}
+            {/* </Link> */}
+            {/* <Link href={`/${locale}/experiences`}> */}
+              {/* {dictionary.locations} */}
+            {/* </Link> */}
           </div>
 
           <div className="flex flex-col space-y-4 text-sm">
