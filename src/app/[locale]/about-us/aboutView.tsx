@@ -56,8 +56,8 @@ interface AboutViewProps {
 
 export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProps) {
   const { title, bodyText, coverBanner } = aboutData;
-  const bannerUrl = coverBanner.url;
-  const bannerAlt = coverBanner.alternativeText;
+  const bannerUrl = coverBanner?.url;
+  const bannerAlt = coverBanner?.alternativeText;
 
   return (
     <>
