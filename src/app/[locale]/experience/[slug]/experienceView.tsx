@@ -191,6 +191,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const winner = experience.winner?.users_permissions_user?.username
   const winnerImages = experience.winner?.winnerImages
 
+  console.log (winner)
+
   const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
   const isYouTubeEmbed = (url: string) => url.includes('youtube.com/embed/') || url.includes('youtu.be/');

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleTagManager } from '@next/third-parties/google';
 import "@/app/styles/globals.css";
 import { Locale } from "../lib/locale";
 import { CartProvider } from '../../context/cartContext';
@@ -56,6 +57,7 @@ export default async function RootLayout({
         <AuthProvider>
           <CartProvider>
             {children}
+            <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
           </CartProvider>
         </AuthProvider>
       </body>
