@@ -48,8 +48,34 @@ interface AccountProps {
       save_button: string;
       cancel_button: string;
     };
-    navigation: any;
-    footer: any;
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      connect_with_us: string;
+      need_help: string;
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsofuse: string;
+      copyright_notice: string;
+    };
   };
   locale: Locale;
 }
