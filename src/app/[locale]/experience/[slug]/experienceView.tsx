@@ -183,6 +183,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const experience = experienceData;
   const expDict = dictionary.experiencePage;
   const images = experience.experienceImage;
+  const landingImages = experience.landingPageImage;
   const sweepstakesPrices = experience.sweepstakesPricing;
   const fixedPrice = experience.fixedPricing;
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
@@ -240,12 +241,27 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
           <div className="flex flex-col sm:flex-row w-full gap-8 p-8">
             {/* Image Column */}
             <div className="w-1/2 flex justify-center items-center relative"> 
-              <Image 
-                src={experience.landingPageImage?.url || '/images/default-banner.jpg'} 
-                alt={experience.landingPageImage?.alternativeText || expDict.landing_page_cover_alt}  
-                fill
-                className="object-cover" 
-              />   
+              {landingImages && Array.isArray(landingImages) && landingImages.length > 0 ? (
+                landingImages.map((img: { url: string, alternativeText: string }) => (
+                  <div className="embla__slide relative flex-[0_0_100%] h-full" key={img.url}>
+                    <Image
+                      src={img.url}
+                      alt={img.alternativeText || expDict.landing_page_cover_alt}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                ))
+              ) : (
+                <div className="embla__slide relative flex-[0_0_100%] h-full">
+                  <Image
+                    src={'/images/default-banner.jpg'}
+                    alt={expDict.landing_page_cover_alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}   
             </div>
 
             {/* Form Column */}
