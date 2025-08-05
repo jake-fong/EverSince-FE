@@ -100,16 +100,25 @@
   "accountPage": {
     "welcomeMessage": "Welcome",
     "profileInformation": "Profile Information",
-    "orderHistory": "Order History",
+    "orderHistory": "My Purchases",
     "settings": "Settings",
-    "userId": "User ID",
-    "name": "Name",
+    "username": "Username",
+    "firstName": "First Name",
+    "lastName": "Last Name",
     "email": "Email",
-    "noOrdersYet": "You haven't placed any orders yet.",
+    "affiliateCode": "Affiliate Code",
+    "noOrdersYet": "You have not made any purchases yet.",
     "changePassword": "Change Password",
     "manageAddresses": "Manage Addresses",
     "logout": "Logout",
-    "loggingOut": "Logging out..."
+    "loggingOut": "Logging Out...",
+    "tab_profile": "My Profile",
+    "tab_password": "My Password",
+    "tab_purchases": "My Purchases",
+    "current_password_placeholder": "Current Password",
+    "new_password_placeholder": "New Password",
+    "confirm_password_placeholder": "Confirm New Password",
+    "update_password_button": "Update Password"
   },
 
   "experience_grid": {
