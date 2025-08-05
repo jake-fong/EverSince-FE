@@ -61,7 +61,7 @@ export default function Press({ aboutData, dictionary, locale }: PressProps) {
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (
@@ -89,7 +89,7 @@ export default function Press({ aboutData, dictionary, locale }: PressProps) {
           Press Section
         </div>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }

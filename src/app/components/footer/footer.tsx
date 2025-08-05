@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Locale } from "@/app/lib/locale";
 
 interface FooterProps {
   dictionary: {
@@ -20,9 +21,10 @@ interface FooterProps {
     termsofuse: string;
     copyright_notice: string;
   };
+  locale: Locale; // Accept the current locale
 }
 
-export default function Footer({ dictionary }: FooterProps) {
+export default function Footer({ dictionary, locale }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const copyrightText = dictionary.copyright_notice.replace('{year}', currentYear.toString());
 
@@ -67,19 +69,19 @@ export default function Footer({ dictionary }: FooterProps) {
             <div className="font-semibold">
               {dictionary.experience}
             </div>
-            <Link href="/experience?filter=all">
+            <Link href={`/${locale}/experience?filter=all`}>
               {dictionary.experiences}
             </Link>
-            <Link href="/experience?filter=sweepstakes">
+            <Link href={`/${locale}/experience?filter=sweepstakes`}>
               {dictionary.sweepstakes}
             </Link>
-            <Link href="/experience?filter=fixed-price">
+            <Link href={`/${locale}/experience?filter=fixed-price`}>
               {dictionary.fixed_price}
             </Link>
-            <Link href="/experiences">
+            <Link href={`/${locale}/experiences`}>
               {dictionary.categories}
             </Link>
-            <Link href="/experiences">
+            <Link href={`/${locale}/experiences`}>
               {dictionary.locations}
             </Link>
           </div>
@@ -88,13 +90,13 @@ export default function Footer({ dictionary }: FooterProps) {
             <div className="font-semibold">
               {dictionary.aboutUs}
             </div>
-            <Link href="/about-us">
+            <Link href={`/${locale}/about-us`}>
               {dictionary.eversince}
             </Link>
-            <Link href="/press">
+            <Link href={`/${locale}/press`}>
               {dictionary.press}
             </Link>
-            <Link href="/impact">
+            <Link href={`/${locale}/impact`}>
               {dictionary.impact}
             </Link>
           </div>
@@ -103,10 +105,10 @@ export default function Footer({ dictionary }: FooterProps) {
             <div className="font-semibold">
               {dictionary.support}
             </div>
-            <Link href="/privacy">
+            <Link href={`/${locale}/privacy`}>
               {dictionary.privacy}
             </Link>
-            <Link href="/terms">
+            <Link href={`/${locale}/terms`}>
               {dictionary.termsofuse}
             </Link>
           </div>

@@ -42,7 +42,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountCli
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main className="container mx-auto px-4 py-8 min-h-screen">
         <h1 className="text-4xl font-bold text-gray-900 mb-8">
           {dictionary.accountPage.welcomeMessage} {userData.name}!
@@ -89,7 +89,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountCli
           </button>
         </div>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale}/>
     </>
   );
 }

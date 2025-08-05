@@ -61,7 +61,7 @@ export default function Impact({ aboutData, dictionary, locale }: ImpactProps) {
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (
@@ -89,7 +89,7 @@ export default function Impact({ aboutData, dictionary, locale }: ImpactProps) {
           Impact Section
         </div>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }

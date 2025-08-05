@@ -61,7 +61,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (
@@ -91,7 +91,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
           </div>
         </div>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }

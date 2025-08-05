@@ -233,7 +233,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   // The main return combines the layout from the wrapper and the view logic
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       
       {isUpcoming ? (
         // Upcoming Experience Landing Page
@@ -496,7 +496,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
         </main>
       )}
 
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale}/>
     </>
   );
 }

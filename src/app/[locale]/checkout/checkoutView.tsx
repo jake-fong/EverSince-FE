@@ -23,7 +23,7 @@ if (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY === undefined) {
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 
 // MODIFIED: checkoutView now receives 'dictionary' and 'currentLocale' as props
-export default function CheckoutView({ dictionary, currentLocale }: { dictionary: Dictionary, currentLocale: Locale }) {
+export default function CheckoutView({ dictionary, locale }: { dictionary: Dictionary, locale: Locale }) {
 	const router = useRouter();
 	// const params = useParams(); // No longer need useParams, currentLocale is passed
 
@@ -63,9 +63,9 @@ export default function CheckoutView({ dictionary, currentLocale }: { dictionary
     useEffect(() => {
         if (shouldRedirect) {
             console.log("CheckoutView: Initiating redirect to login page.");
-            router.replace(`/${currentLocale}/login`);
+            router.replace(`/${locale}/login`);
         }
-    }, [shouldRedirect, router, currentLocale]);
+    }, [shouldRedirect, router, locale]);
 
 
     useEffect(() => {
@@ -81,9 +81,9 @@ export default function CheckoutView({ dictionary, currentLocale }: { dictionary
 
     useEffect(() => {
       if (cartItems.length === 0 && paymentStatus === 'idle') {
-        router.push(`/${currentLocale}`);
+        router.push(`/${locale}`);
       }
-    }, [cartItems.length, paymentStatus, router, currentLocale]);
+    }, [cartItems.length, paymentStatus, router, locale]);
 
     type CreateOrder = PayPalButtonsComponentProps['createOrder'];
     type OnApprove = PayPalButtonsComponentProps['onApprove'];
@@ -166,7 +166,7 @@ export default function CheckoutView({ dictionary, currentLocale }: { dictionary
                     <p className="text-xl font-semibold text-gray-800 mb-4">{dictionary.checkout_page.auth_required_title}</p>
                     <p className="text-gray-700">{dictionary.checkout_page.auth_required_message_redirecting}</p>
                     <button
-                        onClick={() => router.push(`/${currentLocale}/login`)}
+                        onClick={() => router.push(`/${locale}/login`)}
                         className="mt-6 bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 text-sm"
                     >
                         {dictionary.checkout_page.go_to_login_button}
@@ -186,7 +186,7 @@ export default function CheckoutView({ dictionary, currentLocale }: { dictionary
 						<div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
 							<p className="font-bold">{dictionary.checkout_page.success_alert_title}</p>
 							<p>{paymentMessage}</p>
-              <button onClick={() => router.push(`/${currentLocale}/checkout/success`)} className="mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700">
+              <button onClick={() => router.push(`/${locale}/checkout/success`)} className="mt-4 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700">
                 {dictionary.checkout_page.view_order_button}
               </button>
 						</div>

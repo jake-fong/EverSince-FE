@@ -60,7 +60,7 @@ export default async function Home({ params }: PageProps) {
   return <HomeView 
     banners={banners} 
     dictionary={dictionary} 
-    currentLocale={locale}
+    locale={locale}
     experiences={experiences} 
   />;
 }

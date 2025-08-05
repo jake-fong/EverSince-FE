@@ -54,7 +54,7 @@ export default function TermsOfUseView({ termsData, dictionary, locale }: TermsO
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} currentLocale={locale} />
+      <Nav dictionary={dictionary.navigation} locale={locale} />
       <main>
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
@@ -66,7 +66,7 @@ export default function TermsOfUseView({ termsData, dictionary, locale }: TermsO
           </div>
         </div>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }
