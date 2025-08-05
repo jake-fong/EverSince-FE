@@ -106,7 +106,7 @@ export default function Footer({ dictionary }: FooterProps) {
             <Link href="/privacy">
               {dictionary.privacy}
             </Link>
-            <Link href="/termsofuse">
+            <Link href="/terms">
               {dictionary.termsofuse}
             </Link>
           </div>
