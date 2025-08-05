@@ -19,7 +19,6 @@ interface ImpactData {
   };
 };
 
-
 interface PageProps {
   params: Promise<{
     locale: Locale;

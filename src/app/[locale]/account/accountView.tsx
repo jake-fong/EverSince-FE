@@ -1,92 +1,182 @@
-// src/app/[locale]/account/accountView.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Nav from '../../components/navigation/nav';
 import Footer from '../../components/footer/footer';
 import { Locale } from '../../lib/locale';
-import { useRouter } from 'next/navigation';
-import { Dictionary } from '../../lib/dictionaries'; // Import Dictionary type here
+import { useAuth } from '../../../context/authContext';
 
-// Define a placeholder interface for user data
+// This interface should match the data fetched in page.tsx
 interface UserData {
-  id: string;
-  name: string;
+  id: number;
+  username: string;
   email: string;
+  firstName?: string;
+  lastName?: string;
+  affiliateCode?: string;
 }
 
-interface AccountClientWrapperProps {
-  dictionary: Dictionary; // Changed from any to Dictionary
+// Define specific types for the dictionary prop for type safety
+interface AccountProps {
   userData: UserData;
+  dictionary: {
+    accountPage: {
+      welcomeMessage: string;
+      profileInformation: string;
+      orderHistory: string;
+      settings: string;
+      username: string;
+      firstName: string;
+      lastName: string;
+      email: string;
+      affiliateCode: string;
+      noOrdersYet: string;
+      changePassword: string;
+      manageAddresses: string;
+      logout: string;
+      loggingOut: string;
+      // New keys for the tabbed interface
+      tab_profile: string;
+      tab_password: string;
+      tab_purchases: string;
+      current_password_placeholder: string;
+      new_password_placeholder: string;
+      confirm_password_placeholder: string;
+      update_password_button: string;
+    };
+    navigation: any;
+    footer: any;
+  };
   locale: Locale;
 }
 
-export default function AccountView({ dictionary, userData, locale }: AccountClientWrapperProps) {
+type ActiveTab = 'profile' | 'password' | 'purchases';
+
+export default function AccountView({ dictionary, userData, locale }: AccountProps) {
   const router = useRouter();
+  const { logout, setUser, isAuthLoaded } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [activeTab, setActiveTab] = useState<ActiveTab>('profile');
+  const accDict = dictionary.accountPage;
 
-  const handleLogout = () => {
+  useEffect(() => {
+    if (userData) {
+      setUser(userData);
+    }
+  }, [userData, setUser]);
+
+  const handleLogout = async () => {
     setIsLoggingOut(true);
-    // In a real application, you would:
-    // 1. Clear authentication tokens (e.g., from localStorage, cookies)
-    // 2. Make an API call to your backend to invalidate the session
-    // 3. Clear any client-side user state (e.g., from a global auth context)
-
-    // For now, just simulate a delay and redirect
-    setTimeout(() => {
-      console.log('User logged out (simulated)');
-      setIsLoggingOut(false);
-      router.push(`/${locale}/login`);
-    }, 1000);
+    await logout();
+    router.push(`/${locale}/login`);
   };
+
+  if (!isAuthLoaded) {
+    return <div>Loading...</div>;
+  }
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'password':
+        return (
+          <div>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{accDict.changePassword}</h2>
+            <form className="space-y-4">
+              <input
+                type="password"
+                placeholder={accDict.current_password_placeholder}
+                className="w-full p-3 border border-gray-300"
+              />
+              <input
+                type="password"
+                placeholder={accDict.new_password_placeholder}
+                className="w-full p-3 border border-gray-300"
+              />
+              <input
+                type="password"
+                placeholder={accDict.confirm_password_placeholder}
+                className="w-full p-3 border border-gray-300"
+              />
+              <button
+                type="submit"
+                className="bg-blue-600 text-white py-3 px-6 font-semibold hover:bg-blue-700"
+              >
+                {accDict.update_password_button}
+              </button>
+            </form>
+          </div>
+        );
+      case 'purchases':
+        return (
+          <div>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{accDict.orderHistory}</h2>
+            <p className="text-gray-700">{accDict.noOrdersYet}</p>
+          </div>
+        );
+      case 'profile':
+      default:
+        return (
+          <div>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{accDict.profileInformation}</h2>
+            <div className="space-y-3 text-gray-700">
+              <p><strong>{accDict.username}:</strong> {userData.username}</p>
+              <p><strong>{accDict.firstName}:</strong> {userData.firstName || ''}</p>
+              <p><strong>{accDict.lastName}:</strong> {userData.lastName || ''}</p>
+              <p><strong>{accDict.email}:</strong> {userData.email}</p>
+              <p><strong>{accDict.affiliateCode}:</strong> {userData.affiliateCode}</p>
+            </div>
+          </div>
+        );
+    }
+  };
+
+  const tabs = [
+    { key: 'profile', label: accDict.tab_profile },
+    { key: 'password', label: accDict.tab_password },
+    { key: 'purchases', label: accDict.tab_purchases },
+  ];
 
   return (
     <>
       <Nav dictionary={dictionary.navigation} locale={locale} />
-      <main className="container mx-auto px-4 py-8 min-h-screen">
-        <h1 className="text-4xl font-bold text-gray-900 mb-8">
-          {dictionary.accountPage.welcomeMessage} {userData.name}!
-        </h1>
+      <main className="flex justify-center py-8 h-160">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Profile Information */}
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{dictionary.accountPage.profileInformation}</h2>
-            <div className="space-y-3 text-gray-700">
-              <p><strong>{dictionary.accountPage.userId}:</strong> {userData.id}</p>
-              <p><strong>{dictionary.accountPage.name}:</strong> {userData.name}</p>
-              <p><strong>{dictionary.accountPage.email}:</strong> {userData.email}</p>
-              {/* Add more profile fields here */}
-            </div>
+        <div className="w-1/2 bg-white p-6 shadow-xl flex flex-col h-full">
+          {/* Tab Navigation */}
+          <div className="border-b border-gray-200 mb-6">
+            <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+              {tabs.map(tab => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key as ActiveTab)}
+                  className={`${
+                    activeTab === tab.key
+                      ? 'border-blue-500 text-blue-600'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm cursor-pointer`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
           </div>
 
-          {/* Order History (Placeholder) */}
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{dictionary.accountPage.orderHistory}</h2>
-            <p className="text-gray-700">{dictionary.accountPage.noOrdersYet}</p>
-            {/* In a real app, you'd map through user.orders to display them */}
+          {/* Tab Content */}
+          <div className="flex-grow">
+            {renderTabContent()}
           </div>
 
-          {/* Settings (Placeholder) */}
-          <div className="bg-white p-6 rounded-lg shadow-md col-span-1 md:col-span-2">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{dictionary.accountPage.settings}</h2>
-            <ul className="space-y-2 text-gray-700">
-              <li><a href="#" className="text-blue-600 hover:underline">{dictionary.accountPage.changePassword}</a></li>
-              <li><a href="#" className="text-blue-600 hover:underline">{dictionary.accountPage.manageAddresses}</a></li>
-              {/* Add more settings options */}
-            </ul>
+          {/* Logout Button */}
+          <div className="mt-8 pt-6 border-t border-gray-200 text-center">
+            <button
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              className="bg-red-600 text-white py-3 px-8 text-sm font-semibold hover:bg-red-700 transition-colors duration-200 disabled:opacity-50 cursor-pointer"
+            >
+              {isLoggingOut ? accDict.loggingOut : accDict.logout}
+            </button>
           </div>
-        </div>
-
-        {/* Logout Button */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className="bg-red-600 text-white py-3 px-8 rounded-lg text-lg font-semibold hover:bg-red-700 transition-colors duration-200 disabled:opacity-50"
-          >
-            {isLoggingOut ? dictionary.accountPage.loggingOut : dictionary.accountPage.logout}
-          </button>
         </div>
       </main>
       <Footer dictionary={dictionary.footer} locale={locale}/>

@@ -1,60 +1,83 @@
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getDictionary } from '../../lib/dictionaries';
 import { Locale } from '../../lib/locale';
-import AccountClientWrapper from './accountView';
+import AccountView from './accountView';
+import { cookies } from 'next/headers'; // Import cookies to access auth token
 
-// Define a placeholder interface for user data
+const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+// This tells Next.js to always render this page dynamically
+export const dynamic = 'force-dynamic';
+
+// This interface should match the data returned by Strapi's /api/users/me
 interface UserData {
-  id: string;
-  name: string;
+  id: number;
+  username: string;
   email: string;
+  confirmed: boolean;
+  blocked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  firstName?: string;
+  lastName?: string;
+  affiliateCode?: string;
 }
 
-// Function to simulate fetching user data (replace with actual API call)
-async function getUserData(userId: string): Promise<UserData | null> {
-  // In a real app, this would be an API call to your backend
-  // e.g., const res = await fetch(`${process.env.API_URL}/users/${userId}`);
-  // const data = await res.json();
-  // return data;
-
-  // For now, return dummy data
-  return {
-    id: userId,
-    name: "John Doe",
-    email: "john.doe@example.com",
-  };
-}
-
-// Define the PageProps type to explicitly reflect what the error message indicates
-// This means params itself is expected to be a Promise that resolves to an object with locale
 interface PageProps {
   params: Promise<{
     locale: Locale;
   }>;
 }
 
-export default async function AccountPage({ params }: PageProps) {
-  // Await the params object itself, as indicated by the error type
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-
-  // Simulate a user ID (in a real app, this would come from an auth session)
-  const simulatedUserId = "user123"; // Replace with actual user ID from session/auth
-
-  // Fetch data in parallel on the server
-  const [dictionary, userData] = await Promise.all([
-    getDictionary(locale),
-    getUserData(simulatedUserId), // Fetch user data
-  ]);
-
-  // Handle case where user data might not be found (e.g., not logged in)
-  if (!userData) {
-    // In a real app, you might redirect to login page instead of notFound()
-    notFound();
+// Function to fetch the logged-in user's data from Strapi
+async function getUserData(token: string | undefined): Promise<UserData | null> {
+  if (!token) {
+    return null; // If there's no token, the user is not logged in
   }
 
+  const apiUrl = `${strapiUrl}/api/users/me`;
+  try {
+    const response = await fetch(apiUrl, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: 'no-store', // User data should not be cached statically
+    });
+
+    if (!response.ok) {
+      console.error("Failed to fetch user data, response not OK.");
+      return null;
+    }
+    
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("User data fetch error:", error);
+    return null;
+  }
+}
+
+export default async function AccountPage({ params }: PageProps) {
+  const { locale } = await params;
+
+  // Get the JWT from cookies on the server side
+  const cookieStore = await cookies(); // Await the cookies() function
+  const jwt = cookieStore.get('jwt')?.value;
+
+  // Fetch dictionary and user data in parallel
+  const [dictionary, userData] = await Promise.all([
+    getDictionary(locale),
+    getUserData(jwt), // Fetch user data using the token
+  ]);
+
+  // If no user data is returned (not logged in), redirect to the login page
+  if (!userData) {
+    redirect(`/${locale}/login`);
+  }
+
+  // Render the client component with the fetched data
   return (
-    <AccountClientWrapper
+    <AccountView
       dictionary={dictionary}
       userData={userData}
       locale={locale}

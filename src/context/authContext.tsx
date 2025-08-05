@@ -4,6 +4,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Magic } from 'magic-sdk';
 import { User } from '../app/core/types';
+import Cookies from 'js-cookie'; // Import js-cookie to manage cookies
 
 interface AuthContextType {
   isLoggedIn: boolean;
@@ -12,6 +13,7 @@ interface AuthContextType {
   login: (token: string, userData: User) => void;
   logout: () => Promise<void>;
   isAuthLoaded: boolean;
+  setUser: (user: User | null) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -29,19 +31,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('authUser');
+      const storedJwt = Cookies.get('jwt'); // Also check for the cookie
       
-      // We are now fully relying on HttpOnly cookie set by backend.
-      // Frontend state for jwt is only updated by the login/logout functions.
-
-      if (storedUser) {
+      if (storedUser && storedJwt) { // Require both to be considered logged in
         try {
           const parsedUser: User = JSON.parse(storedUser);
           setIsLoggedIn(true);
           setUser(parsedUser);
-          // JWT state here will be null initially, until a login happens
+          setJwt(storedJwt);
         } catch (e) {
           console.error("AuthContext: Failed to parse stored user data:", e);
           localStorage.removeItem('authUser');
+          Cookies.remove('jwt');
         }
       }
       setIsAuthLoaded(true);
@@ -61,9 +62,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const login = (token: string, userData: User) => {
     setIsLoggedIn(true);
     setUser(userData);
-    setJwt(token); // Set JWT state for client-side components (from API response body)
-    // CRITICAL CHANGE: NO document.cookie SETTING HERE ANYMORE
+    setJwt(token);
     localStorage.setItem('authUser', JSON.stringify(userData));
+    // Set the cookie that the server will use for authentication
+    Cookies.set('jwt', token, { expires: 7, secure: true, sameSite: 'strict' });
   };
 
   const logout = async () => {
@@ -81,9 +83,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
     } finally {
         setIsLoggedIn(false);
         setUser(null);
-        setJwt(null); // Clear JWT state on logout
-        // CRITICAL CHANGE: NO document.cookie CLEARING HERE ANYMORE
+        setJwt(null);
         localStorage.removeItem('authUser');
+        // Remove the cookie on logout to invalidate the server session
+        Cookies.remove('jwt');
     }
   };
 
@@ -94,6 +97,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     login,
     logout,
     isAuthLoaded,
+    setUser,
   };
 
   return (
