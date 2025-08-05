@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Experience } from '../../core/types';
+import { Locale } from '../../lib/locale';
 
-export default function HomeUpcomingGrid({ experiences }: { experiences: Experience[] }) {
+export default function HomeUpcomingGrid({ experiences, locale }: { experiences: Experience[], locale: Locale }) {
   if (!experiences || experiences.length === 0) {
     return (
       <div className="text-center text-gray-500 py-10">
@@ -45,7 +46,7 @@ export default function HomeUpcomingGrid({ experiences }: { experiences: Experie
         const charityName = experience.charity?.charityName;
 
         return (
-          <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
+          <Link href={`/${locale}/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
             <div className="relative">
               <Image
                 src={imageUrl}

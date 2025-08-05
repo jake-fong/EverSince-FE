@@ -120,11 +120,11 @@ export default function HomeView({
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.current_experiences_title}
             </h2>
-            <Link href="/experience?filter=current" className="text-sm underline">
+            <Link href={`/${locale}/experience?filter=current`} className="text-sm underline">
               {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomeCurrentGrid experiences={currentExperiences} />
+          <HomeCurrentGrid experiences={currentExperiences} locale={locale} />
         </div>
         
         <div className="flex flex-col px-8 pb-12">
@@ -132,11 +132,11 @@ export default function HomeView({
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.upcoming_experiences_title}
             </h2>
-            <Link href="/experience?filter=upcoming" className="text-sm underline">
-              View All
+            <Link href={`/${locale}/experience?filter=upcoming`} className="text-sm underline">
+              {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomeUpcomingGrid experiences={upcomingExperiences} />
+          <HomeUpcomingGrid experiences={upcomingExperiences} locale={locale} />
         </div>
 
         <div className="flex flex-col px-8">
@@ -144,11 +144,11 @@ export default function HomeView({
             <h2 className="text-left text-base font-semibold mb-4 text-black">
               {dictionary.homepage.past_experiences_title}
             </h2>
-            <Link href="/experience?filter=past" className="text-sm underline">
-              View All
+            <Link href={`/${locale}/experience?filter=past`} className="text-sm underline">
+              {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomePastGrid experiences={pastExperiences} />
+          <HomePastGrid experiences={pastExperiences} locale={locale} />
         </div>
       </div>
 

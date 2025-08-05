@@ -156,7 +156,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
               const charityName = experience.charity?.charityName;
 
               return (
-                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
+                <Link href={`/${locale}/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
                   <div className="relative">
                     <Image
                       src={imageUrl || '/images/default-banner.jpg'}

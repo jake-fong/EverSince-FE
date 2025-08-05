@@ -36,7 +36,6 @@ interface AccountProps {
       manageAddresses: string;
       logout: string;
       loggingOut: string;
-      // New keys for the tabbed interface
       tab_profile: string;
       tab_password: string;
       tab_purchases: string;
