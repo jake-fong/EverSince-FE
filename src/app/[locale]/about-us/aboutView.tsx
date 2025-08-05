@@ -63,23 +63,30 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
     <>
       <Nav dictionary={dictionary.navigation} currentLocale={locale} />
       <main>
-        {/* Cover Banner */}
-        <div className="relative w-full h-72 sm:h-96">
-          <Image
-            src={bannerUrl}
-            alt={bannerAlt || 'About Us Banner'}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+        {/* Cover Banner with Overlayed Title */}
+        {bannerUrl && (
+          <div className="relative w-full h-48">
+            <Image
+              src={bannerUrl}
+              alt={bannerAlt || 'About Us Banner'}
+              fill
+              className="object-cover"
+              priority
+            />
+            {/* Dark Overlay for Readability */}
+            <div className="absolute inset-0 bg-black/30" />
+            {/* Centered Title */}
+            <div className="relative h-full flex justify-center items-center">
+              <h1 className="text-3xl font-medium text-white text-center">
+                {title}
+              </h1>
+            </div>
+          </div>
+        )}
 
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
-          <h1 className="text-4xl sm:text-5xl font-bold text-center mb-8">
-            {title}
-          </h1>
-          <div className="prose lg:prose-xl max-w-4xl mx-auto">
+          <div className="prose lg:prose-xl max-w-4xl text-sm mx-auto">
             <BlocksRenderer content={bodyText} />
           </div>
         </div>
