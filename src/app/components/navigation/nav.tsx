@@ -165,7 +165,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </svg>
           </button>
 
-          <Link href={`/`}>
+          <Link href={`/${locale}`}>
             <Image
               src="/logo/logo.png"
               alt='Logo'
@@ -244,7 +244,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </button>
           ) : (
             // Login Icon when logged out
-            <Link href="/login" className="text-white cursor-pointer" aria-label="Login">
+            <Link href={`${locale}/login`} className="text-white cursor-pointer" aria-label="Login">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -273,7 +273,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
       >
         <div className="flex flex-col h-full p-4">
           <div className="flex justify-between items-center mb-4">
-            <LanguageSwitcher currentLocale={locale} />
+            <LanguageSwitcher locale={locale} />
             <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white cursor-pointer">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Locale } from '../../lib/locale';
 
 interface LanguageSwitcherProps {
-  currentLocale: Locale;
+  locale: Locale;
 }
 
 const localeNames: Record<Locale, string> = {
@@ -15,7 +15,7 @@ const localeNames: Record<Locale, string> = {
 
 const defaultLocale = 'en';
 
-export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const pathname = usePathname();
 
   const getSwitcherLink = (targetLocale: Locale) => {
@@ -24,7 +24,7 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
     const segments = pathname.split('/');
     // For default locale, the path doesn't have a lang segment, so it's at index 1
     // For other locales, it's at index 1
-    const currentPathWithoutLocale = currentLocale === defaultLocale 
+    const currentPathWithoutLocale = locale === defaultLocale 
       ? pathname
       : `/${segments.slice(2).join('/')}`;
 
@@ -44,7 +44,7 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
           key={locale}
           href={getSwitcherLink(locale)}
           // Add padding for spacing around the divider and make the active link bold.
-          className={`px-1 ${currentLocale === locale ? 'text-white' : 'text-neutral-300 hover:text-white'}`}
+          className={`px-1 ${locale === locale ? 'text-white' : 'text-neutral-300 hover:text-white'}`}
         >
           {localeNames[locale]}
         </Link>
