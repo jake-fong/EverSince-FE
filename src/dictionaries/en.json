@@ -142,6 +142,7 @@
     "ends_in": "Ends in",
     "buy_now_button": "Buy Now",
     "enter_now_button": "Enter Now",
+    "see_winner_button": "See Winner",
     "details_heading": "Details",
     "terms_heading": "Terms and Conditions",
     "enter_button": "Enter",
@@ -152,7 +153,8 @@
       "minutes": "Minutes",
       "seconds": "Seconds",
       "launching_soon": "Launching Soon!"
-    }
+    },
+    "winner_images_not_available": "Images not available"
   },
 
   "checkout_page": {

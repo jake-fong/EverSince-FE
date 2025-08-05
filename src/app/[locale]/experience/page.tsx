@@ -1,7 +1,7 @@
 import { getDictionary } from '@/app/lib/dictionaries';
 import { Locale } from '@/app/lib/locale';
 import { Experience } from '@/app/core/types';
-import ExperienceGridView from '@/app/[locale]/experience/experienceGridView'; // The new client view component
+import ExperienceGridView from '@/app/[locale]/experience/experienceGridView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 

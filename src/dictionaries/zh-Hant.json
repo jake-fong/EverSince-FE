@@ -142,6 +142,7 @@
     "ends_in": "Ends in",
     "buy_now_button": "立即購買",
     "enter_now_button": "立即參加",
+    "see_winner_button": "查看得獎者",
     "details_heading": "詳細資訊",
     "terms_heading": "條款與細則",
     "enter_button": "參加",
@@ -152,7 +153,8 @@
       "minutes": "分鐘",
       "seconds": "秒",
       "launching_soon": "即將開始！"
-    }
+    },
+     "winner_images_not_available": "Images not available"
   },
 
   "checkout_page": {

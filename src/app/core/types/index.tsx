@@ -87,4 +87,12 @@ export interface Experience {
   }
   landingPageHeading?: BlocksContent;
   landingPageText?: BlocksContent;
+  winner?: {
+    users_permissions_user: {
+      username: string;
+    }
+    winnerImages: {
+      url: string;
+    }
+  }
 }

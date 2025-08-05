@@ -32,6 +32,7 @@ interface ExperienceViewProps {
       ends_in: string;
       buy_now_button: string;
       enter_now_button: string;
+      see_winner_button: string;
       details_heading: string;
       terms_heading: string;
       enter_button: string;
@@ -43,6 +44,7 @@ interface ExperienceViewProps {
         seconds: string;
         launching_soon: string;
       };
+      winner_images_not_available: string;
     };
     navigation: {
       experiences: string;
@@ -155,6 +157,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [emblaRef] = useEmblaCarousel({ loop: true });
   const priceSectionRef = useRef<HTMLDivElement>(null);
+  const winnerSectionRef = useRef<HTMLDivElement>(null);
   
   // This state is now derived after the hooks
   const tabs = [];
@@ -184,6 +187,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const fixedPrice = experience.fixedPricing;
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
   const charityProfilePicUrl = experience.charity?.charityProfilePic?.url;
+  const winner = experience.winner?.users_permissions_user.username
+  const winnerImages = experience.winner?.winnerImages
 
   const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
@@ -191,6 +196,10 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
   const scrollToPriceSection = () => {
     priceSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const scrollToWinnerSection = () => {
+    winnerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleSweepstakesEnterClick = (price: number, desc: string) => {
@@ -341,7 +350,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                         )}
                         {activeTabId === 'charity-desc' && charityProfilePicUrl && (
                           <div className="mt-6 flex justify-center">
-                            <Image src={charityProfilePicUrl} alt="Charity Profile Pic" height={300} width={200} className="rounded-lg shadow-md" />
+                            <Image src={charityProfilePicUrl} alt="Charity Profile Pic" height={300} width={200} />
                           </div>
                         )}
                       </div>
@@ -355,17 +364,32 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 {experience.charity?.charityName && <h3 className="text-sm text-gray-900 mb-4">{experience.charity.charityName}</h3>}
 
                 {/* Active Sweepstakes Countdown Timer */}
-                {!isUpcoming && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
+                {!isUpcoming && !isPast && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
                   <div className="text-center text-black mb-4">
                     <h3 className="text-lg font-semibold mb-2">{expDict.ends_in}</h3>
                     <CountdownTimer targetDate={sweepstakesPrices.endDate.toString()} dictionary={expDict.countdown} size="small" />
                   </div>
                 )}
 
+                {/* Main Action Button Logic */}
                 {experience.type === 'Fixed Price' ? (
-                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
+                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>
+                    {expDict.buy_now_button}
+                  </button>
                 ) : (
-                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>{expDict.enter_now_button}</button>
+                  // Sweepstakes button logic
+                  isPast ? (
+                    <div className="flex flex-col justify-center items-center">
+                      <button className="flex bg-neutral-950 text-white text-sm px-12 py-3 mb-4 cursor-pointer" onClick={scrollToWinnerSection}>
+                        {expDict.see_winner_button}
+                      </button>
+                      <div className="mb-8">{winner}</div>
+                    </div>
+                  ) : (
+                    <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>
+                      {expDict.enter_now_button}
+                    </button>
+                  )
                 )}
 
                 <div className="bg-neutral-100 px-3 py-4 border-t border-l border-r border-neutral-300">
@@ -396,7 +420,25 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
             {/* Conditionally render sweepstakes pricing or an empty div */}
             {experience.type === 'Sweepstakes' && (
               isPast ? (
-                <div>Show Winner</div> // Render empty div if the sweepstakes is over
+                <div className="bg-neutral-100 shadow-xl p-8" ref={winnerSectionRef}>
+                  {winnerImages && Array.isArray(winnerImages) && winnerImages.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-4">
+                      {winnerImages.map((img: { url: string, alternativeText: string }) => (
+                        <div key={img.url} className="relative">
+                          <Image
+                            src={img.url}
+                            alt={img.alternativeText || 'Winner image'}
+                            width={400}
+                            height={400}
+                            className="object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-center text-gray-500">{expDict.winner_images_not_available}</p>
+                  )}
+                </div>
               ) : (
                 sweepstakesPrices && (
                   <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
