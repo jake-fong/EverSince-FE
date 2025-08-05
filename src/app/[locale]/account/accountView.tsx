@@ -36,7 +36,6 @@ interface AccountProps {
       manageAddresses: string;
       logout: string;
       loggingOut: string;
-      // New keys for the tabbed interface
       tab_profile: string;
       tab_password: string;
       tab_purchases: string;
@@ -45,8 +44,34 @@ interface AccountProps {
       confirm_password_placeholder: string;
       update_password_button: string;
     };
-    navigation: any;
-    footer: any;
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+      fixed_price: string;
+    };
+    footer: {
+      connect_with_us: string;
+      need_help: string;
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsofuse: string;
+      copyright_notice: string;
+    };
   };
   locale: Locale;
 }
