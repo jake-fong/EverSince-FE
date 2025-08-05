@@ -38,7 +38,7 @@ interface MagicLinkAuthFormDictionary {
 
 interface MagicLinkAuthFormProps {
   dictionary: MagicLinkAuthFormDictionary;
-  currentLocale: Locale; // Passed but not directly used in this component's logic, useful for consistency
+  locale: Locale; // Passed but not directly used in this component's logic, useful for consistency
   onLoginAttempt?: () => void;
   // Modified onSuccess:
   // - didToken: string | null -- will be null if Magic redirects to its hosted page,
@@ -52,7 +52,7 @@ interface MagicLinkAuthFormProps {
 
 export default function MagicLinkAuthForm({
   dictionary,
-  currentLocale,
+  locale,
   onLoginAttempt,
   onSuccess, // Renamed to clarify its role
   onError,

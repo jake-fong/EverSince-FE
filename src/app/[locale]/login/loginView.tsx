@@ -16,10 +16,10 @@ import MagicLinkAuthForm from '../../components/auth/magicForm'; //
 
 export default function LoginView({ 
   dictionary, 
-  currentLocale 
+  locale 
 }: { 
   dictionary: Dictionary, 
-  currentLocale: Locale 
+  locale: Locale 
 }) {
   const router = useRouter();
   const { login, isLoggedIn, isAuthLoaded } = useAuth(); // Destructure isLoggedIn and isAuthLoaded
@@ -38,9 +38,9 @@ export default function LoginView({
   useEffect(() => {
     if (isAuthLoaded && isLoggedIn) {
       console.log("LoginView: User logged in. Redirecting to homepage.");
-      router.replace(`/${currentLocale}`);
+      router.replace(`/${locale}`);
     }
-  }, [isLoggedIn, isAuthLoaded, router, currentLocale]);
+  }, [isLoggedIn, isAuthLoaded, router, locale]);
 
   // --- Callbacks for MagicLinkAuthForm ---
   const handleMagicFormAttempt = () => {
@@ -157,7 +157,7 @@ export default function LoginView({
       </div>
       <div className="relative z-10 flex flex-col min-h-screen">
         
-        <LoginNav currentLocale={currentLocale} />
+        <LoginNav locale={locale} />
         
         <div className="flex-grow flex items-center justify-center p-4">
           <div className="w-full max-w-md p-8 space-y-6 bg-white/10 backdrop-blur-md shadow-lg rounded-lg">
@@ -184,7 +184,7 @@ export default function LoginView({
               <>
                 <MagicLinkAuthForm
                   dictionary={dictionary.login_page}
-                  currentLocale={currentLocale}
+                  locale={locale}
                   onLoginAttempt={handleMagicFormAttempt}
                   onSuccess={handleMagicFormSuccess} // Pass the modified success handler
                   onError={handleMagicFormError}
@@ -225,7 +225,7 @@ export default function LoginView({
             {activeTab === 'password' && (
               <p className="text-sm text-center text-gray-300">
                 {dictionary.login_page.no_account_prompt}{' '}
-                <Link href={`/${currentLocale}/register`} className="font-medium text-indigo-400 hover:text-indigo-300 cursor-pointer">
+                <Link href={`/${locale}/register`} className="font-medium text-indigo-400 hover:text-indigo-300 cursor-pointer">
                   {dictionary.login_page.sign_up_link}
                 </Link>
               </p>

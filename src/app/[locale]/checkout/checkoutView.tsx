@@ -22,13 +22,13 @@ if (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY === undefined) {
 }
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 
-// MODIFIED: checkoutView now receives 'dictionary' and 'currentLocale' as props
+// MODIFIED: checkoutView now receives 'dictionary' and 'locale' as props
 export default function CheckoutView({ dictionary, locale }: { dictionary: Dictionary, locale: Locale }) {
 	const router = useRouter();
-	// const params = useParams(); // No longer need useParams, currentLocale is passed
+	// const params = useParams(); // No longer need useParams, locale is passed
 
-    // currentLocale is now received as a prop
-    // const currentLocale = params.locale as string as Locale; 
+    // locale is now received as a prop
+    // const locale = params.locale as string as Locale; 
 
 	const [total, setTotal] = useState(0);
 	const { cartItems, clearCart } = useCart();
