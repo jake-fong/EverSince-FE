@@ -69,15 +69,21 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.experience}
             </div>
-            <Link href={`/${locale}/experience?filter=all`}>
-              {dictionary.experiences}
-            </Link>
-            <Link href={`/${locale}/experience?filter=sweepstakes`}>
-              {dictionary.sweepstakes}
-            </Link>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/experience?filter=all`}>
+                {dictionary.experiences}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/experience?filter=sweepstakes`}>
+                {dictionary.sweepstakes}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#B8860B]">
             <Link href={`/${locale}/experience?filter=fixed-price`}>
               {dictionary.fixed_price}
             </Link>
+            </div>
             {/* <Link href={`/${locale}/experiences`}> */}
               {/* {dictionary.categories} */}
             {/* </Link> */}
@@ -90,27 +96,37 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.aboutUs}
             </div>
-            <Link href={`/${locale}/about-us`}>
-              {dictionary.eversince}
-            </Link>
-            <Link href={`/${locale}/press`}>
-              {dictionary.press}
-            </Link>
-            <Link href={`/${locale}/impact`}>
-              {dictionary.impact}
-            </Link>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/about-us`}>
+                {dictionary.eversince}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/press`}>
+                {dictionary.press}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/impact`}>
+                {dictionary.impact}
+              </Link>
+            </div>
           </div>
 
           <div className="flex flex-col space-y-4 text-sm">
             <div className="font-semibold">
               {dictionary.support}
             </div>
-            <Link href={`/${locale}/privacy`}>
-              {dictionary.privacy}
-            </Link>
-            <Link href={`/${locale}/terms`}>
-              {dictionary.termsofuse}
-            </Link>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/privacy`}>
+                {dictionary.privacy}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#B8860B]">
+              <Link href={`/${locale}/terms`}>
+                {dictionary.termsofuse}
+              </Link>
+            </div>
           </div>
         </div>
 
