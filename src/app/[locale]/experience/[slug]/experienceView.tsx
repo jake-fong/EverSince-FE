@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, FormEvent } from 'react';
 import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import useEmblaCarousel from 'embla-carousel-react';
+import Masonry from 'react-masonry-css';
 import { useCart } from '../../../../context/cartContext';
 import { Locale } from '../../../lib/locale';
 import { Experience, CartItem } from '../../../core/types';
@@ -232,6 +233,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
   };
 
+  // Define the number of columns for different screen sizes
+  const breakpointColumnsObj = {
+    default: 3,
+    1100: 2,
+    700: 1
+  };
+
   // The main return combines the layout from the wrapper and the view logic
   return (
     <>
@@ -455,19 +463,24 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               isPast ? (
                 <div className="bg-neutral-100 shadow-xl p-8" ref={winnerSectionRef}>
                   {winnerImages && Array.isArray(winnerImages) && winnerImages.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-4">
+                    <Masonry
+                      breakpointCols={breakpointColumnsObj}
+                      className="my-masonry-grid"
+                      columnClassName="my-masonry-grid_column"
+                    >
                       {winnerImages.map((img: { url: string, alternativeText: string }) => (
-                        <div key={img.url} className="relative">
+                        // The key should be on the outermost element in the map
+                        <div key={img.url}>
                           <Image
                             src={img.url}
                             alt={img.alternativeText || 'Winner image'}
                             width={400}
                             height={400}
-                            className="object-cover"
+                            style={{ width: '100%', height: 'auto' }}
                           />
                         </div>
                       ))}
-                    </div>
+                    </Masonry>
                   ) : (
                     <p className="text-center text-gray-500">{expDict.winner_images_not_available}</p>
                   )}

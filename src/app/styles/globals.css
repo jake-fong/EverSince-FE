@@ -52,3 +52,18 @@ body {
   list-style-type: decimal; /* Use standard numbers for ordered lists */
   padding-left: 1.5em;      /* Add left padding for numbers */
 }
+
+.my-masonry-grid {
+  display: flex;
+  margin-left: -1rem; /* gutter size offset */
+  width: auto;
+}
+.my-masonry-grid_column {
+  padding-left: 1rem; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Style your items */
+.my-masonry-grid_column > div {
+  margin-bottom: 1rem; /* space between items vertically */
+}
