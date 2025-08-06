@@ -69,17 +69,17 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.experience}
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/experience?filter=all`}>
                 {dictionary.experiences}
               </Link>
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/experience?filter=sweepstakes`}>
                 {dictionary.sweepstakes}
               </Link>
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
             <Link href={`/${locale}/experience?filter=fixed-price`}>
               {dictionary.fixed_price}
             </Link>
@@ -96,17 +96,17 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.aboutUs}
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/about-us`}>
                 {dictionary.eversince}
               </Link>
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/press`}>
                 {dictionary.press}
               </Link>
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/impact`}>
                 {dictionary.impact}
               </Link>
@@ -117,12 +117,12 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.support}
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/privacy`}>
                 {dictionary.privacy}
               </Link>
             </div>
-            <div className="text-white hover:text-[#B8860B]">
+            <div className="text-white hover:text-[#A09167]">
               <Link href={`/${locale}/terms`}>
                 {dictionary.termsofuse}
               </Link>

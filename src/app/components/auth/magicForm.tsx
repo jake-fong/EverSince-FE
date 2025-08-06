@@ -139,7 +139,7 @@ export default function MagicLinkAuthForm({
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setIsInputFocused(false)}
           className={`
-            mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400
+            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-gray-400
             placeholder-gray-300 focus:outline-none
             ${inputTextColorClass}
           `}
@@ -150,7 +150,7 @@ export default function MagicLinkAuthForm({
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#B8860B]/90 hover:bg-[#B8860B] focus:outline-none disabled:opacity-50 cursor-pointer"
+          className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#A09167]/90 hover:bg-[#A09167] focus:outline-none disabled:opacity-50 cursor-pointer"
         >
           {loading ? dictionary.magic_sending_button : dictionary.magic_submit_button}
         </button>

@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import LoginNav from '../../components/navigation/loginNav';
-import LoginFooter from '../../components/footer/loginFooter';
+import AuthNav from '../../components/navigation/authNav';
+import AuthFooter from '../../components/footer/authFooter';
 import { type Dictionary } from '../../lib/dictionaries';
 import { type Locale } from '../../lib/locale';
 import { useAuth } from '../../../context/authContext';
@@ -148,7 +148,7 @@ export default function LoginView({
       </div>
       <div className="relative z-10 flex flex-col min-h-screen">
         
-        <LoginNav locale={locale} />
+        <AuthNav locale={locale} />
         
         <div className="flex-grow flex items-center justify-center p-4">
           <div className="w-full max-w-md p-8 space-y-6 bg-white/10 backdrop-blur-md shadow-xl">
@@ -158,13 +158,13 @@ export default function LoginView({
             </div>
             <div className="flex border-b border-gray-700 mb-6">
               <button
-                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'magic' ? 'border-b-2 border-[#B8860B] text-white' : 'text-gray-400 hover:text-gray-200'}`}
+                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'magic' ? 'border-b-2 border-[#A09167] text-white' : 'text-gray-400 hover:text-gray-200'}`}
                 onClick={() => setActiveTab('magic')}
               >
                 {dictionary.login_page.tab_magic_link}
               </button>
               <button
-                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'password' ? 'border-b-2 border-[#B8860B] text-white' : 'text-gray-400 hover:text-gray-200'}`}
+                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'password' ? 'border-b-2 border-[#A09167] text-white' : 'text-gray-400 hover:text-gray-200'}`}
                 onClick={() => setActiveTab('password')}
               >
                 {dictionary.login_page.tab_password}
@@ -195,18 +195,18 @@ export default function LoginView({
               <form onSubmit={handlePasswordLogin} className="space-y-6">
                 <div>
                   <label htmlFor="passwordEmail" className="block text-sm font-medium text-gray-200">{dictionary.login_page.email_label}</label>
-                  <input id="passwordEmail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
+                  <input id="passwordEmail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
                 </div>
                 <div>
                   <div className="flex items-center justify-between">
                     <label htmlFor="password" className="block text-sm font-medium text-gray-200">{dictionary.login_page.password_label}</label>
-                    <a href="#" className="text-xs font-normal text-white hover:text-[#B8860B]">{dictionary.login_page.forgot_password}</a>
+                    <a href="#" className="text-xs font-normal text-white hover:text-[#A09167]">{dictionary.login_page.forgot_password}</a>
                   </div>
-                  <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
+                  <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
                 </div>
                 {error && <p className="text-sm text-red-400">{error}</p>}
                 <div>
-                  <button type="submit" disabled={loading} className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#B8860B]/90 hover:bg-[#B8860B] focus:outline-none disabled:opacity-50 cursor-pointer">
+                  <button type="submit" disabled={loading} className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#A09167]/90 hover:bg-[#A09167] focus:outline-none disabled:opacity-50 cursor-pointer">
                     {loading ? dictionary.login_page.logging_in_button : dictionary.login_page.submit_button}
                   </button>
                 </div>
@@ -216,14 +216,14 @@ export default function LoginView({
             {activeTab === 'password' && (
               <p className="text-sm text-center text-gray-300">
                 {dictionary.login_page.no_account_prompt}{' '}
-                <Link href={`/${locale}/register`} className="font-medium text-[#B8860B]/70 hover:text-[#B8860B] cursor-pointer">
+                <Link href={`/${locale}/register`} className="font-medium text-[#A09167]/70 hover:text-[#A09167] cursor-pointer">
                   {dictionary.login_page.sign_up_link}
                 </Link>
               </p>
             )}
           </div>
         </div>
-        <LoginFooter />
+        <AuthFooter />
       </div>
     </main>
   );

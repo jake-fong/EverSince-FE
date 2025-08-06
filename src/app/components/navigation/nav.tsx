@@ -179,7 +179,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
         <div className="flex flex-row items-center space-x-2">
           {/* Gear Icon */}
           {isLoggedIn && ( // Only show when logged in
-            <Link href={`/${locale}/account`} className="text-white hover:text-[#B8860B]">
+            <Link href={`/${locale}/account`} className="text-white hover:text-[#A09167]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -202,7 +202,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
           )}
           
           {/* Shopping Cart Icon with Badge */}
-          <button onClick={toggleRightSidebar} aria-label="Open shopping cart" className="relative text-white hover:text-[#B8860B] cursor-pointer"> {/* Added relative positioning */}
+          <button onClick={toggleRightSidebar} aria-label="Open shopping cart" className="relative text-white hover:text-[#A09167] cursor-pointer"> {/* Added relative positioning */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -225,7 +225,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
           {/* Account/Logout/Login Icon */}
           {isLoggedIn ? (
             // Logout Icon when logged in
-            <button onClick={handleLogoutClick} className="text-white hover:text-[#B8860B] cursor-pointer" aria-label="Logout">
+            <button onClick={handleLogoutClick} className="text-white hover:text-[#A09167] cursor-pointer" aria-label="Logout">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -274,7 +274,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
         <div className="flex flex-col h-full p-4">
           <div className="flex justify-between items-center mb-4">
             <LanguageSwitcher locale={locale} />
-            <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white hover:text-[#B8860B] cursor-pointer">
+            <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white hover:text-[#A09167] cursor-pointer">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -290,17 +290,17 @@ export default function Nav({ dictionary, locale }: NavProps) {
 
           <ul className="text-center my-4 space-y-4">
             <li>
-              <Link href={`/${locale}/experience?filter=all`} className="text-sm hover:text-[#B8860B]" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=all`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
                 {dictionary.experiences}
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/experience?filter=sweepstakes`} className="text-sm hover:text-[#B8860B]" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=sweepstakes`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
                 {dictionary.sweepstakes}
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/experience?filter=fixed-price`} className="text-sm hover:text-[#B8860B]" onClick={toggleLeftSidebar}>
+              <Link href={`/${locale}/experience?filter=fixed-price`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
                 {dictionary.fixed_price}
               </Link>
             </li>
@@ -326,7 +326,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
       >
         <div className="flex flex-col p-8 h-full">
           {/* Close Button for Right Sidebar */}
-          <button onClick={toggleRightSidebar} aria-label="Close shopping cart" className="absolute top-4 left-4 text-white hover:text-[#B8860B] cursor-pointer">
+          <button onClick={toggleRightSidebar} aria-label="Close shopping cart" className="absolute top-4 left-4 text-white hover:text-[#A09167] cursor-pointer">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -388,7 +388,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   placeholder="Promo code"
                   className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400"
                 />
-                <button onClick={handleApplyPromoCode} className="px-4 py-2 bg-[#B8860B]/90 hover:bg-[#B8860B] text-white text-sm cursor-pointer">
+                <button onClick={handleApplyPromoCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
                   Apply
                 </button>
               </div>
@@ -418,7 +418,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
               <Link 
                 href={`/${locale}/checkout`}
                 onClick={toggleRightSidebar}
-                className="block w-full text-center mt-4 px-3 py-2 text-sm text-white bg-[#B8860B]/90 hover:bg-[#B8860B] cursor-pointer">
+                className="block w-full text-center mt-4 px-3 py-2 text-sm text-white bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
                 Checkout
               </Link>
             </div>
