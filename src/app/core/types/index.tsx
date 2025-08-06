@@ -88,7 +88,7 @@ export interface Experience {
   landingPageHeading?: BlocksContent;
   landingPageText?: BlocksContent;
   winner?: {
-    users_permissions_user: {
+    users_permissions_users: {
       username: string;
     }
     winnerImages: {
