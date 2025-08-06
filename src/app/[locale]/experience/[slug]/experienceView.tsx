@@ -284,7 +284,15 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 {experience.landingPageText ? <BlocksRenderer content={experience.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
               </div>
 
-              {startDate && <CountdownTimer targetDate={startDate} dictionary={expDict.countdown} size="large" />}
+              {startDate && 
+                <div className='mb-8'>
+                  <CountdownTimer 
+                    targetDate={startDate} 
+                    dictionary={expDict.countdown} 
+                    size="large"
+                  />
+                </div>
+              }
 
               <form onSubmit={handleNotifySubmit} className="w-full">
                 <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
@@ -315,7 +323,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
                   <button 
                     type="submit" 
-                    className="w-full sm:w-2/5 self-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 transition-colors duration-300 whitespace-nowrap cursor-pointer">
+                    className="self-center text-sm text-white bg-neutral-950 hover:bg-neutral-800 font-bold py-2 px-3 cursor-pointer">
                       {expDict.notify_me_button}
                   </button>
                 </div>

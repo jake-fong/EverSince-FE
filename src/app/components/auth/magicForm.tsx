@@ -1,4 +1,3 @@
-// src/app/components/auth/MagicLinkAuthForm.tsx
 'use client';
 
 import { useState } from 'react';
@@ -141,7 +140,7 @@ export default function MagicLinkAuthForm({
           onBlur={() => setIsInputFocused(false)}
           className={`
             mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400
-            placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-400 focus:border-indigo-400
+            placeholder-gray-300 focus:outline-none
             ${inputTextColorClass}
           `}
           suppressHydrationWarning
@@ -151,7 +150,7 @@ export default function MagicLinkAuthForm({
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-indigo-500 disabled:opacity-50 cursor-pointer"
+          className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#B8860B]/90 hover:bg-[#B8860B] focus:outline-none disabled:opacity-50 cursor-pointer"
         >
           {loading ? dictionary.magic_sending_button : dictionary.magic_submit_button}
         </button>
