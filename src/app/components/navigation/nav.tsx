@@ -339,7 +339,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </svg>
           </button>
 
-          <h2 className="text-lg font-medium my-8">Shopping Cart</h2>
+          <h2 className="text-base font-medium my-8">Shopping Cart</h2>
 
           <div className="text-white text-sm mb-8">
             {cartItems.length === 0 ? (
