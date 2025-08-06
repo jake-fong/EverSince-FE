@@ -188,10 +188,10 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const fixedPrice = experience.fixedPricing;
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
   const charityProfilePicUrl = experience.charity?.charityProfilePic?.url;
-  const winner = experience.winner?.users_permissions_user?.username
-  const winnerImages = experience.winner?.winnerImages
+  //const winner = experience.winner?.users_permissions_user?.username
+  //const winnerImages = experience.winner?.winnerImages
 
-  console.log (winner)
+  //console.log (winner)
 
   const currentTabContent = tabs.find((tab) => tab.id === activeTabId)?.content;
 
@@ -401,7 +401,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                       <button className="flex bg-neutral-950 text-white text-sm px-12 py-3 mb-4 cursor-pointer" onClick={scrollToWinnerSection}>
                         {expDict.see_winner_button}
                       </button>
-                      <div className="mb-8">{winner}</div>
+                      
                     </div>
                   ) : (
                     <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>
@@ -439,23 +439,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
             {experience.type === 'Sweepstakes' && (
               isPast ? (
                 <div className="bg-neutral-100 shadow-xl p-8" ref={winnerSectionRef}>
-                  {winnerImages && Array.isArray(winnerImages) && winnerImages.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-4">
-                      {winnerImages.map((img: { url: string, alternativeText: string }) => (
-                        <div key={img.url} className="relative">
-                          <Image
-                            src={img.url}
-                            alt={img.alternativeText || 'Winner image'}
-                            width={400}
-                            height={400}
-                            className="object-cover"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-center text-gray-500">{expDict.winner_images_not_available}</p>
-                  )}
+                  
                 </div>
               ) : (
                 sweepstakesPrices && (
