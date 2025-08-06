@@ -179,7 +179,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
             <div className="flex justify-between items-center mb-4">
               <h1 className="text-base font-normal text-neutral-800">{accDict.profileInformation}</h1>
               {!isEditing && (
-                <button onClick={() => setIsEditing(true)} className="text-[#A09167] hover:underline cursor-pointer">
+                <button onClick={() => setIsEditing(true)} className="text-[#A09167] text-sm hover:underline cursor-pointer">
                   {accDict.edit_button}
                 </button>
               )}
