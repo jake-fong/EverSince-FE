@@ -4,7 +4,7 @@ import "@/app/styles/globals.css";
 import { Locale } from "../lib/locale";
 import { CartProvider } from '../../context/cartContext';
 import { AuthProvider } from '../../context/authContext';
-import { montserrat, nunito_sans, lora, playfair_display } from "@/app/styles/fonts";
+import { montserrat, nunito_sans, lora, playfair_display, oswald } from "@/app/styles/fonts";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -39,7 +39,7 @@ export default async function RootLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} className={`${montserrat.variable} ${nunito_sans.variable} ${lora.variable} ${playfair_display.variable} antialiased`}>
+    <html lang={locale} className={`${montserrat.variable} ${nunito_sans.variable} ${lora.variable} ${playfair_display.variable} ${oswald.variable} antialiased`}>
       {/* FIX: Added suppressHydrationWarning to the body tag. */}
       {/* This tells React to ignore attribute changes on this element during hydration, */}
       {/* which is a common fix for issues caused by browser extensions. */}

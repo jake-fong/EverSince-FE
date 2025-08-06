@@ -61,3 +61,14 @@ export const playfair_display = localFont({
   display: 'swap',
   variable: '--font-playfair-display'
 });
+
+export const oswald = localFont({
+  src: [
+    {
+      path: '../fonts/Oswald-VariableFont.ttf',
+      style: 'normal', // This file is for the normal font style
+    },
+  ],
+  display: 'swap',
+  variable: '--font-oswald'
+});

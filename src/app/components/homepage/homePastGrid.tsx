@@ -38,9 +38,9 @@ export default function HomePastGrid({ experiences, locale }: { experiences: Exp
               />
             </div>
             <div className="p-4 bg-white">
-              <h3 className="text-lg font-semibold text-gray-800 truncate">
+              <h4 className="font-semibold text-gray-800">
                 {experience.title}
-              </h3>
+              </h4>
               {luminaryName && (
                 <p className="text-sm text-gray-600 mt-1">
                   {luminaryName}
