@@ -3,11 +3,20 @@ import Link from 'next/link';
 import { Experience } from '../../core/types';
 import { Locale } from '../../lib/locale';
 
-export default function HomeUpcomingGrid({ experiences, locale }: { experiences: Experience[], locale: Locale }) {
+interface HomeUpcomingGridProps {
+  experiences: Experience[];
+  locale: Locale;
+  dictionary: {
+    no_upcoming_experiences: string;
+    supporting_text: string;
+  };
+}
+
+export default function HomeUpcomingGrid({ experiences, locale, dictionary }: HomeUpcomingGridProps) {
   if (!experiences || experiences.length === 0) {
     return (
-      <div className="text-center text-gray-500 py-10">
-        No upcoming experiences available.
+      <div className="text-center font-normal text-neutral-600 py-10">
+        {dictionary.no_upcoming_experiences}
       </div>
     );
   }
@@ -57,17 +66,17 @@ export default function HomeUpcomingGrid({ experiences, locale }: { experiences:
               />
             </div>
             <div className="p-4 bg-white">
-              <h4 className="font-semibold text-gray-800">
+              <h1 className="font-semibold text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
                 {experience.title}
-              </h4>
+              </h1>
               {luminaryName && (
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm font-semibold text-neutral-800 mt-2">
                   {luminaryName}
                 </p>
               )}
               {charityName && (
-                <p className="text-sm text-gray-500 mt-1">
-                  {charityName}
+                <p className="text-xs font-semibold text-neutral-600">
+                  {dictionary.supporting_text} {charityName}
                 </p>
               )}
             </div>

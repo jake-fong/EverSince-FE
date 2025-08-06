@@ -33,7 +33,11 @@
     "current_experiences_title": "最新體驗",
     "upcoming_experiences_title": "即將開始",
     "past_experiences_title": "過往的體驗",
-    "view_all": "查看更多"
+    "view_all": "查看更多",
+    "no_current_experiences": "目前沒有體驗",
+    "no_upcoming_experiences": "目前沒有體驗",
+    "no_past_experiences": "目前沒有體驗",
+    "supporting_text": "支援"
   },
 
   "banner_load_error": "無法加載橫幅。",

@@ -59,6 +59,10 @@ interface HomeViewProps {
       upcoming_experiences_title: string;
       past_experiences_title: string;
       view_all: string;
+      no_current_experiences: string;
+      no_upcoming_experiences: string;
+      no_past_experiences: string;
+      supporting_text: string;
     };
   };
   locale: Locale;
@@ -124,7 +128,13 @@ export default function HomeView({
               {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomeCurrentGrid experiences={currentExperiences} locale={locale} />
+          <HomeCurrentGrid 
+            experiences={currentExperiences} 
+            locale={locale}
+            dictionary={{
+              no_current_experiences: dictionary.homepage.no_current_experiences,
+              supporting_text: dictionary.homepage.supporting_text,
+            }} />
         </div>
         
         <div className="flex flex-col px-8 pb-12">
@@ -136,7 +146,13 @@ export default function HomeView({
               {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomeUpcomingGrid experiences={upcomingExperiences} locale={locale} />
+          <HomeUpcomingGrid 
+            experiences={upcomingExperiences} 
+            locale={locale}
+            dictionary={{
+              no_upcoming_experiences: dictionary.homepage.no_upcoming_experiences,
+              supporting_text: dictionary.homepage.supporting_text,
+            }} />
         </div>
 
         <div className="flex flex-col px-8">
@@ -148,7 +164,13 @@ export default function HomeView({
               {dictionary.homepage.view_all}
             </Link>
           </div>
-          <HomePastGrid experiences={pastExperiences} locale={locale} />
+          <HomePastGrid 
+            experiences={pastExperiences} 
+            locale={locale}
+            dictionary={{
+              no_past_experiences: dictionary.homepage.no_past_experiences,
+              supporting_text: dictionary.homepage.supporting_text,
+            }} />
         </div>
       </div>
 

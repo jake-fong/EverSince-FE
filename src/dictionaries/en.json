@@ -33,7 +33,11 @@
     "current_experiences_title": "Current Experiences",
     "upcoming_experiences_title": "Upcoming Experiences",
     "past_experiences_title": "Past Experiences",
-    "view_all": "View All"
+    "view_all": "View All",
+    "no_current_experiences": "No current experience",
+    "no_upcoming_experiences": "No current experience",
+    "no_past_experiences": "No current experience",
+    "supporting_text": "Supporting"
   },
 
   "banner_load_error": "Banners could not be loaded.",
