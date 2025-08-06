@@ -139,26 +139,26 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
       case 'password':
         return (
           <div>
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{accDict.changePassword}</h2>
+            <h1 className="text-base font-normal mb-4 text-gray-800">{accDict.changePassword}</h1>
             <form className="space-y-4">
               <input
                 type="password"
                 placeholder={accDict.current_password_placeholder}
-                className="w-full p-3 border border-gray-300"
+                className="w-full p-3 text-sm border border-gray-300"
               />
               <input
                 type="password"
                 placeholder={accDict.new_password_placeholder}
-                className="w-full p-3 border border-gray-300"
+                className="w-full p-3 text-sm border border-gray-300"
               />
               <input
                 type="password"
                 placeholder={accDict.confirm_password_placeholder}
-                className="w-full p-3 border border-gray-300"
+                className="w-full p-3 text-sm border border-gray-300"
               />
               <button
                 type="submit"
-                className=" text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167]"
+                className=" text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167]"
               >
                 {accDict.update_password_button}
               </button>
@@ -168,7 +168,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
       case 'purchases':
         return (
           <div>
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{accDict.orderHistory}</h2>
+            <h2 className="text-base font-normal mb-4 text-gray-800">{accDict.orderHistory}</h2>
             <p className="text-gray-700">{accDict.noOrdersYet}</p>
           </div>
         );
@@ -177,7 +177,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
         return (
           <div>
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-semibold text-gray-800">{accDict.profileInformation}</h2>
+              <h1 className="text-base font-normal text-gray-800">{accDict.profileInformation}</h1>
               {!isEditing && (
                 <button onClick={() => setIsEditing(true)} className="text-[#A09167] hover:underline cursor-pointer">
                   {accDict.edit_button}
@@ -194,7 +194,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
                     value={isEditing ? formData.firstName : userData.firstName || ''}
                     onChange={handleInputChange}
                     disabled={!isEditing}
-                    className="mt-1 w-full p-3 border border-gray-300 disabled:bg-gray-100"
+                    className="mt-1 w-full p-3 text-sm border border-gray-300 disabled:bg-gray-100"
                   />
                 </div>
                 <div>
@@ -205,7 +205,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
                     value={isEditing ? formData.lastName : userData.lastName || ''}
                     onChange={handleInputChange}
                     disabled={!isEditing}
-                    className="mt-1 w-full p-3 border border-gray-300 disabled:bg-gray-100"
+                    className="mt-1 w-full p-3 text-sm border border-gray-300 disabled:bg-gray-100"
                   />
                 </div>
                 <div>
@@ -216,7 +216,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
                       value={isEditing ? formData.username : userData.username} 
                       onChange={handleInputChange}
                       disabled={!isEditing}
-                      className="mt-1 w-full p-3 border border-gray-300 disabled:bg-gray-100"
+                      className="mt-1 w-full p-3 text-sm border border-gray-300 disabled:bg-gray-100"
                     />
                 </div>
                 <div>
@@ -227,7 +227,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
                     value={isEditing ? formData.email : userData.email} 
                     onChange={handleInputChange}
                     disabled={!isEditing}
-                    className="mt-1 w-full p-3 border border-gray-300 disabled:bg-gray-100"
+                    className="mt-1 w-full p-3 text-sm border border-gray-300 disabled:bg-gray-100"
                   />
                 </div>
                 {userData.affiliateCode && (
