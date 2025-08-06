@@ -145,7 +145,7 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
   });
 
   return (
-    <div className="flex justify-center my-8">
+    <div className="flex justify-center">
       {timerComponents.length ? timerComponents : <span>{dictionary.launching_soon}</span>}
     </div>
   );
@@ -380,14 +380,14 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
                 <h1 className="text-4xl font-medium text-gray-900 mb-4">{experience.title}</h1>
                 {experience.charity?.charityName && 
-                  <h1 className="text-sm font-medium text-gray-900 mb-4">
+                  <h1 className="text-sm font-medium text-gray-900 mb-8">
                     {expDict.supporting_text} {experience.charity.charityName}
                   </h1>
                 }
 
                 {/* Active Sweepstakes Countdown Timer */}
                 {!isUpcoming && !isPast && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
-                  <div className="text-left text-black mb-4">
+                  <div className="text-left text-black mb-8">
                     <h1 className="text-sm font-medium mb-2">{expDict.ends_in}</h1>
                     <CountdownTimer targetDate={sweepstakesPrices.endDate.toString()} dictionary={expDict.countdown} size="small" />
                   </div>
@@ -430,9 +430,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     <h2>{expDict.fine_heading}</h2>
                     <span className="text-neutral-900 cursor-pointer">{isFineOpen ? '▲' : '▼'}</span>
                   </button>
-                  {isFineOpen && experience.termsAndConditions && (
+                  {isFineOpen && experience.finePrint && (
                     <div className="prose lg:prose-xl max-w-none text-sm mt-4 leading-relaxed">
-                      <BlocksRenderer content={experience.termsAndConditions} />
+                      <BlocksRenderer content={experience.finePrint} />
                     </div>
                   )}
                 </div>
