@@ -169,7 +169,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
         return (
           <div>
             <h2 className="text-base font-normal mb-4 text-neutral-800">{accDict.orderHistory}</h2>
-            <p className="text-neutral-700">{accDict.noOrdersYet}</p>
+            <p className="text-sm text-neutral-700">{accDict.noOrdersYet}</p>
           </div>
         );
       case 'profile':
