@@ -378,7 +378,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               </div>
               
               <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
-                <h1 className="text-4xl font-bold text-gray-900 mb-4">{experience.title}</h1>
+                <h1 className="text-4xl font-medium text-gray-900 mb-4">{experience.title}</h1>
                 {experience.charity?.charityName && <h3 className="text-sm text-gray-900 mb-4">{experience.charity.charityName}</h3>}
 
                 {/* Active Sweepstakes Countdown Timer */}
