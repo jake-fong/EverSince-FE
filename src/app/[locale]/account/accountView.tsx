@@ -158,7 +158,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
               />
               <button
                 type="submit"
-                className="bg-blue-600 text-white py-3 px-6 font-semibold hover:bg-blue-700"
+                className=" text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167]"
               >
                 {accDict.update_password_button}
               </button>
@@ -179,7 +179,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-semibold text-gray-800">{accDict.profileInformation}</h2>
               {!isEditing && (
-                <button onClick={() => setIsEditing(true)} className="text-blue-600 hover:underline cursor-pointer">
+                <button onClick={() => setIsEditing(true)} className="text-[#A09167] hover:underline cursor-pointer">
                   {accDict.edit_button}
                 </button>
               )}
@@ -239,7 +239,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
               </div>
               {isEditing && (
                 <div className="flex gap-4 pt-6">
-                  <button type="button" onClick={handleSaveProfile} className="bg-blue-600 text-white py-3 px-6 font-semibold hover:bg-blue-700 cursor-pointer">
+                  <button type="button" onClick={handleSaveProfile} className=" text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
                     {accDict.save_button}
                   </button>
                   <button type="button" onClick={handleCancelEdit} className="bg-gray-200 text-gray-700 py-3 px-6 font-semibold hover:bg-gray-300 cursor-pointer">
@@ -296,7 +296,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="bg-red-600 text-white py-3 px-8 text-sm font-semibold hover:bg-red-700 transition-colors duration-200 disabled:opacity-50 cursor-pointer"
+              className="bg-black text-white py-3 px-8 text-sm font-medium disabled:opacity-50 cursor-pointer"
             >
               {isLoggingOut ? accDict.loggingOut : accDict.logout}
             </button>
