@@ -136,7 +136,8 @@
     "filter_sweepstakes": "抽獎體驗",
     "filter_fixed_price": "定價體驗",
     "no_results": "找不到符合此篩選條件的體驗活動。",
-    "experience_image_alt": "體驗圖片"
+    "experience_image_alt": "體驗圖片",
+    "supporting_text": "支援"
   },
 
   "experiencePage": {

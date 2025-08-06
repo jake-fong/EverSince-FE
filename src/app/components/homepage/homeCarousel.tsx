@@ -45,7 +45,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
                     priority={index === 0}
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 p-4 text-center text-white">
-                    <div className="text-4xl font-bold">
+                    <div className="text-4xl font-semibold">
                       <BlocksRenderer content={banner.heroHeading} />
                     </div>
                     <div className="mt-4 text-xl">
