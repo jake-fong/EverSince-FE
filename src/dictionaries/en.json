@@ -10,6 +10,16 @@
     "logout": "Logout"
   },
 
+  "cart": {
+    "shopping_cart": "Shopping Cart",
+    "your_cart_is_empty": "Your cart is empty.",
+    "apply": "Apply",
+    "discount": "Discount",
+    "subtotal": "Subtotal:",
+    "total": "Total:",
+    "checkout": "Checkout"
+  },
+
   "footer": {
     "connect_with_us": "Connect with Us",
     "need_help": "Need Help? Email us at:",

@@ -45,7 +45,6 @@ async function getAllExperiences(locale: Locale) {
   }
 }
 
-
 export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   

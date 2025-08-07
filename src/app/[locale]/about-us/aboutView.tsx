@@ -32,6 +32,15 @@ interface AboutViewProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -61,7 +70,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (
