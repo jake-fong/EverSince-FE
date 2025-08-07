@@ -1,15 +1,42 @@
-import { NextRequest, NextResponse } from "next/server";
-import jwt from 'jsonwebtoken'; // IMPORT jsonwebtoken library
-import { CartItem, User } from '../../core/types';
+// /api/confirm-paypal-order/route.tsx
 
-const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
-const base = "https://api-m.sandbox.paypal.com";
+import { NextRequest, NextResponse } from 'next/server';
+import jwt, { JwtPayload } from 'jsonwebtoken';
+import { CartItem } from '@/app/core/types';
 
-// Helper function to parse cookies from the raw 'Cookie' header string
+interface DecodedToken extends JwtPayload {
+  id: number;
+  username: string;
+  email: string;
+}
+
+// Unchanged helper functions
+const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
+const paypalBaseUrl = "https://api-m.sandbox.paypal.com";
+async function generateAccessToken() {
+  const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`).toString("base64");
+  const response = await fetch(`${paypalBaseUrl}/v1/oauth2/token`, {
+    method: "POST", body: "grant_type=client_credentials", headers: { Authorization: `Basic ${auth}` },
+  });
+  if (!response.ok) throw new Error("Failed to generate PayPal access token");
+  const data = await response.json();
+  return data.access_token;
+}
+async function captureOrder(orderID: string) {
+  const accessToken = await generateAccessToken();
+  const response = await fetch(`${paypalBaseUrl}/v2/checkout/orders/${orderID}/capture`, {
+    method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+  });
+  if (!response.ok) {
+    const errorDetails = await response.json();
+    throw new Error(`Failed to capture PayPal order. Details: ${JSON.stringify(errorDetails)}`);
+  }
+  return response.json();
+}
 function parseCookies(cookieString: string | null): Map<string, string> {
   const cookiesMap = new Map<string, string>();
   if (!cookieString) return cookiesMap;
-
   cookieString.split(';').forEach(cookie => {
     const parts = cookie.split('=');
     const name = decodeURIComponent(parts[0].trim());
@@ -18,55 +45,6 @@ function parseCookies(cookieString: string | null): Map<string, string> {
   });
   return cookiesMap;
 }
-
-const generateAccessToken = async () => {
-  try {
-    if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET) {
-      throw new Error("MISSING_API_CREDENTIALS");
-    }
-    const auth = Buffer.from(
-      PAYPAL_CLIENT_ID + ":" + PAYPAL_CLIENT_SECRET,
-    ).toString("base64");
-    const response = await fetch(`${base}/v1/oauth2/token`, {
-      method: "POST",
-      body: "grant_type=client_credentials",
-      headers: {
-        Authorization: `Basic ${auth}`,
-      },
-    });
-    
-    if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`Failed to get access token: ${response.status} ${response.statusText} - ${errorText}`);
-    }
-
-    const data = await response.json();
-    return data.access_token;
-  } catch (error: unknown) {
-    console.error("confirm-paypal-order API: Failed to generate Access Token:", error);
-    return undefined;
-  }
-};
-
-const captureOrder = async (orderID: string) => {
-  const accessToken = await generateAccessToken();
-  
-  if (!accessToken) {
-      throw new Error("PayPal access token could not be generated.");
-  }
-
-  const url = `${base}/v2/checkout/orders/${orderID}/capture`;
-  
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${accessToken}`,
-    },
-  });
-  
-  return response.json();
-};
 
 export async function POST(req: NextRequest) {
   const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_API_URL;
@@ -77,74 +55,60 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "Server configuration error." }, { status: 500 });
   }
 
-  let decoded: any;
+  let decoded: DecodedToken;
   try {
     const rawCookieHeader = req.headers.get('cookie');
     const cookies = parseCookies(rawCookieHeader);
-    const authToken = cookies.get('jwtToken'); // Get JWT using our custom parser
+    const authToken = cookies.get('jwtToken');
 
     if (!authToken) {
-      console.warn("confirm-paypal-order API: Authentication token is missing from cookies.");
-      return NextResponse.json({ message: 'Authentication token is missing from cookies.' }, { status: 401 });
+      return NextResponse.json({ message: 'Authentication token is missing.' }, { status: 401 });
     }
-
-    jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] }); // Pass the raw string secret directly
     
-  } catch (error: unknown) {
-    console.error("confirm-paypal-order API: JWT Verification failed:", error);
-    if (error instanceof jwt.TokenExpiredError) {
-      return NextResponse.json({ message: 'Authentication failed: Token expired.' }, { status: 401 });
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      return NextResponse.json({ message: `Authentication failed: ${error.message}. Signature might be invalid.` }, { status: 401 });
+    const payload = jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] });
+
+    // --- FIX: Check if the decoded payload is an object and not a string ---
+    if (typeof payload === 'string') {
+      return NextResponse.json({ message: 'Invalid token payload format.' }, { status: 401 });
     }
-    return NextResponse.json(
-      { message: (error instanceof Error ? `Authentication failed: ${error.message}` : 'Authentication failed.') },
-      { status: 500 }
-    );
+    
+    decoded = payload as DecodedToken;
+
+  } catch (error: unknown) {
+    console.error("PayPal confirm API: JWT Verification failed:", error);
+    if (error instanceof jwt.TokenExpiredError) {
+      return NextResponse.json({ message: 'Token has expired.' }, { status: 401 });
+    } else if (error instanceof jwt.JsonWebTokenError) {
+      return NextResponse.json({ message: `Invalid token: ${error.message}` }, { status: 401 });
+    }
+    return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
   try {
-    // --- Step 1: Get User Details from Strapi using the verified ID ---
-    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${strapiToken}`,
-      },
-    });
+    const { orderID, cartItems } = await req.json();
 
-    if (!userResponse.ok) {
-        throw new Error(`Failed to fetch user data from Strapi. Status: ${userResponse.status}`);
+    if (!orderID || !cartItems) {
+      return NextResponse.json({ message: 'Missing orderID or cartItems' }, { status: 400 });
     }
-    const strapiUser = await userResponse.json();
-
-    // 2. Process the payment with PayPal
-    const { orderID, cartItems, user }: { orderID: string; cartItems: CartItem[]; user: User } = await req.json();
-
-    if (!orderID || !cartItems || !user) {
-      return NextResponse.json({ message: "Missing required order information." }, { status: 400 });
-    }
-
+    
     const captureData = await captureOrder(orderID);
-
     if (captureData.status !== 'COMPLETED') {
-      const paypalErrorMessage = captureData.details?.[0]?.issue || 'PayPal payment was not successful.';
-      throw new Error(paypalErrorMessage);
+      throw new Error(`PayPal payment not completed. Status: ${captureData.status}`);
     }
 
-    // 3. Prepare order data using verified user details
-    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + item.price, 0);
-
+    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
+    
     const dataToSave = {
       transactionId: captureData.id,
       paymentMethod: 'PayPal',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: strapiUser.username,
-      customerEmail: strapiUser.email,
+      customerName: captureData.payer.name.given_name || decoded.username,
+      customerEmail: decoded.email,
       users_permissions_user: decoded.id,
     };
 
-    console.log("Stripe - Data to Save:", dataToSave);
+    console.log("PayPal - Data to Save:", dataToSave);
 
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
@@ -155,21 +119,17 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({ data: dataToSave }),
     });
 
+    const responseData = await response.json();
+
     if (!response.ok) {
-        const errorData = await response.json();
-        console.error("confirm-paypal-order API: Error from Strapi when creating order:", errorData);
-        const strapiErrorMessage = errorData?.error?.message || "Failed to save order to Strapi.";
-        throw new Error(strapiErrorMessage);
+      const errorMessage = responseData.error?.message || "Failed to create order in Strapi.";
+      return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
 
-    const strapiOrder = await response.json();
-    return NextResponse.json({ success: true, order: strapiOrder.data });
+    return NextResponse.json({ success: true, order: responseData.data });
 
   } catch (error: unknown) {
-    console.error("confirm-paypal-order API: Error confirming PayPal order:", error);
-    return NextResponse.json(
-      { message: (error instanceof Error ? error.message : "An internal server error occurred.") },
-      { status: 500 }
-    );
+    const errMsg = error instanceof Error ? error.message : "An unexpected server error occurred.";
+    return NextResponse.json({ message: errMsg }, { status: 500 });
   }
 }

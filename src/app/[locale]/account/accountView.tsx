@@ -6,86 +6,23 @@ import Nav from '../../components/navigation/nav';
 import Footer from '../../components/footer/footer';
 import { Locale } from '../../lib/locale';
 import { useAuth } from '../../../context/authContext';
+import type { Order, UserData, OrderExperience } from './page';
 
-// This interface should match the data fetched in page.tsx
-interface UserData {
-  id: number;
-  username: string;
-  email: string;
-  firstName?: string;
-  lastName?: string;
-  affiliateCode?: string;
-}
-
-// Define specific types for the dictionary prop for type safety
+// Props interface
 interface AccountProps {
   userData: UserData;
-  dictionary: {
-    accountPage: {
-      welcomeMessage: string;
-      profileInformation: string;
-      orderHistory: string;
-      settings: string;
-      username: string;
-      firstName: string;
-      lastName: string;
-      email: string;
-      affiliateCode: string;
-      noOrdersYet: string;
-      changePassword: string;
-      manageAddresses: string;
-      logout: string;
-      loggingOut: string;
-      tab_profile: string;
-      tab_password: string;
-      tab_purchases: string;
-      current_password_placeholder: string;
-      new_password_placeholder: string;
-      confirm_password_placeholder: string;
-      update_password_button: string;
-      edit_button: string;
-      save_button: string;
-      cancel_button: string;
-    };
-    navigation: {
-      experiences: string;
-      sweepstakes: string;
-      fixed_price: string;
-      categories: string;
-      locations: string;
-      account: string;
-      login: string;
-      logout: string;
-    };
-    footer: {
-      connect_with_us: string;
-      need_help: string;
-      experience: string;
-      experiences: string;
-      sweepstakes: string;
-      fixed_price: string;
-      categories: string;
-      locations: string;
-      aboutUs: string;
-      eversince: string;
-      press: string;
-      impact: string;
-      support: string;
-      privacy: string;
-      termsofuse: string;
-      copyright_notice: string;
-    };
-  };
+  orders: Order[];
+  dictionary: any;
   locale: Locale;
 }
 
 type ActiveTab = 'profile' | 'password' | 'purchases';
 
-export default function AccountView({ dictionary, userData, locale }: AccountProps) {
+export default function AccountView({ userData, orders, dictionary, locale }: AccountProps) {
   const router = useRouter();
   const { logout, setUser, isAuthLoaded } = useAuth();
+  const [activeTab, setActiveTab] = useState<ActiveTab>('purchases');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('profile');
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     firstName: userData.firstName || '',
@@ -108,8 +45,7 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleCancelEdit = () => {
@@ -123,13 +59,10 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
   };
 
   const handleSaveProfile = () => {
-    // In a real app, you would make an API call here to update the user data.
     console.log('Saving profile data:', formData);
-    // For now, we'll just optimistically update the UI.
-    // You might want to update the user context as well.
     setIsEditing(false);
   };
-
+  
   if (!isAuthLoaded) {
     return <div>Loading...</div>;
   }
@@ -168,8 +101,26 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
       case 'purchases':
         return (
           <div>
-            <h2 className="text-base font-normal mb-4 text-neutral-800">{accDict.orderHistory}</h2>
-            <p className="text-sm text-neutral-700">{accDict.noOrdersYet}</p>
+            {orders && orders.length > 0 ? (
+              <div className="space-y-4">
+                {orders.map((order) => (
+                  <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
+                    <div className="flex justify-between items-center">
+                      <h1 className="font-medium text-sm text-neutral-800 line-clamp-1">
+                        {order.experiences?.[0]?.name || 'Order Details'}
+                      </h1>
+                      <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
+                    </div>
+                    <div className="text-xs text-neutral-600 mt-2">
+                      <p>Order ID: {order.orderId}</p>
+                      <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-neutral-700">{accDict.noOrdersYet}</p>
+            )}
           </div>
         );
       case 'profile':
@@ -263,10 +214,10 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
     <>
       <Nav dictionary={dictionary.navigation} locale={locale} />
       <main className="flex justify-center py-8 h-160">
-
         <div className="w-1/2 bg-white p-6 shadow-xl flex flex-col h-full">
-          {/* Top section with tabs */}
-          <div>
+          
+          {/* Tabs Section */}
+          <div className="flex-shrink-0">
             <div className="border-b border-neutral-200 mb-6">
               <nav className="-mb-px flex space-x-8" aria-label="Tabs">
                 {tabs.map(tab => (
@@ -286,13 +237,13 @@ export default function AccountView({ dictionary, userData, locale }: AccountPro
             </div>
           </div>
 
-          {/* Tab Content (this part will grow) */}
-          <div className="flex-grow">
+          {/* Scrollable Content Area */}
+          <div className="flex-grow min-h-0 overflow-y-auto no-scrollbar">
             {renderTabContent()}
           </div>
 
-          {/* Logout Button (this will be pushed to the bottom) */}
-          <div className="pt-6 border-t border-neutral-200 text-center">
+          {/* Logout Button Section */}
+          <div className="flex-shrink-0 pt-6 border-t border-neutral-200 text-center">
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
