@@ -38,19 +38,19 @@ export default function Footer({ dictionary, locale }: FooterProps) {
 
           <div className="flex flex-row space-x-4">
             <Link href="https://facebook.com/eversinceclub" aria-label="Facebook">
-              <Image src="/icons/fb.png" alt="Facebook Icon" width={40} height={40} />
+              <Image src="/icons/fb.png" alt="Facebook Icon" width={30} height={30} />
             </Link>
             <Link href="https://instagram.com/eversinceclub" aria-label="Instagram">
-              <Image src="/icons/ig.png" alt="Instagram Icon" width={40} height={40} />
+              <Image src="/icons/ig.png" alt="Instagram Icon" width={30} height={30} />
             </Link>
             <Link href="https://www.youtube.com/channel/UCW4-wRNT8HJg7RD1AWdszSQ/" aria-label="YouTube">
-              <Image src="/icons/yt.png" alt="YouTube Icon" width={40} height={40} />
+              <Image src="/icons/yt.png" alt="YouTube Icon" width={30} height={30} />
             </Link>
             <Link href="https://wa.me/8860958107355" aria-label="WhatsApp">
-              <Image src="/icons/whatsapp.png" alt="WhatsApp Icon" width={40} height={40} />
+              <Image src="/icons/whatsapp.png" alt="WhatsApp Icon" width={30} height={30} />
             </Link>
             <Link href="https://line.me/R/ti/p/@089hkqjv" aria-label="Line">
-              <Image src="/icons/line.png" alt="Line Icon" width={40} height={40} />
+              <Image src="/icons/line.png" alt="Line Icon" width={30} height={30} />
             </Link>
           </div>
 
@@ -69,15 +69,21 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.experience}
             </div>
-            <Link href={`/${locale}/experience?filter=all`}>
-              {dictionary.experiences}
-            </Link>
-            <Link href={`/${locale}/experience?filter=sweepstakes`}>
-              {dictionary.sweepstakes}
-            </Link>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/experience?filter=all`}>
+                {dictionary.experiences}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/experience?filter=sweepstakes`}>
+                {dictionary.sweepstakes}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#A09167]">
             <Link href={`/${locale}/experience?filter=fixed-price`}>
               {dictionary.fixed_price}
             </Link>
+            </div>
             {/* <Link href={`/${locale}/experiences`}> */}
               {/* {dictionary.categories} */}
             {/* </Link> */}
@@ -90,27 +96,37 @@ export default function Footer({ dictionary, locale }: FooterProps) {
             <div className="font-semibold">
               {dictionary.aboutUs}
             </div>
-            <Link href={`/${locale}/about-us`}>
-              {dictionary.eversince}
-            </Link>
-            <Link href={`/${locale}/press`}>
-              {dictionary.press}
-            </Link>
-            <Link href={`/${locale}/impact`}>
-              {dictionary.impact}
-            </Link>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/about-us`}>
+                {dictionary.eversince}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/press`}>
+                {dictionary.press}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/impact`}>
+                {dictionary.impact}
+              </Link>
+            </div>
           </div>
 
           <div className="flex flex-col space-y-4 text-sm">
             <div className="font-semibold">
               {dictionary.support}
             </div>
-            <Link href={`/${locale}/privacy`}>
-              {dictionary.privacy}
-            </Link>
-            <Link href={`/${locale}/terms`}>
-              {dictionary.termsofuse}
-            </Link>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/privacy`}>
+                {dictionary.privacy}
+              </Link>
+            </div>
+            <div className="text-white hover:text-[#A09167]">
+              <Link href={`/${locale}/terms`}>
+                {dictionary.termsofuse}
+              </Link>
+            </div>
           </div>
         </div>
 

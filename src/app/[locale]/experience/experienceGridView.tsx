@@ -49,6 +49,7 @@ interface ExperienceGridViewProps {
       filter_fixed_price: string;
       no_results: string;
       experience_image_alt: string;
+      supporting_text: string;
     };
   };
   locale: Locale;
@@ -130,13 +131,13 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
   return (
     <>
       <Nav dictionary={dictionary.navigation} locale={locale} />
-      <main className="px-8 py-12">
-        <div className="flex justify-center items-center flex-wrap gap-4 mb-12">
+      <main className="p-8">
+        <div className="flex justify-start items-center flex-wrap gap-2 mb-4">
           {filters.map(filter => (
             <button
               key={filter.key}
               onClick={() => setActiveFilter(filter.key)}
-              className={`px-6 py-2 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
+              className={`px-4 py-2 text-xs font-medium rounded-full cursor-pointer ${
                 activeFilter === filter.key
                   ? 'bg-neutral-900 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
@@ -156,7 +157,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
               const charityName = experience.charity?.charityName;
 
               return (
-                <Link href={`/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
+                <Link href={`/${locale}/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
                   <div className="relative">
                     <Image
                       src={imageUrl || '/images/default-banner.jpg'}
@@ -167,11 +168,11 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                     />
                   </div>
                   <div className="p-4 bg-white">
-                    <h3 className="text-lg font-semibold text-gray-800 truncate">
+                    <h1 className="font-medium text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
                       {experience.title}
-                    </h3>
-                    {luminaryName && <p className="text-sm text-gray-600 mt-1">{luminaryName}</p>}
-                    {charityName && <p className="text-sm text-gray-500 mt-1">{charityName}</p>}
+                    </h1>
+                    {luminaryName && <p className="text-sm font-semibold text-neutral-800 mt-2">{luminaryName}</p>}
+                    {charityName && <p className="text-xs font-semibold text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
                   </div>
                 </Link>
               );

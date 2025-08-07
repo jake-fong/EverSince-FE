@@ -1,18 +1,22 @@
-import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
-import jwt from 'jsonwebtoken';
+// /api/confirm-stripe-order/route.tsx
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-07-30.basil"
+import { NextRequest, NextResponse } from 'next/server';
+import Stripe from 'stripe';
+import jwt, { JwtPayload } from 'jsonwebtoken';
+import { CartItem } from '@/app/core/types';
+
+// FIX: The token only reliably contains the user ID.
+interface DecodedToken extends JwtPayload {
+  id: number;
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
+  apiVersion: '2025-07-30.basil',
 });
 
-import { CartItem, User } from '../../core/types';
-
-// Helper function to parse cookies from the raw 'Cookie' header string
 function parseCookies(cookieString: string | null): Map<string, string> {
   const cookiesMap = new Map<string, string>();
   if (!cookieString) return cookiesMap;
-
   cookieString.split(';').forEach(cookie => {
     const parts = cookie.split('=');
     const name = decodeURIComponent(parts[0].trim());
@@ -28,64 +32,70 @@ export async function POST(req: NextRequest) {
   const jwtSecret = process.env.STRAPI_JWT_SECRET;
 
   if (!strapiUrl || !strapiToken || !jwtSecret) {
-    console.error("confirm-stripe-order API: Server configuration incomplete (URL, Token, or JWT Secret missing).");
     return NextResponse.json({ message: "Server configuration error." }, { status: 500 });
   }
-
-  let authToken: string | undefined;
+  
+  let decoded: DecodedToken;
   try {
-    const rawCookieHeader = req.headers.get('cookie'); // Get the raw 'Cookie' header string
-
-    console.log('--- Cookie Parsing Debug in confirm-stripe-order (Final Solution) ---');
-    console.log('Raw Cookie Header String:', rawCookieHeader);
-    
+    const rawCookieHeader = req.headers.get('cookie');
     const cookies = parseCookies(rawCookieHeader);
-    authToken = cookies.get('jwtToken'); // Get JWT using our custom parser
+    const authToken = cookies.get('jwtToken');
 
     if (!authToken) {
-      console.warn("confirm-stripe-order API: Authentication token is missing from raw cookie header after parsing.");
-      return NextResponse.json({ message: 'Authentication token is missing from cookies.' }, { status: 401 });
+      return NextResponse.json({ message: 'Authentication token is missing.' }, { status: 401 });
     }
-
-    jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] }); // Pass the raw string secret directly
     
-  } catch (error: unknown) {
-    console.error("confirm-stripe-order API: JWT Verification failed (Final Solution):", error);
-    if (error instanceof jwt.TokenExpiredError) {
-      return NextResponse.json({ message: 'Authentication failed: Token expired.' }, { status: 401 });
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      return NextResponse.json({ message: `Authentication failed: ${error.message}. Signature might be invalid.` }, { status: 401 });
+    const payload = jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] });
+
+    if (typeof payload === 'string') {
+      return NextResponse.json({ message: 'Invalid token payload format.' }, { status: 401 });
     }
-    return NextResponse.json(
-      { message: (error instanceof Error ? `Authentication failed: ${error.message}` : 'Authentication failed.') },
-      { status: 401 }
-    );
+    
+    decoded = payload as DecodedToken;
+
+  } catch (error: unknown) {
+    return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
   try {
-    const { paymentIntentId, cartItems, user }: { paymentIntentId: string; cartItems: CartItem[]; user: User } = await req.json();
+    // --- FIX: Fetch the full user object from Strapi using the verified ID ---
+    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${strapiToken}` },
+    });
 
-    if (!paymentIntentId || !cartItems || !user) {
-      return NextResponse.json({ message: "Missing required order information." }, { status: 400 });
+    if (!userResponse.ok) {
+      throw new Error(`Failed to fetch user data from Strapi.`);
+    }
+    const strapiUser = await userResponse.json();
+    
+    // Now, continue with payment processing
+    const { paymentIntentId, cartItems } = await req.json();
+
+    if (!paymentIntentId || !cartItems) {
+      return NextResponse.json({ message: 'Missing paymentIntentId or cartItems' }, { status: 400 });
     }
 
     const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
     if (paymentIntent.status !== 'succeeded') {
-      throw new Error('Stripe payment was not successful.');
+      throw new Error(`PaymentIntent not successful. Status: ${paymentIntent.status}`);
     }
 
-    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + item.price, 0);
+    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
+    // --- FIX: Use the fetched strapiUser object for name and email ---
     const dataToSave = {
       transactionId: paymentIntent.id,
       paymentMethod: 'Stripe',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: user.username,
-      customerEmail: user.email,
-      users_permissions_user: user.id,
+      customerName: strapiUser.username,
+      customerEmail: strapiUser.email,
+      users_permissions_user: decoded.id,
     };
-
+    
+    console.log("Stripe - Final Data to Save:", dataToSave);
+    
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
       headers: {
@@ -95,21 +105,17 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({ data: dataToSave }),
     });
 
+    const responseData = await response.json();
+    
     if (!response.ok) {
-        const errorData = await response.json();
-        console.error("confirm-stripe-order API: Error from Strapi when creating order:", errorData);
-        const strapiErrorMessage = errorData?.error?.message || "Failed to save order to Strapi.";
-        throw new Error(strapiErrorMessage);
+      const errorMessage = responseData.error?.message || "Failed to create order in Strapi.";
+      return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
 
-    const strapiOrder = await response.json();
-    return NextResponse.json({ success: true, order: strapiOrder.data });
+    return NextResponse.json({ success: true, order: responseData.data });
 
   } catch (error: unknown) {
-    console.error("confirm-stripe-order API: Error confirming Stripe order:", error);
-    return NextResponse.json(
-      { message: (error instanceof Error ? error.message : "An internal server error occurred.") }, 
-      { status: 500 }
-    );
+    const errMsg = error instanceof Error ? error.message : "An unexpected server error occurred.";
+    return NextResponse.json({ message: errMsg }, { status: 500 });
   }
 }

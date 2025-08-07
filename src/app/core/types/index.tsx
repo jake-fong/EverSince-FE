@@ -63,7 +63,8 @@ export interface Experience {
   type?: string;
   experienceDescription?: BlocksContent;
   experienceDetails?: BlocksContent;
-  termsofuse?: BlocksContent;
+  finePrint?: BlocksContent;
+  termsAndConditions?: BlocksContent;
   experienceVideo?: string;
   sweepstakesPricing?: {
     startDate: string;
@@ -88,7 +89,7 @@ export interface Experience {
   landingPageHeading?: BlocksContent;
   landingPageText?: BlocksContent;
   winner?: {
-    users_permissions_user: {
+    users_permissions_users: {
       username: string;
     }
     winnerImages: {

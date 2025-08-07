@@ -43,11 +43,10 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
         <Link
           key={locale}
           href={getSwitcherLink(locale)}
-          // Add padding for spacing around the divider and make the active link bold.
           className={`px-1 ${locale === locale ? 'text-white' : 'text-neutral-300 hover:text-white'}`}
         >
           {localeNames[locale]}
-        </Link>
+        </Link> 
       ))}
     </div>
   );

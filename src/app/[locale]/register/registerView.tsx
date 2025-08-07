@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import LoginNav from '../../components/navigation/loginNav'; // Assuming LoginNav is used for auth pages
-import LoginFooter from '../../components/footer/loginFooter'; // Assuming LoginFooter is used for auth pages
+import AuthNav from '../../components/navigation/authNav';
+import AuthFooter from '../../components/footer/authFooter';
 import { type Dictionary } from '../../lib/dictionaries';
 import { type Locale } from '../../lib/locale';
 
@@ -98,7 +98,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        <LoginNav locale={locale} />
+        <AuthNav locale={locale} />
 
         {/* Centering container for the form */}
         <div className="flex-grow flex items-center justify-center p-4">
@@ -116,7 +116,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
                 <input
                   type="email"
                   id="email"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-white placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-400 focus:border-indigo-400"
+                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -132,7 +132,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
                 <input
                   type="password"
                   id="password"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-white placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-400 focus:border-indigo-400"
+                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -148,7 +148,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
                 <input
                   type="password"
                   id="confirmPassword"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-white placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-400 focus:border-indigo-400"
+                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
@@ -162,7 +162,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-indigo-500 disabled:opacity-50 cursor-pointer"
+                  className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#A09167]/90 hover:bg-[#A09167] focus:outline-none disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? dictionary.register_page.registering_button : dictionary.register_page.submit_button}
                 </button>
@@ -171,13 +171,13 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
             <p className="text-sm text-center text-gray-300">
               {dictionary.register_page.already_account_prompt}{' '}
-              <Link href={`/${locale}/login`} className="font-medium text-indigo-400 hover:text-indigo-300 cursor-pointer">
+              <Link href={`/${locale}/login`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                 {dictionary.register_page.login_link}
               </Link>
             </p>
           </div>
         </div>
-        <LoginFooter />
+        <AuthFooter />
       </div>
     </main>
   );

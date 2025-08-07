@@ -1,9 +1,8 @@
-// src/app/[locale]/checkout/success/page.tsx
 'use client';
 
 import { useEffect, useMemo, useState, Suspense } from 'react';
 import Link from 'next/link';
-import { useParams, useSearchParams } from 'next/navigation'; // Import useParams
+import { useParams, useSearchParams } from 'next/navigation';
 import { useCart } from '../../../../context/cartContext';
 import { useAuth } from '../../../../context/authContext';
 import { CartItem } from '../../../core/types';
@@ -102,7 +101,7 @@ function OrderConfirmationPageContent() {
 
   }, [searchParams, cartItems, clearCart, user, isLoggedIn, isAuthLoaded, hasProcessed, params.locale]); // Add params.locale to dependencies
 
-  // --- Render based on status ---
+  // Render based on status
   if (status === 'loading') {
     return (
       <div className="text-center p-10">
@@ -119,7 +118,7 @@ function OrderConfirmationPageContent() {
       <div className="text-center p-10">
         <h1 className="text-2xl font-bold text-red-600">Order Confirmation Failed</h1>
         <p className="text-gray-600 mt-2">{error}</p>
-        <Link href={`/${params.locale}/checkout`} className="bg-blue-600 text-white py-2 px-4 rounded-lg mt-4 inline-block">
+        <Link href={`/${params.locale}/checkout`} className="bg-[#A09167] text-white py-2 px-4 mt-4 inline-block">
           Please try again
         </Link>
         <p className="text-gray-600 mt-2 text-sm">If the problem persists, please contact support.</p>
@@ -142,7 +141,7 @@ function OrderConfirmationPageContent() {
       <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Payment Successful!</h1>
       <p className="text-lg text-gray-700 mb-8">Thank you for your order. Your purchase has been confirmed.</p>
       {confirmedItems.length > 0 ? (
-        <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-md mb-8">
+        <div className="bg-white p-8 shadow-xl w-full max-w-md mb-8">
           <h2 className="text-2xl font-semibold mb-4 text-gray-800 border-b pb-2">Order Summary</h2>
           <ul className="space-y-3 mb-4">
             {confirmedItems.map((item: CartItem) => (
@@ -163,7 +162,7 @@ function OrderConfirmationPageContent() {
       ) : (
         <p className="text-gray-600">Order details are not available. Cart might have been cleared.</p>
       )}
-      <Link href={`/${params.locale}`} className="bg-blue-600 text-white py-3 px-8 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors duration-200">
+      <Link href={`/${params.locale}`} className=" text-white py-3 px-8 text-sm font-semibold bg-[#A09167]/90 hover:bg-[#A09167] transition-colors duration-200">
         Discover More Experiences
       </Link>
     </>

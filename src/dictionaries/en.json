@@ -33,7 +33,11 @@
     "current_experiences_title": "Current Experiences",
     "upcoming_experiences_title": "Upcoming Experiences",
     "past_experiences_title": "Past Experiences",
-    "view_all": "View All"
+    "view_all": "View All",
+    "no_current_experiences": "No current experience",
+    "no_upcoming_experiences": "No current experience",
+    "no_past_experiences": "No current experience",
+    "supporting_text": "Supporting"
   },
 
   "banner_load_error": "Banners could not be loaded.",
@@ -118,7 +122,10 @@
     "current_password_placeholder": "Current Password",
     "new_password_placeholder": "New Password",
     "confirm_password_placeholder": "Confirm New Password",
-    "update_password_button": "Update Password"
+    "update_password_button": "Update Password",
+    "edit_button": "Edit",
+    "save_button": "Save",
+    "cancel_button": "Cancel"
   },
 
   "experience_grid": {
@@ -129,7 +136,8 @@
     "filter_sweepstakes": "Sweepstakes",
     "filter_fixed_price": "Fixed Price",
     "no_results": "No experiences found for this filter.",
-    "experience_image_alt": "Experience Image"
+    "experience_image_alt": "Experience Image",
+    "supporting_text": "Supporting"
   },
 
   "experiencePage": {
@@ -148,11 +156,13 @@
     "notify_me_button": "Notify Me",
     "experience_image_alt": "Experience image",
     "video_unsupported_text": "Your browser does not support the video tag.",
-    "ends_in": "Ends in",
+    "supporting_text": "Supporting",
+    "ends_in": "Ending in:",
     "buy_now_button": "Buy Now",
     "enter_now_button": "Enter Now",
     "see_winner_button": "See Winner",
-    "details_heading": "Details",
+    "details_heading": "Details:",
+    "fine_heading": "Fine Print",
     "terms_heading": "Terms and Conditions",
     "enter_button": "Enter",
     "price_not_available": "Price not available",

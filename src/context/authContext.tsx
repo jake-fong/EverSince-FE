@@ -1,4 +1,3 @@
-// src/context/authContext.tsx
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
@@ -64,8 +63,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(userData);
     setJwt(token);
     localStorage.setItem('authUser', JSON.stringify(userData));
+
     // Set the cookie that the server will use for authentication
-    Cookies.set('jwt', token, { expires: 7, secure: true, sameSite: 'strict' });
+    Cookies.set('jwt', token, { 
+      expires: 7, 
+      secure: true, 
+      sameSite: 'strict' 
+    });
   };
 
   const logout = async () => {
