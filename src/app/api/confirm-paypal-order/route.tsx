@@ -4,16 +4,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { CartItem } from '@/app/core/types';
 
+// The token only reliably contains the user ID.
 interface DecodedToken extends JwtPayload {
   id: number;
-  username: string;
-  email: string;
 }
 
 // Unchanged helper functions
 const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
 const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
 const paypalBaseUrl = "https://api-m.sandbox.paypal.com";
+
 async function generateAccessToken() {
   const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`).toString("base64");
   const response = await fetch(`${paypalBaseUrl}/v1/oauth2/token`, {
@@ -23,6 +23,7 @@ async function generateAccessToken() {
   const data = await response.json();
   return data.access_token;
 }
+
 async function captureOrder(orderID: string) {
   const accessToken = await generateAccessToken();
   const response = await fetch(`${paypalBaseUrl}/v2/checkout/orders/${orderID}/capture`, {
@@ -34,6 +35,7 @@ async function captureOrder(orderID: string) {
   }
   return response.json();
 }
+
 function parseCookies(cookieString: string | null): Map<string, string> {
   const cookiesMap = new Map<string, string>();
   if (!cookieString) return cookiesMap;
@@ -67,7 +69,6 @@ export async function POST(req: NextRequest) {
     
     const payload = jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] });
 
-    // --- FIX: Check if the decoded payload is an object and not a string ---
     if (typeof payload === 'string') {
       return NextResponse.json({ message: 'Invalid token payload format.' }, { status: 401 });
     }
@@ -75,16 +76,22 @@ export async function POST(req: NextRequest) {
     decoded = payload as DecodedToken;
 
   } catch (error: unknown) {
-    console.error("PayPal confirm API: JWT Verification failed:", error);
-    if (error instanceof jwt.TokenExpiredError) {
-      return NextResponse.json({ message: 'Token has expired.' }, { status: 401 });
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      return NextResponse.json({ message: `Invalid token: ${error.message}` }, { status: 401 });
-    }
     return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
   try {
+    // --- Fetch the full user object from Strapi using the verified ID ---
+    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
+        method: 'GET',
+        headers: { 'Authorization': `Bearer ${strapiToken}` },
+    });
+
+    if (!userResponse.ok) {
+        throw new Error(`Failed to fetch user data from Strapi.`);
+    }
+    const strapiUser = await userResponse.json();
+
+    // Now, continue with payment processing
     const { orderID, cartItems } = await req.json();
 
     if (!orderID || !cartItems) {
@@ -98,17 +105,18 @@ export async function POST(req: NextRequest) {
 
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
+    // --- Use the fetched strapiUser object for name and email ---
     const dataToSave = {
       transactionId: captureData.id,
       paymentMethod: 'PayPal',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: captureData.payer.name.given_name || decoded.username,
-      customerEmail: decoded.email,
+      customerName: strapiUser.username,
+      customerEmail: strapiUser.email,
       users_permissions_user: decoded.id,
     };
 
-    console.log("PayPal - Data to Save:", dataToSave);
+    console.log("PayPal - Final Data to Save:", dataToSave);
 
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',

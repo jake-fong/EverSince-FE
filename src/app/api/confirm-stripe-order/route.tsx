@@ -5,10 +5,9 @@ import Stripe from 'stripe';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { CartItem } from '@/app/core/types';
 
+// FIX: The token only reliably contains the user ID.
 interface DecodedToken extends JwtPayload {
   id: number;
-  username: string;
-  email: string;
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
@@ -33,7 +32,6 @@ export async function POST(req: NextRequest) {
   const jwtSecret = process.env.STRAPI_JWT_SECRET;
 
   if (!strapiUrl || !strapiToken || !jwtSecret) {
-    console.error("Stripe confirm API: Server configuration is incomplete.");
     return NextResponse.json({ message: "Server configuration error." }, { status: 500 });
   }
   
@@ -49,7 +47,6 @@ export async function POST(req: NextRequest) {
     
     const payload = jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] });
 
-    // --- FIX: Check if the decoded payload is an object and not a string ---
     if (typeof payload === 'string') {
       return NextResponse.json({ message: 'Invalid token payload format.' }, { status: 401 });
     }
@@ -57,16 +54,22 @@ export async function POST(req: NextRequest) {
     decoded = payload as DecodedToken;
 
   } catch (error: unknown) {
-    console.error("Stripe confirm API: JWT Verification failed:", error);
-    if (error instanceof jwt.TokenExpiredError) {
-      return NextResponse.json({ message: 'Token has expired.' }, { status: 401 });
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      return NextResponse.json({ message: `Invalid token: ${error.message}` }, { status: 401 });
-    }
     return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
   try {
+    // --- FIX: Fetch the full user object from Strapi using the verified ID ---
+    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${strapiToken}` },
+    });
+
+    if (!userResponse.ok) {
+      throw new Error(`Failed to fetch user data from Strapi.`);
+    }
+    const strapiUser = await userResponse.json();
+    
+    // Now, continue with payment processing
     const { paymentIntentId, cartItems } = await req.json();
 
     if (!paymentIntentId || !cartItems) {
@@ -80,17 +83,18 @@ export async function POST(req: NextRequest) {
 
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
+    // --- FIX: Use the fetched strapiUser object for name and email ---
     const dataToSave = {
       transactionId: paymentIntent.id,
       paymentMethod: 'Stripe',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: decoded.username,
-      customerEmail: decoded.email,
+      customerName: strapiUser.username,
+      customerEmail: strapiUser.email,
       users_permissions_user: decoded.id,
     };
     
-    console.log("Stripe - Data to Save:", dataToSave);
+    console.log("Stripe - Final Data to Save:", dataToSave);
     
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',

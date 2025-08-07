@@ -6,19 +6,75 @@ import Nav from '../../components/navigation/nav';
 import Footer from '../../components/footer/footer';
 import { Locale } from '../../lib/locale';
 import { useAuth } from '../../../context/authContext';
+// FIXED: Import types from page.tsx to avoid duplication and unused var warnings
 import type { Order, UserData, OrderExperience } from './page';
 
-// Props interface
+// FIXED: Restored the detailed dictionary type to resolve the 'no-explicit-any' error
 interface AccountProps {
   userData: UserData;
   orders: Order[];
-  dictionary: any;
+  dictionary: {
+    accountPage: {
+      welcomeMessage: string;
+      profileInformation: string;
+      orderHistory: string;
+      settings: string;
+      username: string;
+      firstName: string;
+      lastName: string;
+      email: string;
+      affiliateCode: string;
+      noOrdersYet: string;
+      changePassword: string;
+      manageAddresses: string;
+      logout: string;
+      loggingOut: string;
+      tab_profile: string;
+      tab_password: string;
+      tab_purchases: string;
+      current_password_placeholder: string;
+      new_password_placeholder: string;
+      confirm_password_placeholder: string;
+      update_password_button: string;
+      edit_button: string;
+      save_button: string;
+      cancel_button: string;
+    };
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    footer: {
+      connect_with_us: string;
+      need_help: string;
+      experience: string;
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      aboutUs: string;
+      eversince: string;
+      press: string;
+      impact: string;
+      support: string;
+      privacy: string;
+      termsofuse: string;
+      copyright_notice: string;
+    };
+  };
   locale: Locale;
 }
 
 type ActiveTab = 'profile' | 'password' | 'purchases';
 
-export default function AccountView({ userData, orders, dictionary, locale }: AccountProps) {
+export default function AccountView({ dictionary, userData, orders, locale }: AccountProps) {
   const router = useRouter();
   const { logout, setUser, isAuthLoaded } = useAuth();
   const [activeTab, setActiveTab] = useState<ActiveTab>('purchases');
@@ -69,58 +125,44 @@ export default function AccountView({ userData, orders, dictionary, locale }: Ac
 
   const renderTabContent = () => {
     switch (activeTab) {
+      case 'purchases':
+        return (
+          <div className="flex flex-col h-full">
+            <h2 className="text-base font-normal mb-4 text-neutral-800 flex-shrink-0">{accDict.orderHistory}</h2>
+            <div className="flex-grow overflow-y-auto no-scrollbar">
+              {orders && orders.length > 0 ? (
+                <div className="space-y-4">
+                  {orders.map((order) => (
+                    <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-semibold text-neutral-800">
+                          {order.experiences?.[0]?.name || 'Order Details'}
+                        </h3>
+                        <p className="font-semibold text-neutral-800">${order.amount}</p>
+                      </div>
+                      <div className="text-sm text-neutral-600 mt-2">
+                        <p>Order ID: {order.orderId}</p>
+                        <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-neutral-700">{accDict.noOrdersYet}</p>
+              )}
+            </div>
+          </div>
+        );
       case 'password':
         return (
           <div>
             <h1 className="text-base font-normal mb-4 text-neutral-800">{accDict.changePassword}</h1>
             <form className="space-y-4">
-              <input
-                type="password"
-                placeholder={accDict.current_password_placeholder}
-                className="w-full p-3 text-sm border border-neutral-300"
-              />
-              <input
-                type="password"
-                placeholder={accDict.new_password_placeholder}
-                className="w-full p-3 text-sm border border-neutral-300"
-              />
-              <input
-                type="password"
-                placeholder={accDict.confirm_password_placeholder}
-                className="w-full p-3 text-sm border border-neutral-300"
-              />
-              <button
-                type="submit"
-                className=" text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167]"
-              >
-                {accDict.update_password_button}
-              </button>
+              <input type="password" placeholder={accDict.current_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
+              <input type="password" placeholder={accDict.new_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
+              <input type="password" placeholder={accDict.confirm_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
+              <button type="submit" className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167]">{accDict.update_password_button}</button>
             </form>
-          </div>
-        );
-      case 'purchases':
-        return (
-          <div>
-            {orders && orders.length > 0 ? (
-              <div className="space-y-4">
-                {orders.map((order) => (
-                  <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
-                    <div className="flex justify-between items-center">
-                      <h1 className="font-medium text-sm text-neutral-800 line-clamp-1">
-                        {order.experiences?.[0]?.name || 'Order Details'}
-                      </h1>
-                      <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
-                    </div>
-                    <div className="text-xs text-neutral-600 mt-2">
-                      <p>Order ID: {order.orderId}</p>
-                      <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-neutral-700">{accDict.noOrdersYet}</p>
-            )}
           </div>
         );
       case 'profile':
@@ -129,73 +171,37 @@ export default function AccountView({ userData, orders, dictionary, locale }: Ac
           <div>
             <div className="flex justify-between items-center mb-4">
               <h1 className="text-base font-normal text-neutral-800">{accDict.profileInformation}</h1>
-              {!isEditing && (
-                <button onClick={() => setIsEditing(true)} className="text-[#A09167] text-sm hover:underline cursor-pointer">
-                  {accDict.edit_button}
-                </button>
-              )}
+              {!isEditing && (<button onClick={() => setIsEditing(true)} className="text-[#A09167] text-sm hover:underline cursor-pointer">{accDict.edit_button}</button>)}
             </div>
             <form>
               <div className="grid grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-neutral-700">{accDict.firstName}</label>
-                  <input
-                    type="text"
-                    name="firstName"
-                    value={isEditing ? formData.firstName : userData.firstName || ''}
-                    onChange={handleInputChange}
-                    disabled={!isEditing}
-                    className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"
-                  />
+                  <input type="text" name="firstName" value={isEditing ? formData.firstName : userData.firstName || ''} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-neutral-700">{accDict.lastName}</label>
-                  <input
-                    type="text"
-                    name="lastName"
-                    value={isEditing ? formData.lastName : userData.lastName || ''}
-                    onChange={handleInputChange}
-                    disabled={!isEditing}
-                    className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"
-                  />
+                  <input type="text" name="lastName" value={isEditing ? formData.lastName : userData.lastName || ''} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-neutral-700">{accDict.username}</label>
-                    <input 
-                      type="text" 
-                      name="username"
-                      value={isEditing ? formData.username : userData.username} 
-                      onChange={handleInputChange}
-                      disabled={!isEditing}
-                      className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"
-                    />
+                  <label className="block text-sm font-medium text-neutral-700">{accDict.username}</label>
+                  <input type="text" name="username" value={isEditing ? formData.username : userData.username} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-neutral-700">{accDict.email}</label>
-                  <input 
-                    type="email" 
-                    name="email"
-                    value={isEditing ? formData.email : userData.email} 
-                    onChange={handleInputChange}
-                    disabled={!isEditing}
-                    className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"
-                  />
+                  <input type="email" name="email" value={isEditing ? formData.email : userData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 {userData.affiliateCode && (
-                    <div className="col-span-2">
-                      <label className="block text-sm font-medium text-neutral-700">{accDict.affiliateCode}</label>
-                      <input type="text" value={userData.affiliateCode} disabled className="mt-1 w-full p-3 border border-neutral-300 bg-neutral-100"/>
-                    </div>
+                  <div className="col-span-2">
+                    <label className="block text-sm font-medium text-neutral-700">{accDict.affiliateCode}</label>
+                    <input type="text" value={userData.affiliateCode} disabled className="mt-1 w-full p-3 border border-neutral-300 bg-neutral-100"/>
+                  </div>
                 )}
               </div>
               {isEditing && (
                 <div className="flex gap-4 pt-6">
-                  <button type="button" onClick={handleSaveProfile} className=" text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
-                    {accDict.save_button}
-                  </button>
-                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-6 font-semibold hover:bg-neutral-300 cursor-pointer">
-                    {accDict.cancel_button}
-                  </button>
+                  <button type="button" onClick={handleSaveProfile} className="text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.save_button}</button>
+                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-6 font-semibold hover:bg-neutral-300 cursor-pointer">{accDict.cancel_button}</button>
                 </div>
               )}
             </form>
@@ -215,8 +221,6 @@ export default function AccountView({ userData, orders, dictionary, locale }: Ac
       <Nav dictionary={dictionary.navigation} locale={locale} />
       <main className="flex justify-center py-8 h-160">
         <div className="w-1/2 bg-white p-6 shadow-xl flex flex-col h-full">
-          
-          {/* Tabs Section */}
           <div className="flex-shrink-0">
             <div className="border-b border-neutral-200 mb-6">
               <nav className="-mb-px flex space-x-8" aria-label="Tabs">
@@ -236,13 +240,9 @@ export default function AccountView({ userData, orders, dictionary, locale }: Ac
               </nav>
             </div>
           </div>
-
-          {/* Scrollable Content Area */}
-          <div className="flex-grow min-h-0 overflow-y-auto no-scrollbar">
+          <div className="flex-grow min-h-0">
             {renderTabContent()}
           </div>
-
-          {/* Logout Button Section */}
           <div className="flex-shrink-0 pt-6 border-t border-neutral-200 text-center">
             <button
               onClick={handleLogout}
