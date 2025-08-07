@@ -6,9 +6,10 @@ import AccountView from './accountView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
+// This tells Next.js to always render this page dynamically
 export const dynamic = 'force-dynamic';
 
-// --- TYPE DEFINITIONS ---
+// This interface should matches the data returned by Strapi's /api/experiences
 export interface OrderExperience {
   id: string;
   name: string;
@@ -18,19 +19,27 @@ export interface OrderExperience {
   experienceDocumentId: string;
 }
 
+// This interface should matches the data returned by Strapi's /api/orders
 export interface Order {
   id: number;
   orderId: string;
   transactionId: string;
   amount: number;
-  experiences: OrderExperience[];
+  experiences: OrderExperience[]; // Use the new, accurate type
   customerName: string;
   customerEmail: string;
   paymentMethod: string;
-  createdAt: string;
+  createdAt: string; 
 }
 
-export interface UserData {
+// Type for the raw order item from Strapi API
+interface StrapiOrder {
+  id: number;
+  attributes: Omit<Order, 'id'>;
+}
+
+// This interface should match the data returned by Strapi's /api/users/me
+interface UserData {
   id: number;
   username: string;
   email: string;
@@ -43,61 +52,96 @@ export interface UserData {
   affiliateCode?: string;
 }
 
-// --- DATA FETCHING FUNCTIONS ---
+interface PageProps {
+  params: Promise<{
+    locale: Locale;
+  }>;
+}
+
+// Function to fetch the logged-in user's data from Strapi
 async function getUserData(token: string | undefined): Promise<UserData | null> {
-    if (!token) return null;
-    const apiUrl = `${strapiUrl}/api/users/me`;
-    try {
-        const response = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-        if (!response.ok) return null;
-        return await response.json();
-    } catch (error) {
-        console.error("User data fetch error:", error);
-        return null;
-    }
-}
+  if (!token) {
+    return null; // If there's no token, the user is not logged in
+  }
 
-async function getUserOrders(email: string, token: string | undefined): Promise<Order[]> {
-    if (!token || !email) return [];
+  const apiUrl = `${strapiUrl}/api/users/me`;
+
+  try {
+    const response = await fetch(apiUrl, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: 'no-store',
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      console.error("Failed to fetch user data, response not OK.");
+      console.error("Status:", response.status, response.statusText);
+      console.error("Response Body:", errorBody);
+      return null;
+    }
     
-    const url = new URL(`${strapiUrl}/api/orders`);
-    url.searchParams.append('filters[customerEmail][$eq]', email);
-    url.searchParams.append('sort', 'createdAt:desc');
-    url.searchParams.append('pagination[limit]', '-1'); 
-
-    try {
-        const response = await fetch(url.toString(), { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-        if (!response.ok) return [];
-        const data = await response.json();
-        
-        // --- FIX IS HERE ---
-        // The data array from Strapi v5 already matches our Order[] type.
-        // No need to map and reconstruct the objects.
-        return data.data;
-
-    } catch (error) {
-        console.error("Error fetching user orders:", error);
-        return [];
-    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("User data fetch error:", error);
+    return null;
+  }
 }
 
-// --- PAGE COMPONENT ---
-export default async function AccountPage({ params }: { params: { locale: Locale } }) {
-  const { locale } = params;
-  const cookieStore = await cookies();
+// This function now correctly fetches orders by the user's email
+async function getUserOrdersByEmail(email: string, token: string | undefined): Promise<Order[]> {
+  if (!token || !email) return [];
+
+  // Build the URL safely to filter by the user's email
+  const url = new URL(`${strapiUrl}/api/orders`);
+  url.searchParams.append('filters[customerEmail][$eq]', email);
+  url.searchParams.append('sort', 'createdAt:desc');
+
+  try {
+    const response = await fetch(url.toString(), {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    });
+
+    if (!response.ok) {
+      console.error("Failed to fetch user orders. Status:", response.status);
+      return [];
+    }
+
+    const data = await response.json();
+
+    return data.data; 
+    
+  } catch (error) {
+    console.error("Error fetching user orders:", error);
+    return [];
+  }
+}
+
+export default async function AccountPage({ params }: PageProps) {
+  const { locale } = await params;
+
+  // Get the JWT from cookies on the server side
+  const cookieStore = await cookies(); // Await the cookies() function
   const jwt = cookieStore.get('jwt')?.value;
 
+  // Fetch dictionary and user data in parallel
   const [dictionary, userData] = await Promise.all([
     getDictionary(locale),
-    getUserData(jwt),
+    getUserData(jwt), // Fetch user data using the token
   ]);
 
+  // If no user data is returned (not logged in), redirect to the login page
   if (!userData) {
     redirect(`/${locale}/login`);
   }
-  
-  const orders = await getUserOrders(userData.email, jwt);
 
+  // Fetch user orders after getting the user data
+  const orders = await getUserOrdersByEmail( userData.email, jwt );
+
+  // Render the client component with the fetched data
   return (
     <AccountView
       dictionary={dictionary}

@@ -6,10 +6,44 @@ import Nav from '../../components/navigation/nav';
 import Footer from '../../components/footer/footer';
 import { Locale } from '../../lib/locale';
 import { useAuth } from '../../../context/authContext';
-// FIXED: Import types from page.tsx to avoid duplication and unused var warnings
-import type { Order, UserData, OrderExperience } from './page';
 
-// FIXED: Restored the detailed dictionary type to resolve the 'no-explicit-any' error
+// This interface should matches the data returned by Strapi's /api/experiences
+export interface OrderExperience {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  type: string;
+  experienceDocumentId: string;
+}
+
+// This interface should matches the data returned by Strapi's /api/orders
+export interface Order {
+  id: number;
+  orderId: string;
+  transactionId: string;
+  amount: number;
+  experiences: OrderExperience[]; // Use the new, accurate type
+  customerName: string;
+  customerEmail: string;
+  paymentMethod: string;
+  createdAt: string; 
+}
+
+// This interface should match the data returned by Strapi's /api/users/me
+interface UserData {
+  id: number;
+  username: string;
+  email: string;
+  confirmed: boolean;
+  blocked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  firstName?: string;
+  lastName?: string;
+  affiliateCode?: string;
+}
+
 interface AccountProps {
   userData: UserData;
   orders: Order[];
@@ -115,7 +149,6 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
   };
 
   const handleSaveProfile = () => {
-    console.log('Saving profile data:', formData);
     setIsEditing(false);
   };
   
@@ -128,19 +161,18 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
       case 'purchases':
         return (
           <div className="flex flex-col h-full">
-            <h2 className="text-base font-normal mb-4 text-neutral-800 flex-shrink-0">{accDict.orderHistory}</h2>
             <div className="flex-grow overflow-y-auto no-scrollbar">
               {orders && orders.length > 0 ? (
                 <div className="space-y-4">
                   {orders.map((order) => (
                     <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
                       <div className="flex justify-between items-center">
-                        <h3 className="font-semibold text-neutral-800">
+                        <h3 className="font-medium text-sm text-neutral-800 line-clamp-1">
                           {order.experiences?.[0]?.name || 'Order Details'}
                         </h3>
-                        <p className="font-semibold text-neutral-800">${order.amount}</p>
+                        <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
                       </div>
-                      <div className="text-sm text-neutral-600 mt-2">
+                      <div className="text-xs text-neutral-600 mt-2">
                         <p>Order ID: {order.orderId}</p>
                         <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
                       </div>
