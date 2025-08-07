@@ -50,7 +50,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'An internal server error occurred.' }, { status: 500 });
   }
 
-
   try {
     const orderData = await req.json();
 

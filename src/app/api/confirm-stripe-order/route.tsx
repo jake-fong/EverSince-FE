@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import jwt from 'jsonwebtoken';
+import { CartItem, User } from '../../core/types';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2025-07-30.basil"
 });
-
-import { CartItem, User } from '../../core/types';
 
 // Helper function to parse cookies from the raw 'Cookie' header string
 function parseCookies(cookieString: string | null): Map<string, string> {
@@ -32,22 +31,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "Server configuration error." }, { status: 500 });
   }
 
-  let authToken: string | undefined;
+  let decoded: any;
   try {
     const rawCookieHeader = req.headers.get('cookie'); // Get the raw 'Cookie' header string
-
-    console.log('--- Cookie Parsing Debug in confirm-stripe-order (Final Solution) ---');
-    console.log('Raw Cookie Header String:', rawCookieHeader);
-    
     const cookies = parseCookies(rawCookieHeader);
-    authToken = cookies.get('jwtToken'); // Get JWT using our custom parser
+    const authToken = cookies.get('jwtToken'); // Get JWT using our custom parser
 
     if (!authToken) {
       console.warn("confirm-stripe-order API: Authentication token is missing from raw cookie header after parsing.");
       return NextResponse.json({ message: 'Authentication token is missing from cookies.' }, { status: 401 });
     }
 
-    jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] }); // Pass the raw string secret directly
+    decoded = jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] }); // Pass the raw string secret directly
     
   } catch (error: unknown) {
     console.error("confirm-stripe-order API: JWT Verification failed (Final Solution):", error);
@@ -63,6 +58,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // --- Step 1: Get User Details from Strapi using the verified ID ---
+    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${strapiToken}`,
+      },
+    });
+
+    if (!userResponse.ok) {
+        throw new Error(`Failed to fetch user data from Strapi. Status: ${userResponse.status}`);
+    }
+    const strapiUser = await userResponse.json();
+
+    // 2. Process the payment with Stripe
     const { paymentIntentId, cartItems, user }: { paymentIntentId: string; cartItems: CartItem[]; user: User } = await req.json();
 
     if (!paymentIntentId || !cartItems || !user) {
@@ -74,6 +83,7 @@ export async function POST(req: NextRequest) {
       throw new Error('Stripe payment was not successful.');
     }
 
+    // 3. Prepare order data using verified user details
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + item.price, 0);
     
     const dataToSave = {
@@ -81,11 +91,14 @@ export async function POST(req: NextRequest) {
       paymentMethod: 'Stripe',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: user.username,
-      customerEmail: user.email,
-      users_permissions_user: user.id,
+      customerName: strapiUser.username, //user.username,
+      customerEmail: strapiUser.email, //user.email,
+      users_permissions_user: decoded.id, //user.id,
     };
 
+    console.log("Stripe - Data to Save:", dataToSave);
+
+    // 4. Save order to Strapi
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
       headers: {

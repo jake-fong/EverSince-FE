@@ -349,11 +349,11 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 {cartItems.map((item) => (
                   <li
                     key={item.id}
-                    className="flex justify-between items-start text-white text-sm bg-neutral-600 p-3 relative"
+                    className="relative flex justify-between items-start text-white text-sm bg-neutral-600 p-3"
                   >
                     <div className="flex flex-row w-full items-center">
                       <div className="flex flex-col w-4/5">
-                        <span>{item.name}</span>
+                        <span className='line-clamp-2'>{item.name}</span>
                         <span className="text-xs text-neutral-400">{item.description}</span>
                       </div>
                       <div className="flex w-1/5">

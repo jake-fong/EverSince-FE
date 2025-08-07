@@ -68,7 +68,6 @@ const captureOrder = async (orderID: string) => {
   return response.json();
 };
 
-
 export async function POST(req: NextRequest) {
   const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_API_URL;
   const strapiToken = process.env.STRAPI_API_TOKEN;
@@ -78,21 +77,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "Server configuration error." }, { status: 500 });
   }
 
-  let authToken: string | undefined;
+  let decoded: any;
   try {
     const rawCookieHeader = req.headers.get('cookie');
     const cookies = parseCookies(rawCookieHeader);
-    authToken = cookies.get('jwtToken');
+    const authToken = cookies.get('jwtToken'); // Get JWT using our custom parser
 
     if (!authToken) {
       console.warn("confirm-paypal-order API: Authentication token is missing from cookies.");
       return NextResponse.json({ message: 'Authentication token is missing from cookies.' }, { status: 401 });
     }
 
-    // Use jsonwebtoken.verify with the raw string secret
     jwt.verify(authToken, jwtSecret, { algorithms: ['HS256'] }); // Pass the raw string secret directly
-    
-    console.log("confirm-paypal-order API: JWT Verified Successfully with jsonwebtoken (string secret)!");
     
   } catch (error: unknown) {
     console.error("confirm-paypal-order API: JWT Verification failed:", error);
@@ -108,6 +104,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // --- Step 1: Get User Details from Strapi using the verified ID ---
+    const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${strapiToken}`,
+      },
+    });
+
+    if (!userResponse.ok) {
+        throw new Error(`Failed to fetch user data from Strapi. Status: ${userResponse.status}`);
+    }
+    const strapiUser = await userResponse.json();
+
+    // 2. Process the payment with PayPal
     const { orderID, cartItems, user }: { orderID: string; cartItems: CartItem[]; user: User } = await req.json();
 
     if (!orderID || !cartItems || !user) {
@@ -121,6 +131,7 @@ export async function POST(req: NextRequest) {
       throw new Error(paypalErrorMessage);
     }
 
+    // 3. Prepare order data using verified user details
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + item.price, 0);
 
     const dataToSave = {
@@ -128,10 +139,12 @@ export async function POST(req: NextRequest) {
       paymentMethod: 'PayPal',
       amount: totalAmount,
       experiences: JSON.stringify(cartItems),
-      customerName: captureData.payer?.name?.given_name || user.username,
-      customerEmail: user.email,
-      users_permissions_user: user.id,
+      customerName: strapiUser.username,
+      customerEmail: strapiUser.email,
+      users_permissions_user: decoded.id,
     };
+
+    console.log("Stripe - Data to Save:", dataToSave);
 
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',

@@ -41,11 +41,14 @@ async function getUserData(token: string | undefined): Promise<UserData | null> 
       headers: {
         Authorization: `Bearer ${token}`,
       },
-      cache: 'no-store', // User data should not be cached statically
+      cache: 'no-store',
     });
 
     if (!response.ok) {
+      const errorBody = await response.text();
       console.error("Failed to fetch user data, response not OK.");
+      console.error("Status:", response.status, response.statusText);
+      console.error("Response Body:", errorBody);
       return null;
     }
     
