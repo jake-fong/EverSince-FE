@@ -12,14 +12,25 @@ import { LanguageSwitcher } from './languageSwitcher';
 
 interface NavProps {
   dictionary: {
-    experiences: string;
-    sweepstakes: string;
-    fixed_price: string;
-    categories: string;
-    locations: string;
-    account: string;
-    login: string;
-    logout: string;
+    navigation: {
+      experiences: string;
+      sweepstakes: string;
+      fixed_price: string;
+      categories: string;
+      locations: string;
+      account: string;
+      login: string;
+      logout: string;
+    };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
   };
   locale: Locale;
 }
@@ -197,7 +208,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                 />
               </svg>
-              <span className="sr-only">{dictionary.account}</span>
+              <span className="sr-only">{dictionary.navigation.account}</span>
             </Link>
           )}
           
@@ -240,7 +251,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 <polyline points="14 17 9 12 14 7" />
                 <line x1="9" y1="12" x2="21" y2="12" />
               </svg>
-              <span className="sr-only">{dictionary.logout || 'Logout'}</span>
+              <span className="sr-only">{dictionary.navigation.logout || 'Logout'}</span>
             </button>
           ) : (
             // Login Icon when logged out
@@ -259,7 +270,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 <polyline points="10 17 15 12 10 7" />
                 <line x1="15" y1="12" x2="3" y2="12" />
               </svg>
-              <span className="sr-only">{dictionary.login}</span>
+              <span className="sr-only">{dictionary.navigation.login}</span>
             </Link>
           )}
         </div>
@@ -291,17 +302,17 @@ export default function Nav({ dictionary, locale }: NavProps) {
           <ul className="text-center my-4 space-y-4">
             <li>
               <Link href={`/${locale}/experience?filter=all`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
-                {dictionary.experiences}
+                {dictionary.navigation.experiences}
               </Link>
             </li>
             <li>
               <Link href={`/${locale}/experience?filter=sweepstakes`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
-                {dictionary.sweepstakes}
+                {dictionary.navigation.sweepstakes}
               </Link>
             </li>
             <li>
               <Link href={`/${locale}/experience?filter=fixed-price`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
-                {dictionary.fixed_price}
+                {dictionary.navigation.fixed_price}
               </Link>
             </li>
             {/* <li> */}
@@ -339,11 +350,11 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </svg>
           </button>
 
-          <h2 className="text-base font-normal my-8">Shopping Cart</h2>
+          <h2 className="text-base font-normal my-8">{dictionary.cart.shopping_cart}</h2>
 
           <div className="text-white text-sm mb-8">
             {cartItems.length === 0 ? (
-              <p className="text-white text-sm">Your cart is empty.</p>
+              <p className="text-white text-sm">{dictionary.cart.your_cart_is_empty}</p>
             ) : (
               <ul className="space-y-6">
                 {cartItems.map((item) => (
@@ -389,7 +400,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400"
                 />
                 <button onClick={handleApplyPromoCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
-                  Apply
+                  {dictionary.cart.apply}
                 </button>
               </div>
               {promoMessage.text && (
@@ -400,17 +411,17 @@ export default function Nav({ dictionary, locale }: NavProps) {
 
               <div className="space-y-1 mt-4 text-sm">
                 <div className="flex justify-between text-neutral-300">
-                  <span>Subtotal:</span>
+                  <span>{dictionary.cart.subtotal}</span>
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
                 {appliedPromo?.type === 'Fixed Price' && (
                   <div className="flex justify-between text-green-400">
-                    <span>Discount ({appliedPromo.value}%):</span>
+                    <span>{dictionary.cart.discount} ({appliedPromo.value}%):</span>
                     <span>-${discountAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center text-sm font-bold text-white pt-1 border-t border-neutral-700 mt-1">
-                  <span>Total:</span>
+                  <span>{dictionary.cart.total}</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
               </div>
@@ -419,7 +430,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 href={`/${locale}/checkout`}
                 onClick={toggleRightSidebar}
                 className="block w-full text-center mt-4 px-3 py-2 text-sm text-white bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
-                Checkout
+                {dictionary.cart.checkout}
               </Link>
             </div>
           )}

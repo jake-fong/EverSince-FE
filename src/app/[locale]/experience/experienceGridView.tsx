@@ -22,6 +22,15 @@ interface ExperienceGridViewProps {
       logout: string;
       fixed_price: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -130,7 +139,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main className="p-8">
         <div className="flex justify-start items-center flex-wrap gap-2 mb-4">
           {filters.map(filter => (

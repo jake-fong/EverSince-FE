@@ -27,6 +27,15 @@ interface TermsOfUseViewProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -54,7 +63,7 @@ export default function TermsOfUseView({ termsData, dictionary, locale }: TermsO
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">

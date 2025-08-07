@@ -59,6 +59,15 @@ interface ExperienceViewProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -243,7 +252,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   // The main return combines the layout from the wrapper and the view logic
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       
       {isUpcoming ? (
         // Upcoming Experience Landing Page

@@ -84,6 +84,15 @@ interface AccountProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -250,7 +259,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main className="flex justify-center py-8 h-160">
         <div className="w-1/2 bg-white p-6 shadow-xl flex flex-col h-full">
           <div className="flex-shrink-0">

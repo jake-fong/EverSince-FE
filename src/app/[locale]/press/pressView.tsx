@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { BlocksRenderer, BlocksContent } from '@strapi/blocks-react-renderer';
+import { BlocksContent } from '@strapi/blocks-react-renderer';
 import { Locale } from '@/app/lib/locale';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
@@ -32,6 +32,15 @@ interface PressProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -55,13 +64,13 @@ interface PressProps {
 }
 
 export default function Press({ aboutData, dictionary, locale }: PressProps) {
-  const { title, bodyText, coverBanner } = aboutData;
+  const { title, coverBanner } = aboutData;
   const bannerUrl = coverBanner?.url;
   const bannerAlt = coverBanner?.alternativeText;
 
   return (
     <>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (

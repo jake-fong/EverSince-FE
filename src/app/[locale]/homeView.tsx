@@ -36,6 +36,15 @@ interface HomeViewProps {
       login: string;
       logout: string;
     };
+    cart: {
+      shopping_cart: string;
+      your_cart_is_empty: string;
+      apply: string;
+      discount: string;
+      subtotal: string;
+      total: string;
+      checkout: string;
+    }
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -114,7 +123,7 @@ export default function HomeView({
 
   return (
     <main>
-      <Nav dictionary={dictionary.navigation} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
 
       {banners.length > 0 && <BannerCarousel banners={banners} />}
       
