@@ -13,13 +13,16 @@ import { Experience } from '../core/types';
 
 interface Banner {
   id: number;
-  link: string;
   heroHeading: BlocksContent;
   heroText: BlocksContent;
   heroBanner: {
     url: string;
     alternativeText: string | null;
   };
+  experience: {
+    name: string;
+    slug: string;
+  }
 }
 
 // Define a specific interface for the props to ensure type safety
@@ -125,7 +128,7 @@ export default function HomeView({
     <main>
       <Nav dictionary={dictionary} locale={locale} />
 
-      {banners.length > 0 && <BannerCarousel banners={banners} />}
+      {banners.length > 0 && <BannerCarousel banners={banners} locale={locale} />}
       
       <div className="py-16">
         <div className="flex flex-col px-8 pb-12">

@@ -54,7 +54,7 @@ export default async function Home({ params }: PageProps) {
     getHomeBannerData(locale),
     getAllExperiences(locale)
   ]);
-
+  
   // Pass all data down to the view component
   return <HomeView 
     banners={banners} 
