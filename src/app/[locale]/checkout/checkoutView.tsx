@@ -155,7 +155,6 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 
 	return (
 		<div className="container mx-auto px-4 py-8 min-h-screen">
-			{/* <h3 className="mb-4 text-neutral-900">{dictionary.checkout_page.title}</h3> */}
       <Link href={`/${locale}`} className="flex flex-row justify-start items-center text-sm text-[#A09167] font-medium mb-4 cursor-pointer">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 

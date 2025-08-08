@@ -187,7 +187,6 @@
   },
 
   "checkout_page": {
-    "title": "Checkout",
     "return": "Return",
     "payment_information_heading": "Payment Information",
     "order_summary_heading": "Order Summary",
