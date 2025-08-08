@@ -146,7 +146,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
             <button
               key={filter.key}
               onClick={() => setActiveFilter(filter.key)}
-              className={`px-4 py-2 text-xs font-medium rounded-full cursor-pointer ${
+              className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer ${
                 activeFilter === filter.key
                   ? 'bg-neutral-900 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
@@ -177,11 +177,11 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                     />
                   </div>
                   <div className="p-4 bg-white">
-                    <h1 className="font-medium text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
+                    <h5 className="text-neutral-800 line-clamp-2 min-h-9">
                       {experience.title}
-                    </h1>
-                    {luminaryName && <p className="text-sm font-semibold text-neutral-800 mt-2">{luminaryName}</p>}
-                    {charityName && <p className="text-xs font-semibold text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
+                    </h5>
+                    {luminaryName && <p className="text-[15px] font-medium text-neutral-800 mt-2">{luminaryName}</p>}
+                    {charityName && <p className="text-sm font-medium text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
                   </div>
                 </Link>
               );

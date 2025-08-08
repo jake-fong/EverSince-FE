@@ -133,9 +133,9 @@ export default function HomeView({
       <div className="py-16">
         <div className="flex flex-col px-8 pb-12">
           <div className="flex flex-row w-full justify-between items-center">
-            <h2 className="text-left text-base font-medium mb-4 text-black">
+            <h4 className="text-left text-base  mb-4 text-black">
               {dictionary.homepage.current_experiences_title}
-            </h2>
+            </h4>
             <Link href={`/${locale}/experience?filter=current`} className="text-sm underline">
               {dictionary.homepage.view_all}
             </Link>
@@ -151,9 +151,9 @@ export default function HomeView({
         
         <div className="flex flex-col px-8 pb-12">
           <div className="flex flex-row w-full justify-between items-center">
-            <h2 className="text-left text-base font-medium mb-4 text-black">
+            <h4 className="text-left text-base font-medium mb-4 text-black">
               {dictionary.homepage.upcoming_experiences_title}
-            </h2>
+            </h4>
             <Link href={`/${locale}/experience?filter=upcoming`} className="text-sm underline">
               {dictionary.homepage.view_all}
             </Link>
@@ -169,9 +169,9 @@ export default function HomeView({
 
         <div className="flex flex-col px-8">
           <div className="flex flex-row w-full justify-between items-center">
-            <h1 className="text-left text-base font-medium mb-4 text-black">
+            <h4 className="text-left text-base font-medium mb-4 text-black">
               {dictionary.homepage.past_experiences_title}
-            </h1>
+            </h4>
             <Link href={`/${locale}/experience?filter=past`} className="text-sm underline">
               {dictionary.homepage.view_all}
             </Link>

@@ -19,8 +19,42 @@
   }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-montserrat), sans-serif;
+h1 {
+  @apply font-semibold;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 2.5rem; /* Matches Tailwind's text-4xl */
+}
+
+h2 {
+  @apply font-normal;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 1.875rem; /* Matches Tailwind's text-3xl */
+}
+
+h3 {
+  @apply font-normal;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 1.5rem; /* Matches Tailwind's text-2xl */
+}
+
+/* Homepage Section Label */
+h4 {
+  @apply font-normal;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 1.125rem; /* 18px */
+}
+
+h5 {
+  @apply font-medium leading-tight;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 1rem; /* 16px */
+}
+
+/* Grid View Experience Name */
+h6 { 
+  @apply font-medium leading-tight;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 0.875rem /* 15px */
 }
 
 body {

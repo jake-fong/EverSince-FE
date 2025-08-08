@@ -402,25 +402,26 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 )}
               </div>
               
+              {/* Right Column */}
               <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
-                <h1 className="text-4xl font-medium text-gray-900 mb-4">{experience.title}</h1>
+                <h1 className="text-gray-900 mb-4 leading-10">{experience.title}</h1>
                 {experience.charity?.charityName && 
-                  <h1 className="text-sm font-medium text-gray-900 mb-8">
+                  <h4 className="text-sm font-medium text-gray-900 mb-8">
                     {expDict.supporting_text} {experience.charity.charityName}
-                  </h1>
+                  </h4>
                 }
 
                 {/* Active Sweepstakes Countdown Timer */}
                 {!isUpcoming && !isPast && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
                   <div className="text-left text-black mb-8">
-                    <h1 className="text-sm font-medium mb-2">{expDict.ends_in}</h1>
+                    <h5 className="text-sm font-medium mb-2">{expDict.ends_in}</h5>
                     <CountdownTimer targetDate={sweepstakesPrices.endDate.toString()} dictionary={expDict.countdown} size="small" />
                   </div>
                 )}
 
                 {/* Experience Details */}
                 <div className="text-left text-black mb-8">
-                  <h1 className="text-sm font-medium mb-2">{expDict.details_heading}</h1>
+                  <h5 className="text-sm font-medium mb-2">{expDict.details_heading}</h5>
                   <div className="prose text-sm max-w-none leading-relaxed">
                     { experience.experienceDetails && (
                       <BlocksRenderer content={experience.experienceDetails} />
