@@ -418,7 +418,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                     <span>-${discountAmount.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center text-sm font-bold text-white pt-1 border-t border-neutral-700 mt-1">
+                <div className="flex justify-between items-center text-sm font-semiboold text-white pt-1 border-t border-neutral-700 mt-1">
                   <span>{dictionary.cart.total}</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
