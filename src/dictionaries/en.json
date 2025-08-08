@@ -188,6 +188,7 @@
 
   "checkout_page": {
     "title": "Checkout",
+    "return": "Return",
     "payment_information_heading": "Payment Information",
     "order_summary_heading": "Order Summary",
     "auth_required_title": "Authentication Required",
@@ -202,8 +203,7 @@
     "success_alert_title": "Success!",
     "error_alert_title": "Payment Error!",
     "view_order_button": "View Order Confirmation",
-    "pay_with_card_heading": "Pay with Credit Card",
-    "pay_with_paypal_heading": "Pay with PayPal",
+    "or": "or",
     "loading_payment_options_message": "Loading payment options...",
     "total_label": "Total",
     "empty_cart_message": "Your cart is empty."

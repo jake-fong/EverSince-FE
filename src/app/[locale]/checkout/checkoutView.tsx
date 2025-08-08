@@ -1,6 +1,6 @@
-// src/app/[locale]/checkout/checkoutView.tsx
-'use client'; // This is a Client Component
+'use client';
 
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '../../../context/cartContext';
@@ -155,11 +155,29 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 
 	return (
 		<div className="container mx-auto px-4 py-8 min-h-screen">
-			<h1 className="text-4xl font-bold mb-8 text-neutral-900">{dictionary.checkout_page.title}</h1>
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-				<div className="bg-white p-6 rounded-lg shadow-md">
-					<h2 className="text-2xl font-semibold mb-6 text-neutral-800">{dictionary.checkout_page.payment_information_heading}</h2>
-					{paymentStatus === 'success' && (
+			{/* <h3 className="mb-4 text-neutral-900">{dictionary.checkout_page.title}</h3> */}
+      <Link href={`/${locale}`} className="flex flex-row justify-start items-center text-sm text-[#A09167] font-medium mb-4 cursor-pointer">
+        <svg 
+          xmlns="http://www.w3.org/2000/svg" 
+          fill="none" 
+          viewBox="0 0 24 24" 
+          strokeWidth={2} 
+          stroke="currentColor" 
+          className="w-4 h-4 mr-2"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <div>{dictionary.checkout_page.return}</div>
+      </Link>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+				
+        {/* Left Column */}
+        <div className="bg-neutral-100 p-6 shadow-xl">
+
+					<h4 className="text-neutral-800">{dictionary.checkout_page.payment_information_heading}</h4>
+
+          {paymentStatus === 'success' && (
 						<div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
 							<p className="font-bold">{dictionary.checkout_page.success_alert_title}</p>
 							<p>{paymentMessage}</p>
@@ -168,73 +186,94 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
               </button>
 						</div>
 					)}
+
 					{paymentStatus === 'error' && (
 						<div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
 							<p className="font-bold">{dictionary.checkout_page.error_alert_title}</p>
 							<p>{paymentMessage}</p>
 						</div>
 					)}
-
+					
           {paymentStatus !== 'success' && (
-            <div className="space-y-8">
-                <div className="border border-neutral-200 p-4 rounded-lg bg-neutral-50">
-                    <h3 className="text-lg font-medium mb-3">{dictionary.checkout_page.pay_with_card_heading}</h3>
-                    {user ? (
-                        <Elements key={stripeElementsKey} stripe={stripePromise} options={{
-                          mode: "payment",
-                          amount: Math.round(total * 100),
-                          currency: "usd",
-                        }}>
-                          <StripeElement totalAmount={total} user={user} jwt={jwt} />
-                        </Elements>
-                    ) : (
-                        <p className="text-neutral-500">{dictionary.checkout_page.loading_payment_options_message}</p>
-                    )}
-                </div>
-                <div className="border border-neutral-200 p-4 rounded-lg bg-neutral-50">
-                    <h3 className="text-lg font-medium mb-3">{dictionary.checkout_page.pay_with_paypal_heading}</h3>
-                    <PayPalScriptProvider options={{
-                      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
-                      currency: 'USD',
-                      intent: 'capture'
+            <div>
+              {/* <h4>{dictionary.checkout_page.pay_with_card_heading}</h4> */}
+              <div>
+                {user ? (
+                  <Elements 
+                    key={stripeElementsKey} 
+                    stripe={stripePromise} 
+                    options={{
+                      mode: "payment",
+                      amount: Math.round(total * 100),
+                      currency: "usd",
                     }}>
-                      <PayPalButtons
-                        createOrder={createOrder}
-                        onApprove={onApprove}
-                        onError={onError}
-                        style={{ layout: "vertical" }}
-                        disabled={isProcessing}
-                      />
-                    </PayPalScriptProvider>
-                    {paypalError && <p className="text-red-500 text-sm mt-2">{paypalError}</p>}
-                  </div>
+                      <StripeElement totalAmount={total} user={user} jwt={jwt} />
+                  </Elements>
+                ) : (
+                  <p className="text-neutral-500">{dictionary.checkout_page.loading_payment_options_message}</p>
+                )}
+              </div>
+              
+              <div className="relative mb-6 flex items-center justify-center">
+                <div className="absolute inset-x-0 h-px bg-neutral-300" />
+                <div className="relative z-10 bg-neutral-100 px-4 text-sm font-medium text-neutral-500">
+                  {dictionary.checkout_page.or}
+                </div>
+              </div>
+              
+              {/* <h4 className="text-lg font-medium mb-3">{dictionary.checkout_page.pay_with_paypal_heading}</h4> */}
+              <div>
+                <PayPalScriptProvider options={{
+                  clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
+                  currency: 'USD',
+                  intent: 'capture'
+                }}>
+                  <PayPalButtons
+                    createOrder={createOrder}
+                    onApprove={onApprove}
+                    onError={onError}
+                    style={{ layout: "vertical" }}
+                    disabled={isProcessing}
+                  />
+                </PayPalScriptProvider>
+                {paypalError && <p className="text-red-500 text-sm mt-2">{paypalError}</p>}
+              </div>
+
             </div>
           )}
 				</div>
-				<div className="bg-white p-6 rounded-lg shadow-md">
-					<h2 className="text-2xl font-semibold mb-4 text-neutral-800">{dictionary.checkout_page.order_summary_heading}</h2>
-					{cartItems.length > 0 ? (
-            <>
+
+				{/* Right Column */}
+        <div className="bg-neutral-100 p-6 shadow-xl flex flex-col min-h-full">
+
+          <h4 className="text-2xl font-semibold mb-6 text-neutral-800">{dictionary.checkout_page.order_summary_heading}</h4>
+          
+          <div className="flex-grow flex flex-col justify-between">
+            {cartItems.length > 0 ? (
               <ul className="space-y-3 mb-4">
                 {cartItems.map((item) => (
-                  <li key={item.id} className="flex justify-between items-center text-neutral-700 text-sm border-b pb-2">
+                  <li key={item.id} className="flex justify-between items-start text-neutral-800 text-sm pb-2">
                     <div>
-                      <div className="font-medium">{item.name}</div>
-                      <div className="text-xs text-neutral-500">{item.description}</div>
+                      <h6 className="mb-2">{item.name}</h6>
+                      <div className="text-sm text-neutral-600">{item.description}</div>
                     </div>
                     <div className="font-semibold">${item.price.toFixed(2)}</div>
                   </li>
                 ))}
               </ul>
-              <div className="flex justify-between items-center text-lg font-bold pt-4 border-t">
+            ) : (
+              <p className="text-neutral-600">{dictionary.checkout_page.empty_cart_message}</p>
+            )}
+
+            {cartItems.length > 0 && (
+              <div className="flex-shrink-0 flex justify-between items-center text-base font-semibold pt-4 border-t border-neutral-300">
                 <span>{dictionary.checkout_page.total_label}:</span>
                 <span>${total.toFixed(2)}</span>
               </div>
-            </>
-          ) : (
-            <p className="text-neutral-600">{dictionary.checkout_page.empty_cart_message}</p>
-          )}
-				</div>
+            )}
+          </div>
+
+        </div>
 			</div>
 		</div>
 	);
