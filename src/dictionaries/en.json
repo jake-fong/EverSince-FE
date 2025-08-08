@@ -114,7 +114,7 @@
   "accountPage": {
     "welcomeMessage": "Welcome",
     "profileInformation": "Profile Information",
-    "orderHistory": "My Purchases",
+    "orderHistory": "My Orders",
     "settings": "Settings",
     "username": "Username",
     "firstName": "First Name",
@@ -128,7 +128,7 @@
     "loggingOut": "Logging Out...",
     "tab_profile": "My Profile",
     "tab_password": "My Password",
-    "tab_purchases": "My Purchases",
+    "tab_purchases": "My Orders",
     "current_password_placeholder": "Current Password",
     "new_password_placeholder": "New Password",
     "confirm_password_placeholder": "Confirm New Password",

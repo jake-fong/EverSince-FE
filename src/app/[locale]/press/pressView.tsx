@@ -86,9 +86,9 @@ export default function Press({ aboutData, dictionary, locale }: PressProps) {
             <div className="absolute inset-0 bg-black/30" />
             {/* Centered Title */}
             <div className="relative h-full flex justify-center items-center">
-              <h1 className="text-3xl font-medium text-white text-center">
+              <h3 className="text-white text-center">
                 {title}
-              </h1>
+              </h3>
             </div>
           </div>
         )}

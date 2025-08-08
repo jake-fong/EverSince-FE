@@ -86,16 +86,16 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
             <div className="absolute inset-0 bg-black/30" />
             {/* Centered Title */}
             <div className="relative h-full flex justify-center items-center">
-              <h1 className="text-3xl font-medium text-white text-center">
+              <h3 className="text-white text-center">
                 {title}
-              </h1>
+              </h3>
             </div>
           </div>
         )}
 
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
-          <div className="prose lg:prose-xl max-w-4xl text-sm mx-auto">
+          <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
             <BlocksRenderer content={bodyText} />
           </div>
         </div>

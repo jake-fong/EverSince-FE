@@ -170,18 +170,19 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
       case 'purchases':
         return (
           <div className="flex flex-col h-full">
+            <h4 className="text-neutral-800 mb-4">{accDict.orderHistory}</h4>
             <div className="flex-grow overflow-y-auto no-scrollbar">
               {orders && orders.length > 0 ? (
                 <div className="space-y-4">
                   {orders.map((order) => (
                     <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
                       <div className="flex justify-between items-center">
-                        <h3 className="font-medium text-sm text-neutral-800 line-clamp-1">
+                        <h5 className="text-neutral-800 line-clamp-1">
                           {order.experiences?.[0]?.name || 'Order Details'}
-                        </h3>
+                        </h5>
                         <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
                       </div>
-                      <div className="text-xs text-neutral-600 mt-2">
+                      <div className="text-sm text-neutral-600 mt-2">
                         <p>Order ID: {order.orderId}</p>
                         <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
                       </div>
@@ -197,8 +198,8 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
       case 'password':
         return (
           <div>
-            <h1 className="text-base font-normal mb-4 text-neutral-800">{accDict.changePassword}</h1>
-            <form className="space-y-4">
+            <h4 className="text-neutral-800 mb-4">{accDict.changePassword}</h4>
+            <form className="space-y-6">
               <input type="password" placeholder={accDict.current_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.new_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.confirm_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
@@ -211,7 +212,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
         return (
           <div>
             <div className="flex justify-between items-center mb-4">
-              <h1 className="text-base font-normal text-neutral-800">{accDict.profileInformation}</h1>
+              <h4 className="text-neutral-800">{accDict.profileInformation}</h4>
               {!isEditing && (<button onClick={() => setIsEditing(true)} className="text-[#A09167] text-sm hover:underline cursor-pointer">{accDict.edit_button}</button>)}
             </div>
             <form>
@@ -241,8 +242,8 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
               </div>
               {isEditing && (
                 <div className="flex gap-4 pt-6">
-                  <button type="button" onClick={handleSaveProfile} className="text-white py-3 px-6 font-semibold bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.save_button}</button>
-                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-6 font-semibold hover:bg-neutral-300 cursor-pointer">{accDict.cancel_button}</button>
+                  <button type="button" onClick={handleSaveProfile} className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.save_button}</button>
+                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-6 text-sm font-medium hover:bg-neutral-300 cursor-pointer">{accDict.cancel_button}</button>
                 </div>
               )}
             </form>
@@ -261,19 +262,19 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main className="flex justify-center py-8 h-160">
-        <div className="w-1/2 bg-white p-6 shadow-xl flex flex-col h-full">
+        <div className="w-1/2 bg-neutral-100 shadow-xl flex flex-col h-full">
           <div className="flex-shrink-0">
-            <div className="border-b border-neutral-200 mb-6">
-              <nav className="-mb-px flex space-x-8" aria-label="Tabs">
-                {tabs.map(tab => (
+            <div className="border-b border-gray-200">
+              <nav className="flex" aria-label="Tabs">
+                {tabs.map((tab) => (
                   <button
                     key={tab.key}
                     onClick={() => setActiveTab(tab.key as ActiveTab)}
-                    className={`${
+                    className={`flex-1 py-4 text-sm font-semibold focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${
                       activeTab === tab.key
-                        ? 'border-[#A09167] text-[#A09167]'
-                        : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'
-                    } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm cursor-pointer`}
+                        ? 'text-black bg-neutral-200'
+                        : 'text-gray-600 hover:text-gray-800'
+                    }`}
                   >
                     {tab.label}
                   </button>
@@ -281,10 +282,12 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
               </nav>
             </div>
           </div>
-          <div className="flex-grow min-h-0">
+
+          <div className="flex-grow min-h-0 p-8">
             {renderTabContent()}
           </div>
-          <div className="flex-shrink-0 pt-6 border-t border-neutral-200 text-center">
+
+          <div className="flex-shrink-0 py-6 border-t border-neutral-200 text-center">
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}

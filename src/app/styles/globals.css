@@ -54,7 +54,7 @@ h5 {
 h6 { 
   @apply font-medium leading-tight;
   font-family: var(--font-roboto), sans-serif;
-  font-size: 0.875rem /* 15px */
+  font-size: 0.875rem /* 14px */
 }
 
 body {
