@@ -144,27 +144,27 @@ export default function LoginView({
           muted
           playsInline
         />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/20" />
       </div>
       <div className="relative z-10 flex flex-col min-h-screen">
         
         <AuthNav locale={locale} />
         
         <div className="flex-grow flex items-center justify-center p-4">
-          <div className="w-full max-w-md p-8 space-y-6 bg-white/10 backdrop-blur-md shadow-xl">
+          <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-white">{dictionary.login_page.title}</h1>
-              <p className="mt-2 text-gray-200">{dictionary.login_page.subtitle}</p>
+              <h1 className="text-3xl font-bold text-neutral-900">{dictionary.login_page.title}</h1>
+              <p className="mt-2 text-neutral-600">{dictionary.login_page.subtitle}</p>
             </div>
-            <div className="flex border-b border-gray-700 mb-6">
+            <div className="flex border-b border-neutral-300 mb-6">
               <button
-                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'magic' ? 'border-b-2 border-[#A09167] text-white' : 'text-gray-400 hover:text-gray-200'}`}
+                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'magic' ? 'border-b-2 border-[#A09167] text-[#A09167]' : 'text-neutral-500 hover:text-neutral-900'}`}
                 onClick={() => setActiveTab('magic')}
               >
                 {dictionary.login_page.tab_magic_link}
               </button>
               <button
-                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'password' ? 'border-b-2 border-[#A09167] text-white' : 'text-gray-400 hover:text-gray-200'}`}
+                className={`flex-1 py-2 text-sm focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${activeTab === 'password' ? 'border-b-2 border-[#A09167] text-[#A09167]' : 'text-neutral-500 hover:text-neutral-900'}`}
                 onClick={() => setActiveTab('password')}
               >
                 {dictionary.login_page.tab_password}
@@ -179,8 +179,8 @@ export default function LoginView({
                   onLoginAttempt={handleMagicFormAttempt}
                   onSuccess={handleMagicFormSuccess} // Pass the modified success handler
                   onError={handleMagicFormError}
-                  inputTextColorClass="text-white"
-                  labelTextColorClass="text-gray-200"
+                  inputTextColorClass="text-neutral-900"
+                  labelTextColorClass="text-neutral-600"
                 />
                 {magicLinkMessage && ( // Display message from MagicLinkAuthForm
                   <p className={`text-sm ${magicLinkMessageType === 'error' ? 'text-red-400' : 'text-green-400'}`}>
@@ -192,17 +192,17 @@ export default function LoginView({
             )}
 
             {activeTab === 'password' && (
-              <form onSubmit={handlePasswordLogin} className="space-y-6">
+              <form onSubmit={handlePasswordLogin} className="space-y-4">
                 <div>
-                  <label htmlFor="passwordEmail" className="block text-sm font-medium text-gray-200">{dictionary.login_page.email_label}</label>
-                  <input id="passwordEmail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
+                  <label htmlFor="passwordEmail" className="block text-sm font-medium text-neutral-600">{dictionary.login_page.email_label}</label>
+                  <input id="passwordEmail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none" suppressHydrationWarning />
                 </div>
                 <div>
                   <div className="flex items-center justify-between">
-                    <label htmlFor="password" className="block text-sm font-medium text-gray-200">{dictionary.login_page.password_label}</label>
-                    <a href="#" className="text-xs font-normal text-white hover:text-[#A09167]">{dictionary.login_page.forgot_password}</a>
+                    <label htmlFor="password" className="block text-sm font-medium text-neutral-600">{dictionary.login_page.password_label}</label>
+                    <a href="#" className="text-xs font-normal text-[#A09167]/90 hover:text-[#A09167]">{dictionary.login_page.forgot_password}</a>
                   </div>
-                  <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none" suppressHydrationWarning />
+                  <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none" suppressHydrationWarning />
                 </div>
                 {error && <p className="text-sm text-red-400">{error}</p>}
                 <div>
@@ -214,9 +214,9 @@ export default function LoginView({
             )}
 
             {activeTab === 'password' && (
-              <p className="text-sm text-center text-gray-300">
+              <p className="text-sm text-center text-neutral-600">
                 {dictionary.login_page.no_account_prompt}{' '}
-                <Link href={`/${locale}/register`} className="font-medium text-[#A09167]/70 hover:text-[#A09167] cursor-pointer">
+                <Link href={`/${locale}/register`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                   {dictionary.login_page.sign_up_link}
                 </Link>
               </p>

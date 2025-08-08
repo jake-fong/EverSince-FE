@@ -93,7 +93,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
           muted
           playsInline
         />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
       {/* Content Layer */}
@@ -102,21 +102,21 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
         {/* Centering container for the form */}
         <div className="flex-grow flex items-center justify-center p-4">
-          <div className="w-full max-w-md p-8 space-y-6 bg-white/10 backdrop-blur-md shadow-xl">
+          <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-white">{dictionary.register_page.title}</h1>
-              <p className="mt-2 text-gray-200">{dictionary.register_page.subtitle}</p>
+              <h1 className="text-3xl font-bold text-neutral-900">{dictionary.register_page.title}</h1>
+              <p className="mt-2 text-neutral-600">{dictionary.register_page.subtitle}</p>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email */}
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-200">
+                <label htmlFor="email" className="block text-sm font-medium text-neutral-600">
                   {dictionary.register_page.email_label}
                 </label>
                 <input
                   type="email"
                   id="email"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
+                  className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -126,13 +126,13 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
               {/* Password */}
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-200">
+                <label htmlFor="password" className="block text-sm font-medium text-neutral-600">
                   {dictionary.register_page.password_label}
                 </label>
                 <input
                   type="password"
                   id="password"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
+                  className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -142,13 +142,13 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
               {/* Confirm Password */}
               <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-200">
+                <label htmlFor="confirmPassword" className="block text-sm font-medium text-neutral-600">
                   {dictionary.register_page.confirm_password_label}
                 </label>
                 <input
                   type="password"
                   id="confirmPassword"
-                  className="mt-1 block w-full px-3 py-2 bg-white/20 border border-gray-400 text-sm text-white placeholder-gray-300 focus:outline-none"
+                  className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
@@ -169,7 +169,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
               </div>
             </form>
 
-            <p className="text-sm text-center text-gray-300">
+            <p className="text-sm text-center text-neutral-600">
               {dictionary.register_page.already_account_prompt}{' '}
               <Link href={`/${locale}/login`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                 {dictionary.register_page.login_link}
