@@ -1,4 +1,3 @@
-// src/context/cartContext.tsx
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
@@ -12,7 +11,7 @@ interface CartContextType {
   appliedPromo: AppliedPromo | null;
   applyPromoCode: (promo: AppliedPromo) => boolean;
   removePromoCode: () => void;
-  updateCartItemWithPromo: (itemId: string, newDescription: string) => void;
+  updateCartItemWithPromo: (itemId: string, newDescription: string, newEntries: number) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -113,9 +112,9 @@ export function CartProvider({ children }: CartProviderProps) {
     setAppliedPromo(null);
   };
 
-  const updateCartItemWithPromo = (itemId: string, newDescription: string) => {
+  const updateCartItemWithPromo = (itemId: string, newDescription: string, newEntries: number) => {
     setCartItems(prevItems => prevItems.map(item =>
-      item.id === itemId ? { ...item, description: newDescription } : item
+      item.id === itemId ? { ...item, description: newDescription, entries: newEntries } : item
     ));
   };
 
