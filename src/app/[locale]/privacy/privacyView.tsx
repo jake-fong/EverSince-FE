@@ -66,11 +66,11 @@ export default function Privacy({ privacyData, dictionary, locale }: PrivacyView
       <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Content Section */}
-        <div className="container mx-auto px-4 py-12 sm:py-16">
-          <h1 className="text-2xl font-medium text-center mb-8">
+        <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
+          <h3 className="text-left mb-4">
             {title}
-          </h1>
-          <div className="prose lg:prose-xl max-w-4xl text-sm mx-auto">
+          </h3>
+          <div className="prose lg:prose-xl text-sm font-medium mx-auto">
             <BlocksRenderer content={bodyText} />
           </div>
         </div>

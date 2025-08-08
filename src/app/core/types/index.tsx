@@ -77,6 +77,10 @@ export interface Experience {
     priceDescription2: string;
     priceDescription3: string;
     priceDescription4: string;
+    priceEntry1: number;
+    priceEntry2: number;
+    priceEntry3: number;
+    priceEntry4: number;
   };
   fixedPricing?: {
     price: number;

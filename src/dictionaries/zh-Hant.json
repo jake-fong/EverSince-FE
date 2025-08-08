@@ -187,7 +187,7 @@
   },
 
   "checkout_page": {
-    "title": "結帳",
+    "return": "返回",
     "payment_information_heading": "付款資訊",
     "order_summary_heading": "訂單摘要",
     "auth_required_title": "需要驗證",
@@ -202,8 +202,7 @@
     "success_alert_title": "成功！",
     "error_alert_title": "付款錯誤！",
     "view_order_button": "查看訂單確認",
-    "pay_with_card_heading": "使用信用卡付款",
-    "pay_with_paypal_heading": "使用 PayPal 付款",
+    "or": "或者",
     "loading_payment_options_message": "正在加載付款選項...",
     "total_label": "總計",
     "empty_cart_message": "您的購物車是空的。"

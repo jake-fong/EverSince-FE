@@ -59,10 +59,10 @@ export default function Nav({ dictionary, locale }: NavProps) {
     router.push(`/${locale}`);
   };
 
-  // --- NEW: Handler to validate and apply the promo code ---
+  // Handler to validate and apply the promo code
   const handleApplyPromoCode = async () => {
     if (!promoCodeInput) return;
-    setPromoMessage({ type: '', text: '' }); // Clear messages at start
+    setPromoMessage({ type: '', text: '' });
 
     try {
       const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_API_URL;
@@ -88,25 +88,21 @@ export default function Nav({ dictionary, locale }: NavProps) {
               const affectedItemId = data.applicableItemIds[0];
               const originalCartItem = cartItems.find(item => item.id === affectedItemId);
 
-              if (originalCartItem && originalCartItem.type === 'Sweepstakes') {
-                  const originalEntriesMatch = originalCartItem.description.match(/(\d+)\s+entries/);
-                  if (originalEntriesMatch && originalEntriesMatch[1]) {
-                      const originalEntries = parseInt(originalEntriesMatch[1], 10);
-                      const bonusPercentage = data.value;
-                      const bonusEntries = Math.floor(originalEntries * (bonusPercentage / 100));
-                      const newTotalEntries = originalEntries + bonusEntries;
-                      
-                      const newDescription = `${newTotalEntries} entries (+${bonusPercentage}% bonus)`;
-                      
-                      updateCartItemWithPromo(affectedItemId, newDescription);
-                  } else {
-                      console.warn("Could not parse original entries from description:", originalCartItem.description);
-                  }
+              if (originalCartItem && originalCartItem.type === 'Sweepstakes' && originalCartItem.entries !== undefined) {
+                  const originalEntries = originalCartItem.entries; // Use the entries property directly
+                  const bonusPercentage = data.value;
+                  const bonusEntries = Math.floor(originalEntries * (bonusPercentage / 100));
+                  const newTotalEntries = originalEntries + bonusEntries;
+                  
+                  const newDescription = `${newTotalEntries} entries (+${bonusPercentage}% bonus)`;
+                  
+                  // This is the new, critical step: update the cart item in the context
+                  updateCartItemWithPromo(affectedItemId, newDescription, newTotalEntries);
+              } else {
+                  console.warn("Could not find applicable item or original entries data.");
               }
           }
           setPromoCodeInput(''); // Clear input on successful application
-          // You can optionally put a subtle success message here if desired
-          // setPromoMessage({ type: 'success', text: `Promo code "${data.code}" applied!` });
       } else {
           // If promoAppliedSuccessfully is false, it means applyPromoCode in context prevented it
           // The warning message is already logged by the context, but we can update local state for user feedback
@@ -350,7 +346,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </svg>
           </button>
 
-          <h2 className="text-base font-normal my-8">{dictionary.cart.shopping_cart}</h2>
+          <h4 className="text-base font-normal my-8">{dictionary.cart.shopping_cart}</h4>
 
           <div className="text-white text-sm mb-8">
             {cartItems.length === 0 ? (
@@ -364,8 +360,10 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   >
                     <div className="flex flex-row w-full items-center">
                       <div className="flex flex-col w-4/5">
-                        <span className='line-clamp-2'>{item.name}</span>
-                        <span className="text-xs text-neutral-400">{item.description}</span>
+                        <span className='line-clamp-2 leading-4 mb-1'>{item.name}</span>
+                        <span className="text-xs text-neutral-400">
+                          {item.type === 'Sweepstakes' ? `${item.entries} entries` : item.description}
+                        </span>
                       </div>
                       <div className="flex w-1/5">
                         <span className="font-normal">${item.price.toFixed(2)}</span>
@@ -420,7 +418,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                     <span>-${discountAmount.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center text-sm font-bold text-white pt-1 border-t border-neutral-700 mt-1">
+                <div className="flex justify-between items-center text-sm font-semiboold text-white pt-1 border-t border-neutral-700 mt-1">
                   <span>{dictionary.cart.total}</span>
                   <span>${total.toFixed(2)}</span>
                 </div>

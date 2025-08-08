@@ -47,16 +47,16 @@ export default function HomePastGrid({ experiences, locale, dictionary }: HomePa
               />
             </div>
             <div className="p-4 bg-white">
-              <h1 className="font-medium text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
+              <h5 className="font-medium text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
                 {experience.title}
-              </h1>
+              </h5>
               {luminaryName && (
-                <p className="text-sm font-semibold text-neutral-800 mt-2">
+                <p className="text-[15px] font-medium text-neutral-800 mt-2">
                   {luminaryName}
                 </p>
               )}
               {charityName && (
-                <p className="text-xs font-semibold text-neutral-600">
+                <p className="text-sm font-medium text-neutral-600">
                   {dictionary.supporting_text} {charityName}
                 </p>
               )}

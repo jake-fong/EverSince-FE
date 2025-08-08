@@ -1,0 +1,5 @@
+{
+  "css.customData": [
+    "./node_modules/@tailwindcss/postcss/css-custom-data.json"
+  ]
+}
