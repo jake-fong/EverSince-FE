@@ -72,7 +72,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
         return;
       }
 
-      router.push(`/${locale}/register/success`);
+      router.push(`/${locale}/auth/register/success`);
 
     } catch (err: unknown) {
       console.error('Network or unexpected error during registration:', err);

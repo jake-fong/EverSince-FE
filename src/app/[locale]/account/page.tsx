@@ -135,7 +135,7 @@ export default async function AccountPage({ params }: PageProps) {
 
   // If no user data is returned (not logged in), redirect to the login page
   if (!userData) {
-    redirect(`/${locale}/login`);
+    redirect(`/${locale}/auth/login`);
   }
 
   // Fetch user orders after getting the user data

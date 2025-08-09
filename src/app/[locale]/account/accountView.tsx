@@ -140,7 +140,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
   const handleLogout = async () => {
     setIsLoggingOut(true);
     await logout();
-    router.push(`/${locale}/login`);
+    router.push(`/${locale}/auth/login`);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -16,7 +16,7 @@ export default async function StaticEmailConfirmationPage({ params }: { params: 
         </svg>
         <h2 className="text-2xl font-normal text-neutral-800 mb-4">{pageDict.successTitle}</h2>
         <p className="text-sm font-medium text-neutral-600 mb-8">{pageDict.successMessage}</p>
-        <Link href={`/${locale}/login`} className="text-white py-3 px-8 text-sm bg-[#A09167] hover:bg-[#A09167]/90 transition-colors duration-200 cursor-pointer">
+        <Link href={`/${locale}/auth/login`} className="text-white py-3 px-8 text-sm bg-[#A09167] hover:bg-[#A09167]/90 transition-colors duration-200 cursor-pointer">
           {pageDict.goToLogin}
         </Link>
       </div>
