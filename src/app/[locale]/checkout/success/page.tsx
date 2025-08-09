@@ -1,15 +1,16 @@
-// app/[locale]/checkout/success/page.tsx
-
 import { Suspense } from 'react';
 import { getDictionary } from '../../../lib/dictionaries';
 import { Locale } from '../../../lib/locale';
-import OrderConfirmationClient from './successView'; // The new client component
+import OrderConfirmationClient from './successView';
+
+interface OrderConfirmationPageProps {
+  params: { locale: Locale };
+}
 
 export default async function OrderConfirmationPage({
-  params: { locale },
-}: {
-  params: { locale: Locale };
-}) {
+  params,
+}: OrderConfirmationPageProps) {
+  const { locale } = params; // Destructure locale from params
   const dictionary = await getDictionary(locale);
 
   return (
