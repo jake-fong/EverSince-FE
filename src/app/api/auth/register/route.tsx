@@ -1,11 +1,10 @@
-// src/app/api/auth/register/route.tsx
 import { NextResponse } from 'next/server';
 
-const STRAPI_API_URL = process.env.STRAPI_API_URL;
+const STRAPI_API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function POST(request: Request) {
   if (!STRAPI_API_URL) {
-    console.error('auth/register API: STRAPI_API_URL is not defined in environment variables.');
+    console.error('auth/register API: NEXT_PUBLIC_API_URL is not defined in environment variables.');
     return NextResponse.json(
       { message: 'Server configuration error: Strapi API URL missing.' },
       { status: 500 }

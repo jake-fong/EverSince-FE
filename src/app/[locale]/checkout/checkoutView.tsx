@@ -20,15 +20,15 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
 export default function CheckoutView({ dictionary, locale }: { dictionary: Dictionary, locale: Locale }) {
 	const router = useRouter();
 	
-	const [total, setTotal] = useState(0);
+	const [ total, setTotal ] = useState(0);
 	const { cartItems, clearCart } = useCart();
 	const { user, isLoggedIn, isAuthLoaded, jwt } = useAuth();
-	const [paymentStatus, setPaymentStatus] = useState<'idle' | 'success' | 'error' | 'loading'>('idle');
-	const [paymentMessage, setPaymentMessage] = useState('');
-	const [isProcessing, setIsProcessing] = useState(false);
-  const [paypalError, setPaypalError] = useState("");
-  const [stripeElementsKey, setStripeElementsKey] = useState(0);
-  const [shouldRedirect, setShouldRedirect] = useState(false);
+	const [ paymentStatus, setPaymentStatus ] = useState<'idle' | 'success' | 'error' | 'loading'>('idle');
+	const [ paymentMessage, setPaymentMessage ] = useState('');
+	const [ isProcessing, setIsProcessing ] = useState(false);
+  const [ paypalError, setPaypalError ] = useState("");
+  const [ stripeElementsKey, setStripeElementsKey ] = useState(0);
+  const [ shouldRedirect, setShouldRedirect ] = useState(false);
 
   useEffect(() => {
       if (isAuthLoaded && !isLoggedIn) {
@@ -174,7 +174,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         {/* Left Column */}
         <div className="bg-neutral-100 p-6 shadow-xl">
 
-					<h4 className="text-neutral-800">{dictionary.checkout_page.payment_information_heading}</h4>
+					<h3 className="text-lg font-medium text-neutral-800">{dictionary.checkout_page.payment_information_heading}</h3>
 
           {paymentStatus === 'success' && (
 						<div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
@@ -195,7 +195,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 					
           {paymentStatus !== 'success' && (
             <div>
-              {/* <h4>{dictionary.checkout_page.pay_with_card_heading}</h4> */}
+              {/* Stripe Section */}
               <div>
                 {user ? (
                   <Elements 
@@ -220,7 +220,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
                 </div>
               </div>
               
-              {/* <h4 className="text-lg font-medium mb-3">{dictionary.checkout_page.pay_with_paypal_heading}</h4> */}
+              {/* PayPal Section */}
               <div>
                 <PayPalScriptProvider options={{
                   clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
@@ -245,18 +245,18 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 				{/* Right Column */}
         <div className="bg-neutral-100 p-6 shadow-xl flex flex-col min-h-full">
 
-          <h4 className="text-2xl font-semibold mb-6 text-neutral-800">{dictionary.checkout_page.order_summary_heading}</h4>
+          <h3 className="text-lg font-medium text-neutral-800 mb-6">{dictionary.checkout_page.order_summary_heading}</h3>
           
           <div className="flex-grow flex flex-col justify-between">
             {cartItems.length > 0 ? (
               <ul className="space-y-3 mb-4">
                 {cartItems.map((item) => (
-                  <li key={item.id} className="flex justify-between items-start text-neutral-800 text-sm pb-2">
+                  <li key={item.id} className="flex justify-between items-start text-neutral-800 text-sm pb-2 gap-x-24">
                     <div>
-                      <h6 className="mb-2">{item.name}</h6>
-                      <div className="text-sm text-neutral-600">{item.description}</div>
+                      <h6 className="text-sm font-medium mb-2">{item.name}</h6>
+                      <div className="text-sm font-semibold text-neutral-600">{item.description}</div>
                     </div>
-                    <div className="font-semibold">${item.price.toFixed(2)}</div>
+                    <div className="font-semibold">US${item.price.toFixed(2)}</div>
                   </li>
                 ))}
               </ul>
@@ -267,7 +267,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
             {cartItems.length > 0 && (
               <div className="flex-shrink-0 flex justify-between items-center text-base font-semibold pt-4 border-t border-neutral-300">
                 <span>{dictionary.checkout_page.total_label}:</span>
-                <span>${total.toFixed(2)}</span>
+                <span>US${total.toFixed(2)}</span>
               </div>
             )}
           </div>

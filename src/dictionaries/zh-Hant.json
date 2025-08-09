@@ -81,7 +81,7 @@
 
   "register_page": {
     "title": "建立您的帳戶",
-    "subtitle": "立即加入我們！",
+    "subtitle": "立即尋找您夢寐以求的體驗！",
     "email_label": "電子郵件地址",
     "password_label": "密碼",
     "confirm_password_label": "確認密碼",
@@ -99,16 +99,17 @@
     "error_unexpected": "發生了意外錯誤。"
   },
 
+  "register_success": {
+    "title": "註冊成功！",
+    "message_line1": "一封確認電子郵件已發送至您的信箱。",
+    "message_line2": "請點擊郵件中的連結以啟用您的帳戶。",
+    "message_line3": "如果您沒有看到該郵件，請檢查您的垃圾郵件或垃圾文件夾。"
+  },
+
   "emailConfirmationPage": {
-    "loadingMessage": "正在確認您的電子郵件...",
     "successTitle": "電子郵件已確認！",
-    "successMessage": "您的電子郵件已成功確認！您現在可以登入。",
-    "errorTitle": "確認失敗",
-    "errorMessageMissingToken": "確認令牌缺失。請確保您點擊了正確的連結。",
-    "errorMessageFailedConfirmation": "無法確認您的電子郵件。該連結可能無效或已過期。",
-    "errorMessageUnexpected": "確認過程中發生了意外錯誤。請稍後再試。",
-    "goToLogin": "前往登入頁面",
-    "tryRegisteringAgain": "再次嘗試註冊"
+    "successMessage": "您的帳戶已成功啟用。您現在可以登入。",
+    "goToLogin": "前往登入頁面"
   },
 
   "accountPage": {

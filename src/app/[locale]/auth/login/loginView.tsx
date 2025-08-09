@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import AuthNav from '../../components/navigation/authNav';
-import AuthFooter from '../../components/footer/authFooter';
-import { type Dictionary } from '../../lib/dictionaries';
-import { type Locale } from '../../lib/locale';
-import { useAuth } from '../../../context/authContext';
-import MagicLinkAuthForm from '../../components/auth/magicForm';
+import { type Dictionary } from '../../../lib/dictionaries';
+import { type Locale } from '../../../lib/locale';
+import { useAuth } from '../../../../context/authContext';
+import AuthNav from '../../../components/navigation/authNav';
+import AuthFooter from '../../../components/footer/authFooter';
+import MagicLinkAuthForm from '../../../components/auth/magicForm';
 
 export default function LoginView({ 
   dictionary, 
@@ -152,9 +153,16 @@ export default function LoginView({
         
         <div className="flex-grow flex items-center justify-center p-4">
           <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
-            <div className="text-center">
-              <h1 className="text-3xl font-bold text-neutral-900">{dictionary.login_page.title}</h1>
-              <p className="mt-2 text-neutral-600">{dictionary.login_page.subtitle}</p>
+            <div className="w-full text-center">
+              <Image
+                src="/logo/logo-dark.png"
+                alt='Logo'
+                height={50}
+                width={50}
+                className='mx-auto'
+              />
+              <h2 className="text-2xl font-normal text-neutral-800">{dictionary.login_page.title}</h2>
+              <p className="text-sm font-medium text-neutral-600">{dictionary.login_page.subtitle}</p>
             </div>
             <div className="flex border-b border-neutral-300 mb-6">
               <button
@@ -216,7 +224,7 @@ export default function LoginView({
             {activeTab === 'password' && (
               <p className="text-sm text-center text-neutral-600">
                 {dictionary.login_page.no_account_prompt}{' '}
-                <Link href={`/${locale}/register`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
+                <Link href={`/${locale}/auth/register`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                   {dictionary.login_page.sign_up_link}
                 </Link>
               </p>
