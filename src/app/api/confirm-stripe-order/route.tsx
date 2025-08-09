@@ -1,11 +1,9 @@
-// /api/confirm-stripe-order/route.tsx
-
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { CartItem } from '@/app/core/types';
 
-// FIX: The token only reliably contains the user ID.
+// The token only reliably contains the user ID.
 interface DecodedToken extends JwtPayload {
   id: number;
 }
@@ -54,11 +52,11 @@ export async function POST(req: NextRequest) {
     decoded = payload as DecodedToken;
 
   } catch (error: unknown) {
+    console.error("Authentication failed:", error);
     return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
   try {
-    // --- FIX: Fetch the full user object from Strapi using the verified ID ---
     const userResponse = await fetch(`${strapiUrl}/api/users/${decoded.id}`, {
       method: 'GET',
       headers: { 'Authorization': `Bearer ${strapiToken}` },
@@ -69,7 +67,6 @@ export async function POST(req: NextRequest) {
     }
     const strapiUser = await userResponse.json();
     
-    // Now, continue with payment processing
     const { paymentIntentId, cartItems } = await req.json();
 
     if (!paymentIntentId || !cartItems) {
@@ -83,15 +80,24 @@ export async function POST(req: NextRequest) {
 
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
-    // --- FIX: Use the fetched strapiUser object for name and email ---
+    const experiencesToSave = cartItems.map((item: CartItem) => ({
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      experienceDocumentId: item.experienceDocumentId,
+      type: item.type,
+      price: item.price,
+      entries: item.type === 'Sweepstakes' ? item.entries : undefined,
+    }));
+
     const dataToSave = {
       transactionId: paymentIntent.id,
-      paymentMethod: 'Stripe',
-      amount: totalAmount,
-      experiences: JSON.stringify(cartItems),
       customerName: strapiUser.username,
       customerEmail: strapiUser.email,
       users_permissions_user: decoded.id,
+      paymentMethod: 'Stripe',
+      amount: totalAmount,
+      experiences: JSON.stringify(experiencesToSave),
     };
     
     console.log("Stripe - Final Data to Save:", dataToSave);

@@ -1,5 +1,3 @@
-// /api/confirm-paypal-order/route.tsx
-
 import { NextRequest, NextResponse } from 'next/server';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { CartItem } from '@/app/core/types';
@@ -9,7 +7,6 @@ interface DecodedToken extends JwtPayload {
   id: number;
 }
 
-// Unchanged helper functions
 const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
 const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
 const paypalBaseUrl = "https://api-m.sandbox.paypal.com";
@@ -76,6 +73,7 @@ export async function POST(req: NextRequest) {
     decoded = payload as DecodedToken;
 
   } catch (error: unknown) {
+    console.error("Authentication failed:", error);
     return NextResponse.json({ message: 'Authentication failed.' }, { status: 500 });
   }
 
@@ -91,7 +89,6 @@ export async function POST(req: NextRequest) {
     }
     const strapiUser = await userResponse.json();
 
-    // Now, continue with payment processing
     const { orderID, cartItems } = await req.json();
 
     if (!orderID || !cartItems) {
@@ -105,15 +102,24 @@ export async function POST(req: NextRequest) {
 
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
-    // --- Use the fetched strapiUser object for name and email ---
+    const experiencesToSave = cartItems.map((item: CartItem) => ({
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      experienceDocumentId: item.experienceDocumentId,
+      type: item.type,
+      price: item.price,
+      entries: item.type === 'Sweepstakes' ? item.entries : undefined,
+    }));
+    
     const dataToSave = {
       transactionId: captureData.id,
-      paymentMethod: 'PayPal',
-      amount: totalAmount,
-      experiences: JSON.stringify(cartItems),
       customerName: strapiUser.username,
       customerEmail: strapiUser.email,
       users_permissions_user: decoded.id,
+      paymentMethod: 'PayPal',
+      amount: totalAmount,
+      experiences: JSON.stringify(experiencesToSave),
     };
 
     console.log("PayPal - Final Data to Save:", dataToSave);

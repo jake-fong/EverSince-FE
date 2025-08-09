@@ -216,13 +216,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   };
 
   const handleSweepstakesEnterClick = (price: number, entries: number, desc: string) => {
-    const item: CartItem = { id: `${experience.slug}-sweepstakes-${price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: desc, price: price, type: 'Sweepstakes', entries: entries };
+    const item: CartItem = { id: `${experience.slug}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: desc, price: price, type: 'Sweepstakes', entries: entries };
     addToCart(item);
   };
 
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
-      const item: CartItem = { id: `${experience.slug}-fixed-${fixedPrice.price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: `${fixedPrice.quantity} ${expDict.items_text}`, price: fixedPrice.price, type: 'Fixed Price' };
+      const item: CartItem = { id: `${experience.slug}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: `${fixedPrice.quantity} ${expDict.items_text}`, price: fixedPrice.price, type: 'Fixed Price' };
       addToCart(item);
     }
   };

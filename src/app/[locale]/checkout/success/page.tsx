@@ -25,17 +25,6 @@ function OrderConfirmationPageContent() {
   useEffect(() => {
     const paymentIntentId = searchParams.get('payment_intent');
 
-    console.log('--- OrderConfirmationPageContent useEffect Debug (Final Solution) ---');
-    console.log('Timestamp:', new Date().toISOString());
-    console.log('isAuthLoaded:', isAuthLoaded);
-    console.log('isLoggedIn:', isLoggedIn);
-    console.log('user:', user);
-    console.log('jwt:', jwt); // This will be null if only HttpOnly cookie is used
-    console.log('cartItems.length:', cartItems.length);
-    console.log('paymentIntentId:', paymentIntentId);
-    console.log('hasProcessed:', hasProcessed);
-    console.log('----------------------------------------------------');
-
     const confirmStripeOrder = async () => {
       // Re-check conditions right before the fetch to be absolutely sure
       if (!isAuthLoaded || !isLoggedIn || !user || !paymentIntentId || hasProcessed) {
@@ -86,9 +75,6 @@ function OrderConfirmationPageContent() {
         setStatus('error');
         setError('Your session has expired or you are not logged in. Please log in again.');
         console.warn("SuccessPage: Auth state missing for Stripe success page after load.");
-        // Optional: Redirect to login after a short delay if this is a persistent issue
-        // const locale = params.locale;
-        // setTimeout(() => router.push(`/${locale}/login`), 3000);
       }
     } else { // This handles non-Stripe payments (e.g., PayPal redirect)
       if (!hasProcessed) {
