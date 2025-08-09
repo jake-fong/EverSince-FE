@@ -1,3 +1,5 @@
+// [path to your magic link api]/route.tsx
+
 import { NextRequest, NextResponse } from 'next/server';
 import { Magic } from '@magic-sdk/admin';
 import 'server-only';
@@ -11,6 +13,11 @@ if (!MAGIC_SECRET_KEY) {
 }
 
 const magic = new Magic(MAGIC_SECRET_KEY as string);
+
+// Helper function to generate a random alphanumeric code
+function generateReferralCode(length: number = 6): string {
+  return Math.random().toString(36).substring(2, 2 + length).toUpperCase();
+}
 
 export const runtime = 'nodejs';
 
@@ -48,6 +55,7 @@ export async function POST(req: NextRequest) {
 
     // This block runs only if the user does not exist yet
     if (!user) {
+      console.log(`magic-link API: User with email ${email} not found. Creating new user directly.`);
       
       const createUserUrl = new URL('/api/users', STRAPI_URL);
       const username = email.split('@')[0] + `_${Date.now()}`;
@@ -56,7 +64,7 @@ export async function POST(req: NextRequest) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${STRAPI_API_TOKEN}`, // Use admin token to create user
+          'Authorization': `Bearer ${STRAPI_API_TOKEN}`,
         },
         body: JSON.stringify({ 
             username, 
@@ -76,7 +84,39 @@ export async function POST(req: NextRequest) {
       
       const newlyCreatedUser = await createUserResponse.json();
 
+      try {
+        console.log(`Creating referral code for user ID: ${newlyCreatedUser.id}`);
+        const referralCode = generateReferralCode();
+        const referralCodeUrl = new URL('/api/referral-codes', STRAPI_URL);
+
+        const referralResponse = await fetch(referralCodeUrl.toString(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${STRAPI_API_TOKEN}`,
+          },
+          body: JSON.stringify({
+            data: {
+              code: referralCode,
+              value: 10,
+              users_permissions_user: newlyCreatedUser.id,
+            }
+          }),
+        });
+
+        if (!referralResponse.ok) {
+          const errorBody = await referralResponse.json();
+          console.error("Strapi Error creating referral code:", JSON.stringify(errorBody, null, 2));
+          throw new Error('Failed to create referral code in Strapi.');
+        }
+
+        console.log(`Successfully created referral code for user ID: ${newlyCreatedUser.id}`);
+      } catch (referralError) {
+        console.error(`Failed to create referral code for user ID: ${newlyCreatedUser.id}`, referralError);
+      }
+
       user = newlyCreatedUser;
+      console.log(`magic-link API: Successfully created and confirmed user with email ${email}`);
     }
 
     // This part runs for both existing and newly created users

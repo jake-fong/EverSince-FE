@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 
 const STRAPI_API_URL = process.env.NEXT_PUBLIC_API_URL;
+const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+
+// Helper function to generate a random alphanumeric code
+function generateReferralCode(length: number = 6): string {
+  return Math.random().toString(36).substring(2, 2 + length).toUpperCase();
+}
 
 export async function POST(request: Request) {
-  if (!STRAPI_API_URL) {
-    console.error('auth/register API: NEXT_PUBLIC_API_URL is not defined in environment variables.');
+  if (!STRAPI_API_URL || !STRAPI_API_TOKEN) {
+    console.error('auth/register API: NEXT_PUBLIC_API_URL or STRAPI_API_TOKEN is not defined in environment variables.');
     return NextResponse.json(
-      { message: 'Server configuration error: Strapi API URL missing.' },
+      { message: 'Server configuration error' },
       { status: 500 }
     );
   }
@@ -50,6 +56,41 @@ export async function POST(request: Request) {
         { message: errorMessage },
         { status: strapiResponse.status }
       );
+    }
+
+    // After user is created, generate their referral code
+    const newlyCreatedUser = strapiData.user;
+    if (newlyCreatedUser) {
+      try {
+        console.log(`Creating referral code for user ID: ${newlyCreatedUser.id}`);
+        const referralCode = generateReferralCode();
+        const referralCodeUrl = new URL('/api/referral-codes', STRAPI_API_URL);
+
+        const referralResponse = await fetch(referralCodeUrl.toString(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${STRAPI_API_TOKEN}`,
+          },
+          body: JSON.stringify({
+            data: {
+              code: referralCode,
+              value: 10,
+              users_permissions_user: newlyCreatedUser.id,
+            }
+          }),
+        });
+
+        if (!referralResponse.ok) {
+          const errorBody = await referralResponse.json();
+          console.error("Strapi Error creating referral code:", JSON.stringify(errorBody, null, 2));
+          // We don't throw an error here to avoid blocking the user registration
+        } else {
+          console.log(`Successfully created referral code for user ID: ${newlyCreatedUser.id}`);
+        }
+      } catch (referralError) {
+        console.error(`Failed to create referral code for user ID: ${newlyCreatedUser.id}`, referralError);
+      }
     }
 
     return NextResponse.json(
