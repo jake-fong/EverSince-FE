@@ -37,7 +37,7 @@ interface NavProps {
 
 export default function Nav({ dictionary, locale }: NavProps) {
   const router = useRouter();
-  const { isLoggedIn, logout, isAuthLoaded } = useAuth();
+  const { user, isLoggedIn, logout, isAuthLoaded } = useAuth();
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
   const { 
@@ -112,7 +112,10 @@ export default function Nav({ dictionary, locale }: NavProps) {
         const referralResponse = await fetch(`${strapiUrl}/api/referral-codes/validate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: codeInput }),
+          body: JSON.stringify({ 
+            code: codeInput,
+            userId: user?.id
+          }),
         });
 
         if (referralResponse.ok) {
