@@ -27,13 +27,15 @@ export async function POST(request: Request) {
       );
     }
 
+    const username = email.split('@')[0] + `_${Date.now()}`;
+
     const strapiResponse = await fetch(`${STRAPI_API_URL}/api/auth/local/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-				username: email,
+				username: username,
         email,
         password,
       }),
