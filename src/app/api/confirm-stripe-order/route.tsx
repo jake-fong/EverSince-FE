@@ -100,8 +100,6 @@ export async function POST(req: NextRequest) {
       experiences: JSON.stringify(experiencesToSave),
     };
     
-    console.log("Stripe - Final Data to Save:", dataToSave);
-    
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
       headers: {

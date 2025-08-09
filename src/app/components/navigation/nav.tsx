@@ -40,9 +40,16 @@ export default function Nav({ dictionary, locale }: NavProps) {
   const { isLoggedIn, logout, isAuthLoaded } = useAuth();
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
-  const { cartItems, removeFromCart, appliedPromo, applyPromoCode, removePromoCode, updateCartItemWithPromo } = useCart();
-  const [promoCodeInput, setPromoCodeInput] = useState('');
-  const [promoMessage, setPromoMessage] = useState({ type: '', text: '' }); // Keep temporarily for error messages
+  const { 
+    cartItems, 
+    removeFromCart, 
+    appliedPromo: appliedCode, 
+    applyPromoCode: applyCode, 
+    removePromoCode: removeAppliedCode, 
+    updateCartItemWithPromo: updateCartItemWithBonus 
+  } = useCart();
+  const [codeInput, setCodeInput] = useState('');
+  const [codeMessage, setCodeMessage] = useState({ type: '', text: '' });
 
   const toggleLeftSidebar = () => {
     setIsLeftSidebarOpen(!isLeftSidebarOpen);
@@ -65,77 +72,96 @@ export default function Nav({ dictionary, locale }: NavProps) {
   };
 
   // Handler to validate and apply the promo code
-  const handleApplyPromoCode = async () => {
-    if (!promoCodeInput) return;
-    setPromoMessage({ type: '', text: '' });
+  const handleApplyCode = async () => {
+    if (!codeInput) return;
+    setCodeMessage({ type: '', text: '' });
 
     try {
       const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_API_URL;
       
-      const response = await fetch(`${strapiUrl}/api/promo-codes/validate`, {
+      const promoResponse = await fetch(`${strapiUrl}/api/promo-codes/validate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: promoCodeInput, cartItems }),
+        body: JSON.stringify({ code: codeInput, cartItems }),
       });
 
-      const data = await response.json();
+      if (promoResponse.ok) {
+        const data = await promoResponse.json();
+        const codeAppliedSuccessfully = applyCode(data);
 
-      if (!response.ok) {
-        throw new Error(data.error?.message || 'Invalid promo code.');
-      }
+        if (codeAppliedSuccessfully) {
+            if (data.type === 'Sweepstakes' && data.applicableItemIds.length > 0) {
+                const affectedItemId = data.applicableItemIds[0];
+                const originalCartItem = cartItems.find(item => item.id === affectedItemId);
+                if (originalCartItem?.type === 'Sweepstakes' && originalCartItem.entries !== undefined) {
+                    const bonusPercentage = data.value;
+                    const bonusEntries = Math.floor(originalCartItem.entries * (bonusPercentage / 100));
+                    const newTotalEntries = originalCartItem.entries + bonusEntries;
+                    const newDescription = `${newTotalEntries} entries (+${bonusPercentage}% bonus)`;
+                    updateCartItemWithBonus(affectedItemId, newDescription, newTotalEntries);
+                }
+            }
+            setCodeInput('');
+        } else {
+            setCodeMessage({ type: 'error', text: 'A code is already applied. Please remove it first.' });
+        }
+        return;
+      } 
+      
+      if (promoResponse.status === 404) {
+        const referralResponse = await fetch(`${strapiUrl}/api/referral-codes/validate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: codeInput }),
+        });
 
-      // Attempt to apply the promo code via context
-      // This is the key change: we check the return value of applyPromoCode
-      const promoAppliedSuccessfully = applyPromoCode(data); //
+        if (referralResponse.ok) {
+          const data = await referralResponse.json();
+          const codeAppliedSuccessfully = applyCode(data);
 
-      if (promoAppliedSuccessfully) { // If the context allowed the promo application
-          if (data.type === 'Sweepstakes' && data.applicableItemIds.length > 0) {
-              const affectedItemId = data.applicableItemIds[0];
-              const originalCartItem = cartItems.find(item => item.id === affectedItemId);
-
-              if (originalCartItem && originalCartItem.type === 'Sweepstakes' && originalCartItem.entries !== undefined) {
-                  const originalEntries = originalCartItem.entries; // Use the entries property directly
-                  const bonusPercentage = data.value;
-                  const bonusEntries = Math.floor(originalEntries * (bonusPercentage / 100));
-                  const newTotalEntries = originalEntries + bonusEntries;
-                  
-                  const newDescription = `${newTotalEntries} entries (+${bonusPercentage}% bonus)`;
-                  
-                  // This is the new, critical step: update the cart item in the context
-                  updateCartItemWithPromo(affectedItemId, newDescription, newTotalEntries);
-              } else {
-                  console.warn("Could not find applicable item or original entries data.");
+          if (codeAppliedSuccessfully) {
+            cartItems.forEach(item => {
+              if (item.type === 'Sweepstakes' && item.entries !== undefined) {
+                const bonusPercentage = data.value;
+                const bonusEntries = Math.floor(item.entries * (bonusPercentage / 100));
+                const newTotalEntries = item.entries + bonusEntries;
+                const newDescription = `${newTotalEntries} entries (+${bonusPercentage}% bonus)`;
+                updateCartItemWithBonus(item.id, newDescription, newTotalEntries);
               }
+            });
+            setCodeInput('');
+          } else {
+            setCodeMessage({ type: 'error', text: 'A code is already applied. Please remove it first.' });
           }
-          setPromoCodeInput(''); // Clear input on successful application
-      } else {
-          // If promoAppliedSuccessfully is false, it means applyPromoCode in context prevented it
-          // The warning message is already logged by the context, but we can update local state for user feedback
-          if (appliedPromo && appliedPromo.code === data.code) { // Check if it's the same code being reapplied
-             setPromoMessage({ type: 'error', text: 'This promo code is already active in your cart.' });
-          } else { // It's a different code already applied
-             setPromoMessage({ type: 'error', text: 'Another promo code is already applied. Please remove it first to apply a new one.' });
-          }
-      }
+          return;
+        } else {
+          const referralErrorData = await referralResponse.json();
+          throw new Error(referralErrorData.error?.message || 'Invalid referral code.');
+        }
+      } 
+      
+      const promoErrorData = await promoResponse.json();
+      throw new Error(promoErrorData.error?.message || 'Invalid code.');
 
     } catch (error: unknown) {
-      removePromoCode(); // Clear any existing promo on error
-      // Safely access message, providing a fallback
-      setPromoMessage({ type: 'error', text: (error instanceof Error ? error.message : 'An unexpected error occurred.') });
+      removeAppliedCode();
+      setCodeMessage({ type: 'error', text: (error instanceof Error ? error.message : 'An unexpected error occurred.') });
     }
   };
 
   // Calculate totals for display in the cart
   const subtotal = useMemo(() => cartItems.reduce((acc, item) => acc + (item.price || 0), 0), [cartItems]);
+
   const discountAmount = useMemo(() => {
-    if (appliedPromo?.type === 'Fixed Price') {
+    if (appliedCode?.type === 'Fixed Price') {
       const applicableSubtotal = cartItems
-        .filter(item => appliedPromo.applicableItemIds.includes(item.id))
+        .filter(item => appliedCode.applicableItemIds.includes(item.id))
         .reduce((acc, item) => acc + item.price, 0);
-      return (applicableSubtotal * appliedPromo.value) / 100;
+      return (applicableSubtotal * appliedCode.value) / 100;
     }
     return 0;
-  }, [cartItems, appliedPromo]);
+  }, [cartItems, appliedCode]);
+
   const total = subtotal - discountAmount;
 
   // Ensure content is only shown after auth state is loaded to prevent hydration errors
@@ -387,18 +413,18 @@ export default function Nav({ dictionary, locale }: NavProps) {
               <div className="flex space-x-2">
                 <input 
                   type="text"
-                  value={promoCodeInput}
-                  onChange={(e) => setPromoCodeInput(e.target.value.toUpperCase())}
+                  value={codeInput}
+                  onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
                   placeholder="Promo code"
                   className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400"
                 />
-                <button onClick={handleApplyPromoCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
+                <button onClick={handleApplyCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
                   {dictionary.cart.apply}
                 </button>
               </div>
-              {promoMessage.text && (
-                <p className={`mt-2 text-xs ${promoMessage.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
-                  {promoMessage.text}
+              {codeMessage.text && (
+                <p className={`mt-2 text-xs ${codeMessage.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                  {codeMessage.text}
                 </p>
               )}
 
@@ -407,9 +433,9 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   <span>{dictionary.cart.subtotal}</span>
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
-                {appliedPromo?.type === 'Fixed Price' && (
+                {appliedCode?.type === 'Fixed Price' && (
                   <div className="flex justify-between text-green-400">
-                    <span>{dictionary.cart.discount} ({appliedPromo.value}%):</span>
+                    <span>{dictionary.cart.discount} ({appliedCode.value}%):</span>
                     <span>-${discountAmount.toFixed(2)}</span>
                   </div>
                 )}
