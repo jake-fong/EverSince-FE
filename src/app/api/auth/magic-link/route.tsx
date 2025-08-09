@@ -28,19 +28,14 @@ export async function POST(req: NextRequest) {
 
     magic.token.validate(didToken);
     
-    // FIX STARTS HERE:
-    // Destructure email directly. Its type will be string | null | undefined based on Magic SDK.
-    // We then handle the null/undefined case.
     const { email } = await magic.users.getMetadataByToken(didToken); 
     
-    if (!email) { // This check handles both null and undefined for 'email'
+    if (!email) {
         throw new Error('Could not retrieve email from Magic token.');
     }
-    // After this 'if' block, TypeScript knows 'email' is definitely a string.
-    // FIX ENDS HERE.
 
     const findUserUrl = new URL('/api/users', STRAPI_URL);
-    findUserUrl.searchParams.set('filters[email][$eqi]', email); // 'email' is now string
+    findUserUrl.searchParams.set('filters[email][$eqi]', email);
 
     const findUserResponse = await fetch(findUserUrl.toString(), {
       headers: { 'Authorization': `Bearer ${STRAPI_API_TOKEN}` },
@@ -51,36 +46,40 @@ export async function POST(req: NextRequest) {
     const users = await findUserResponse.json();
     let user = users[0];
 
+    // This block runs only if the user does not exist yet
     if (!user) {
-      console.log(`magic-link API: User with email ${email} not found. Creating new user.`);
-      const createUserUrl = new URL('/api/auth/local/register', STRAPI_URL);
       
+      const createUserUrl = new URL('/api/users', STRAPI_URL);
       const username = email.split('@')[0] + `_${Date.now()}`;
       
       const createUserResponse = await fetch(createUserUrl.toString(), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${STRAPI_API_TOKEN}`,
+          'Authorization': `Bearer ${STRAPI_API_TOKEN}`, // Use admin token to create user
         },
         body: JSON.stringify({ 
             username, 
-            email, // 'email' is string here
-            password: Math.random().toString(36).slice(-12)
+            email,
+            password: Math.random().toString(36).slice(-12),
+            confirmed: true,
+            provider: 'local',
+            role: 1 
         }),
       });
 
       if (!createUserResponse.ok) {
         const errorData = await createUserResponse.json();
-        console.error("magic-link API: Error creating user in Strapi:", errorData.error);
+        console.error("magic-link API: Error creating user directly in Strapi:", errorData.error);
         throw new Error(errorData.error?.message || 'Failed to create user in Strapi.');
       }
       
-      const newUserResponse = await createUserResponse.json();
-      user = newUserResponse.user;
-      console.log(`magic-link API: Successfully created user with email ${email}`);
+      const newlyCreatedUser = await createUserResponse.json();
+
+      user = newlyCreatedUser;
     }
 
+    // This part runs for both existing and newly created users
     const jwtResponse = await fetch(`${STRAPI_URL}/api/magic-links/authenticate`, {
         method: 'POST',
         headers: { 

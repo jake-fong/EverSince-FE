@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import AuthNav from '../../components/navigation/authNav';
-import AuthFooter from '../../components/footer/authFooter';
-import { type Dictionary } from '../../lib/dictionaries';
-import { type Locale } from '../../lib/locale';
+import AuthNav from '../../../components/navigation/authNav';
+import AuthFooter from '../../../components/footer/authFooter';
+import { type Dictionary } from '../../../lib/dictionaries';
+import { type Locale } from '../../../lib/locale';
 
 interface RegisterViewProps {
   dictionary: Dictionary;
@@ -71,7 +72,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
         return;
       }
 
-      router.push(`/${locale}/register/success`);
+      router.push(`/${locale}/auth/register/success`);
 
     } catch (err: unknown) {
       console.error('Network or unexpected error during registration:', err);
@@ -103,9 +104,16 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
         {/* Centering container for the form */}
         <div className="flex-grow flex items-center justify-center p-4">
           <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
-            <div className="text-center">
-              <h1 className="text-3xl font-bold text-neutral-900">{dictionary.register_page.title}</h1>
-              <p className="mt-2 text-neutral-600">{dictionary.register_page.subtitle}</p>
+            <div className="w-full text-center">
+              <Image
+                src="/logo/logo-dark.png"
+                alt='Logo'
+                height={50}
+                width={50}
+                className='mx-auto'
+              />
+              <h2 className="text-2xl font-normal text-neutral-800">{dictionary.register_page.title}</h2>
+              <p className="text-sm font-medium text-neutral-600">{dictionary.register_page.subtitle}</p>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email */}
@@ -171,7 +179,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
 
             <p className="text-sm text-center text-neutral-600">
               {dictionary.register_page.already_account_prompt}{' '}
-              <Link href={`/${locale}/login`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
+              <Link href={`/${locale}/auth/login`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                 {dictionary.register_page.login_link}
               </Link>
             </p>

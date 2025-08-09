@@ -86,7 +86,7 @@ export default function Impact({ aboutData, dictionary, locale }: ImpactProps) {
             <div className="absolute inset-0 bg-black/30" />
             {/* Centered Title */}
             <div className="relative h-full flex justify-center items-center">
-              <h3 className="text-white text-center">
+              <h3 className="text-xl text-white text-center">
                 {title}
               </h3>
             </div>

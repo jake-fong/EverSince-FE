@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, FormEvent } from 'react';
+import { useState, useRef, useEffect, FormEvent, useCallback } from 'react';
 import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -131,7 +131,7 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
   });
 
   // Conditionally set styles based on the size prop
-  const numberStyles = size === 'large' ? 'text-5xl' : 'text-4xl';
+  const numberStyles = size === 'large' ? 'text-4xl' : 'text-5xl';
   const labelStyles = size === 'large' ? 'text-xs' : 'text-xs';
 
   const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
@@ -141,12 +141,12 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
       <div key={interval} className="flex flex-col items-center mx-2">
         
         {/* 1. Style for the numbers*/}
-        <span className={`${numberStyles} font-medium`}>
+        <span className={`${numberStyles} font-medium mb-1`}>
           {String(value).padStart(2, '0')}
         </span>
         
         {/* 2. Style for the labels (e.g., change text-xs to text-sm for bigger labels) */}
-        <span className={`${labelStyles} uppercase`}>
+        <span className={`${labelStyles} uppercase font-semibold`}>
           {dictionary[key]}
         </span>
 
@@ -167,9 +167,19 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const { addToCart } = useCart();
   const [isFineOpen, setIsFineOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
-  const [emblaRef] = useEmblaCarousel({ loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const priceSectionRef = useRef<HTMLDivElement>(null);
   const winnerSectionRef = useRef<HTMLDivElement>(null);
+
+  // Add callback handlers for carousel navigation
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+  // END MODIFICATION
   
   // This state is now derived after the hooks
   const tabs = [];
@@ -364,16 +374,40 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
             <div className="flex flex-row gap-x-8">
               <div className="w-2/3 mb-8">
                 {images && images.length > 0 && (
-                    <div className="embla shadow-2xl mb-8" ref={emblaRef}>
-                      <div className="embla__container">
-                        {images.map((img) => (
-                          <div key={img.url} className="embla__slide">
-                            <div className="relative aspect-video w-full h-full">
-                              <Image src={img.url} alt={img.alternativeText || experience.title || expDict.experience_image_alt} fill className="object-cover" />
+                    <div className="relative">
+                      <div className="embla shadow-2xl mb-8" ref={emblaRef}>
+                        <div className="embla__container">
+                          {images.map((img) => (
+                            <div key={img.url} className="embla__slide">
+                              <div className="relative aspect-video w-full h-full">
+                                <Image src={img.url} alt={img.alternativeText || experience.title || expDict.experience_image_alt} fill className="object-cover" />
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
+
+                      {/* Previous Button */}
+                      <button 
+                        className="absolute top-1/2 left-2 transform -translate-y-1/2 hover:bg-white/30 text-white p-2 rounded-full cursor-pointer z-10 hover:bg-opacity-75" 
+                        onClick={scrollPrev}
+                        aria-label="Previous slide"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                      </button>
+
+                      {/* Next Button */}
+                      <button 
+                        className="absolute top-1/2 right-2 transform -translate-y-1/2 hover:bg-white/30 text-white p-2 rounded-full cursor-pointer z-10 hover:bg-opacity-75" 
+                        onClick={scrollNext}
+                        aria-label="Next slide"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                      </button>
                     </div>
                 )}
 
@@ -395,9 +429,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                   <div className="bg-neutral-100 shadow-xl mb-8">
                     <div className="flex border-b border-gray-200">
                       {tabs.map((tab) => (
-                        <button key={tab.id} className={`flex-1 py-4 text-sm font-semibold focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-black bg-neutral-200' : 'text-gray-600 hover:text-gray-800'}`} onClick={() => setActiveTabId(tab.id)}>
+                        <h6 key={tab.id} className={`flex-1 py-4 text-sm font-medium text-center focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-neutral-800 bg-neutral-200' : 'text-neutral-800'}`} onClick={() => setActiveTabId(tab.id)}>
                           {tab.title}
-                        </button>
+                        </h6>
                       ))}
                     </div>
                     {currentTabContent && (
@@ -420,10 +454,10 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               </div>
               
               {/* Right Column */}
-              <div className="flex flex-col w-1/3 bg-neutral-100 p-4 shadow-xl">
-                <h1 className="text-gray-900 mb-4 leading-10">{experience.title}</h1>
+              <div className="flex flex-col w-1/3 bg-neutral-100 p-8 shadow-xl">
+                <h1 className="text-4xl text-gray-900 mb-4 leading-9">{experience.title}</h1>
                 {experience.charity?.charityName && 
-                  <h4 className="text-gray-900 mb-8">
+                  <h4 className="text-base font-medium text-gray-800 mb-8">
                     {expDict.supporting_text} <span className="text-[#A09167]">{experience.charity.charityName}</span>
                   </h4>
                 }
@@ -431,14 +465,14 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 {/* Active Sweepstakes Countdown Timer */}
                 {!isUpcoming && !isPast && experience.type === 'Sweepstakes' && sweepstakesPrices?.endDate && (
                   <div className="text-left text-black mb-8">
-                    <h4 className="text-sm font-medium mb-2">{expDict.ends_in}</h4>
+                    <h4 className="text-[15px] font-medium mb-4">{expDict.ends_in}</h4>
                     <CountdownTimer targetDate={sweepstakesPrices.endDate.toString()} dictionary={expDict.countdown} size="small" />
                   </div>
                 )}
 
                 {/* Experience Details */}
                 <div className="text-left text-black mb-8">
-                  <h4 className="text-sm font-medium mb-2">{expDict.details_heading}</h4>
+                  <h5 className="text-[15px] font-medium mb-2">{expDict.details_heading}</h5>
                   <div className="prose text-sm font-medium max-w-none leading-relaxed">
                     { experience.experienceDetails && (
                       <BlocksRenderer content={experience.experienceDetails} />
@@ -448,20 +482,20 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
                 {/* Main Action Button Logic */}
                 {experience.type === 'Fixed Price' ? (
-                  <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>
+                  <button className="flex self-center bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={handleFixedPriceBuyClick}>
                     {expDict.buy_now_button}
                   </button>
                 ) : (
                   // Sweepstakes button logic
                   isPast ? (
                     <div className="flex flex-col justify-center items-center">
-                      <button className="flex bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToWinnerSection}>
+                      <button className="flex bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToWinnerSection}>
                         {expDict.see_winner_button}
                       </button>
                       
                     </div>
                   ) : (
-                    <button className="flex self-center bg-neutral-950 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>
+                    <button className="flex self-center bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 mb-8 cursor-pointer" onClick={scrollToPriceSection}>
                       {expDict.enter_now_button}
                     </button>
                   )
@@ -470,22 +504,23 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 {/* Accordion Section */}
                 <div className="bg-neutral-100 px-3 py-4 border-1 border-neutral-300">
                   <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsFineOpen(!isFineOpen)} aria-expanded={isFineOpen}>
-                    <h6>{expDict.fine_heading}</h6>
-                    <span className="text-neutral-900 cursor-pointer">{isFineOpen ? '▲' : '▼'}</span>
+                    <h6 className="text-sm font-medium">{expDict.fine_heading}</h6>
+                    <span className="text-neutral-950 cursor-pointer">{isFineOpen ? '▲' : '▼'}</span>
                   </button>
                   {isFineOpen && experience.finePrint && (
-                    <div className="prose lg:prose-xl max-w-none text-sm mt-4 leading-relaxed">
+                    <div className="prose lg:prose-xl max-w-none text-sm font-medium mt-4 leading-relaxed">
                       <BlocksRenderer content={experience.finePrint} />
                     </div>
                   )}
                 </div>
+
                 <div className="bg-neutral-100 px-3 py-4 border-l-1 border-r-1 border-b-1 border-neutral-300">
                   <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsTermsOpen(!isTermsOpen)} aria-expanded={isTermsOpen}>
-                    <h6>{expDict.terms_heading}</h6>
-                    <span className="text-neutral-900 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
+                    <h6 className="text-sm font-medium">{expDict.terms_heading}</h6>
+                    <span className="text-neutral-950 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
                   </button>
                   {isTermsOpen && experience.termsAndConditions && (
-                    <div className="prose lg:prose-xl max-w-none text-sm mt-4 leading-relaxed">
+                    <div className="prose lg:prose-xl max-w-none text-sm font-medium mt-4 leading-relaxed">
                       <BlocksRenderer content={experience.termsAndConditions} />
                     </div>
                   )}
@@ -526,22 +561,22 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption1}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription1}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1)}>{expDict.enter_button}</button>
+                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption2}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription2}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2)}>{expDict.enter_button}</button>
+                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption3}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription3}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3)}>{expDict.enter_button}</button>
+                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption4}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription4}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4)}>{expDict.enter_button}</button>
+                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4)}>{expDict.enter_button}</button>
                     </div>
                   </div>
                 )

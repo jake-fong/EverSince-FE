@@ -140,7 +140,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
   const handleLogout = async () => {
     setIsLoggingOut(true);
     await logout();
-    router.push(`/${locale}/login`);
+    router.push(`/${locale}/auth/login`);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -242,8 +242,8 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
               </div>
               {isEditing && (
                 <div className="flex gap-4 pt-6">
-                  <button type="button" onClick={handleSaveProfile} className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.save_button}</button>
-                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-6 text-sm font-medium hover:bg-neutral-300 cursor-pointer">{accDict.cancel_button}</button>
+                  <button type="button" onClick={handleSaveProfile} className="text-white py-3 px-8 text-sm font-medium bg-neutral-950 hover:bg-neutral-800 cursor-pointer">{accDict.save_button}</button>
+                  <button type="button" onClick={handleCancelEdit} className="bg-neutral-200 text-neutral-700 py-3 px-8 text-sm font-medium hover:bg-neutral-300 cursor-pointer">{accDict.cancel_button}</button>
                 </div>
               )}
             </form>
@@ -291,7 +291,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="bg-black text-white py-3 px-8 text-sm font-medium disabled:opacity-50 cursor-pointer"
+              className="bg-neutral-950 hover:bg-neutral-800 text-white py-3 px-8 text-sm font-medium disabled:opacity-50 cursor-pointer"
             >
               {isLoggingOut ? accDict.loggingOut : accDict.logout}
             </button>

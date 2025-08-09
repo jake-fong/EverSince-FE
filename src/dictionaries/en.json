@@ -53,7 +53,7 @@
   "banner_load_error": "Banners could not be loaded.",
   
   "login_page": {
-    "title": "Welcome Back!",
+    "title": "Login to EverSince",
     "subtitle": "Sign in to your account",
     "email_label": "Email address",
     "password_label": "Password",
@@ -81,7 +81,7 @@
 
   "register_page": {
     "title": "Create Your Account",
-    "subtitle": "Join us today!",
+    "subtitle": "Find your dream experience today!",
     "email_label": "Email address",
     "password_label": "Password",
     "confirm_password_label": "Confirm Password",
@@ -99,16 +99,17 @@
     "error_unexpected": "An unexpected error occurred."
   },
 
+  "register_success": {
+    "title": "Registration Successful!",
+    "message_line1": "A confirmation email has been sent to your inbox.",
+    "message_line2": "Please click the link in the email to activate your account.",
+    "message_line3": "If you don't see the email, please check your spam or junk folder."
+  },
+
   "emailConfirmationPage": {
-    "loadingMessage": "Confirming your email...",
     "successTitle": "Email Confirmed!",
-    "successMessage": "Your email has been successfully confirmed! You can now log in.",
-    "errorTitle": "Confirmation Failed",
-    "errorMessageMissingToken": "Confirmation token is missing. Please ensure you clicked the correct link.",
-    "errorMessageFailedConfirmation": "Failed to confirm your email. The link might be invalid or expired.",
-    "errorMessageUnexpected": "An unexpected error occurred during confirmation. Please try again later.",
-    "goToLogin": "Go to Login",
-    "tryRegisteringAgain": "Try Registering Again"
+    "successMessage": "Your account has been successfully activated. You can now log in.",
+    "goToLogin": "Go to Login"
   },
 
   "accountPage": {

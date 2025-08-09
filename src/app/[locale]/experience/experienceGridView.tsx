@@ -139,7 +139,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main className="p-8">
-        <div className="flex justify-start items-center flex-wrap gap-2 mb-4">
+        <div className="flex justify-start items-center flex-wrap gap-2 mb-6">
           {filters.map(filter => (
             <button
               key={filter.key}
@@ -180,11 +180,11 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                     />
                   </div>
                   <div className="p-4 bg-white">
-                    <h5 className="text-neutral-800 line-clamp-2 min-h-9">
+                    <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-9">
                       {experience.title}
-                    </h5>
-                    {luminaryName && <p className="text-[15px] font-medium text-neutral-800 mt-2">{luminaryName}</p>}
-                    {charityName && <p className="text-sm font-medium text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
+                    </h6>
+                    {luminaryName && <p className="text-sm font-medium text-neutral-800 mt-2">{luminaryName}</p>}
+                    {charityName && <p className="text-[13px] font-medium text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
                   </div>
                 </Link>
               );
