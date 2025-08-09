@@ -51,7 +51,7 @@ export default function BannerCarousel({ banners, locale }: { banners: Banner[],
                     <div className="text-3xl font-normal">
                       <BlocksRenderer content={banner.heroHeading} />
                     </div>
-                    <div className="text-lg">
+                    <div className="text-base">
                       <BlocksRenderer content={banner.heroText} />
                     </div>
                   </div>
