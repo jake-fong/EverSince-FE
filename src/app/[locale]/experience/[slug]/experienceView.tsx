@@ -215,14 +215,31 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     winnerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleSweepstakesEnterClick = (price: number, entries: number, desc: string) => {
-    const item: CartItem = { id: `${experience.slug}-sweepstakes-${price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: desc, price: price, type: 'Sweepstakes', entries: entries };
+  const handleSweepstakesEnterClick = (price: number, entries: number) => {
+
+    const initialDescription = `${entries} entries`;
+
+    const item: CartItem = { 
+      id: `${experience.slug}`, 
+      experienceDocumentId: 
+      experience.documentId, 
+      name: `${experience.title}`, 
+      description: initialDescription, 
+      price: price, 
+      type: 'Sweepstakes', 
+      entries: entries };
     addToCart(item);
   };
 
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
-      const item: CartItem = { id: `${experience.slug}-fixed-${fixedPrice.price}`, experienceDocumentId: experience.documentId, name: `${experience.title}`, description: `${fixedPrice.quantity} ${expDict.items_text}`, price: fixedPrice.price, type: 'Fixed Price' };
+      const item: CartItem = { 
+        id: `${experience.slug}`, 
+        experienceDocumentId: experience.documentId, 
+        name: `${experience.title}`, 
+        description: `${fixedPrice.quantity} ${expDict.items_text}`, 
+        price: fixedPrice.price, 
+        type: 'Fixed Price' };
       addToCart(item);
     }
   };
@@ -509,22 +526,22 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption1}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription1}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1, sweepstakesPrices.priceDescription1)}>{expDict.enter_button}</button>
+                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption2}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription2}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2, sweepstakesPrices.priceDescription2)}>{expDict.enter_button}</button>
+                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption3}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription3}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3, sweepstakesPrices.priceDescription3)}>{expDict.enter_button}</button>
+                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3)}>{expDict.enter_button}</button>
                     </div>
                     <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
                       <div className="text-5xl mb-4">${sweepstakesPrices.priceOption4}</div>
                       <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription4}</div>
-                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4, sweepstakesPrices.priceDescription4)}>{expDict.enter_button}</button>
+                      <button className="bg-black text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4)}>{expDict.enter_button}</button>
                     </div>
                   </div>
                 )

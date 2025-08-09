@@ -208,5 +208,25 @@
     "empty_cart_message": "您的購物車是空的。"
   },
 
+  "checkout_success": {
+    "loading_text": "正在載入確認訊息...",
+    "confirming_order_title": "正在確認您的訂單...",
+    "loading_auth_text": "正在載入認證資料...",
+    "login_required_text": "請確保您已登入。",
+    "loading_user_text": "正在載入用戶資料...",
+    "order_failed_title": "訂單確認失敗",
+    "try_again_button": "請再試一次",
+    "contact_support_text": "如果問題仍然存在，請聯繫客服。",
+    "session_expired_error": "您的連線已逾時或您尚未登入。請重新登入。",
+    "payment_successful_title": "付款成功！",
+    "thank_you_message": "感謝您的訂購。您的購買已被確認。",
+    "order_summary_title": "訂單摘要",
+    "total_paid_label": "支付總額：",
+    "order_details_unavailable": "無法獲取訂單詳情。購物車可能已被清空。",
+    "discover_more_button": "探索更多體驗",
+    "payment_confirmation_failed_error": "付款確認失敗。",
+    "unexpected_error": "發生了未預期的錯誤。"
+  },
+
   "loading": "正在加載..."
 }

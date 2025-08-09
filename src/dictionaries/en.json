@@ -207,6 +207,26 @@
     "total_label": "Total",
     "empty_cart_message": "Your cart is empty."
   },
+
+  "checkout_success": {
+    "loading_text": "Loading Confirmation...",
+    "confirming_order_title": "Confirming your order...",
+    "loading_auth_text": "Loading authentication data...",
+    "login_required_text": "Please ensure you are logged in.",
+    "loading_user_text": "Loading user data...",
+    "order_failed_title": "Order Confirmation Failed",
+    "try_again_button": "Please try again",
+    "contact_support_text": "If the problem persists, please contact support.",
+    "session_expired_error": "Your session has expired or you are not logged in. Please log in again.",
+    "payment_successful_title": "Payment Successful!",
+    "thank_you_message": "Thank you for your order. Your purchase has been confirmed.",
+    "order_summary_title": "Order Summary",
+    "total_paid_label": "Total Paid:",
+    "order_details_unavailable": "Order details are not available. The cart might have been cleared.",
+    "discover_more_button": "Discover More Experiences",
+    "payment_confirmation_failed_error": "Payment confirmation failed.",
+    "unexpected_error": "An unexpected error occurred."
+  },
   
   "loading": "Loading..."
 }

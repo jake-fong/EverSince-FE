@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useMemo, Suspense, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useMemo, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Experience } from '@/app/core/types';
@@ -67,6 +67,8 @@ interface ExperienceGridViewProps {
 type FilterType = 'all' | 'current' | 'upcoming' | 'past' | 'sweepstakes' | 'fixed-price';
 
 function GridViewContent({ experiences, dictionary, locale }: ExperienceGridViewProps) {
+  // Use Next.js hooks for routing and search parameters
+  const router = useRouter();
   const searchParams = useSearchParams();
   const filterQuery = searchParams.get('filter');
 
@@ -78,12 +80,8 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
     return 'all';
   };
 
-  const [activeFilter, setActiveFilter] = useState<FilterType>(() => getValidFilter(filterQuery));
-  
-  // This useEffect hook listens for changes in the URL and updates the filter state
-  useEffect(() => {
-    setActiveFilter(getValidFilter(filterQuery));
-  }, [filterQuery]);
+  // Derive activeFilter directly from the URL, removing local state management
+  const activeFilter = getValidFilter(filterQuery);
 
   const expGridDict = dictionary.experience_grid;
 
@@ -145,7 +143,12 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
           {filters.map(filter => (
             <button
               key={filter.key}
-              onClick={() => setActiveFilter(filter.key)}
+              onClick={() => {
+                // Update the URL's search parameter to trigger a re-render
+                const newSearchParams = new URLSearchParams(searchParams.toString());
+                newSearchParams.set('filter', filter.key);
+                router.push(`?${newSearchParams.toString()}`);
+              }}
               className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer ${
                 activeFilter === filter.key
                   ? 'bg-neutral-900 text-white'

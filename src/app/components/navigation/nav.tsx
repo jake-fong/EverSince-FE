@@ -54,6 +54,11 @@ export default function Nav({ dictionary, locale }: NavProps) {
     if (isLeftSidebarOpen) setIsLeftSidebarOpen(false);
   };
 
+  const handleFilterClick = (filter: string) => {
+  router.push(`/${locale}/experience?filter=${filter}`);
+  setIsLeftSidebarOpen(false);
+};
+
   const handleLogoutClick = () => {
     logout(); // Call the context's logout function
     router.push(`/${locale}`);
@@ -281,7 +286,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
         <div className="flex flex-col h-full p-4">
           <div className="flex justify-between items-center mb-4">
             <LanguageSwitcher locale={locale} />
-            <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white hover:text-[#A09167] cursor-pointer">
+            <button onClick={toggleLeftSidebar} aria-label="Close sidebar" className="text-white hover:text-[#A09167] cursor-pointer" >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -297,30 +302,20 @@ export default function Nav({ dictionary, locale }: NavProps) {
 
           <ul className="text-center my-4 space-y-4">
             <li>
-              <Link href={`/${locale}/experience?filter=all`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
+              <button onClick={() => handleFilterClick('all')} className="text-sm hover:text-[#A09167] w-full text-center cursor-pointer">
                 {dictionary.navigation.experiences}
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href={`/${locale}/experience?filter=sweepstakes`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
+              <button onClick={() => handleFilterClick('sweepstakes')} className="text-sm hover:text-[#A09167] w-full text-center cursor-pointer">
                 {dictionary.navigation.sweepstakes}
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href={`/${locale}/experience?filter=fixed-price`} className="text-sm hover:text-[#A09167]" onClick={toggleLeftSidebar}>
+              <button onClick={() => handleFilterClick('fixed-price')} className="text-sm hover:text-[#A09167] w-full text-center cursor-pointer">
                 {dictionary.navigation.fixed_price}
-              </Link>
+              </button>
             </li>
-            {/* <li> */}
-              {/* <Link href={`/${locale}/categories`} className="text-sm hover:text-[#DAA520]" onClick={toggleLeftSidebar}> */}
-                {/* {dictionary.categories} */}
-              {/* </Link> */}
-            {/* </li> */}
-            {/* <li> */}
-              {/* <Link href={`/${locale}/locations`} className="text-sm hover:text-[#DAA520]" onClick={toggleLeftSidebar}> */}
-                {/* {dictionary.locations} */}
-              {/* </Link> */}
-            {/* </li> */}
           </ul>
         </div>
       </div>
@@ -362,7 +357,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                       <div className="flex flex-col w-4/5">
                         <span className='line-clamp-2 leading-4 mb-1'>{item.name}</span>
                         <span className="text-xs text-neutral-400">
-                          {item.type === 'Sweepstakes' ? `${item.entries} entries` : item.description}
+                          {item.description}
                         </span>
                       </div>
                       <div className="flex w-1/5">
