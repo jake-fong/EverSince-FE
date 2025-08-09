@@ -13,7 +13,11 @@ export function middleware(request: NextRequest) {
   if (pathnameHasLocale) {
     if (pathname.startsWith(`/${defaultLocale}/`) || pathname === `/${defaultLocale}`) {
       const newPath = pathname.replace(`/${defaultLocale}`, '');
-      return NextResponse.redirect(new URL(newPath === '' ? '/' : newPath, request.url));
+      // Explicitly get the search parameters from the request URL
+      const searchParams = request.nextUrl.search;
+      // Manually construct the full new URL with the preserved search parameters
+      const redirectPath = `${newPath === '' ? '/' : newPath}${searchParams}`;
+      return NextResponse.redirect(new URL(redirectPath, request.url));
     }
     return;
   }
