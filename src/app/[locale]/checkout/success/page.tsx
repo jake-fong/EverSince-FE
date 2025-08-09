@@ -3,11 +3,10 @@ import { getDictionary } from '../../../lib/dictionaries';
 import { Locale } from '../../../lib/locale';
 import OrderConfirmationClient from './successView';
 
-export default async function OrderConfirmationPage({
-  params: { locale }, // Directly type the destructured `locale` parameter
-}: {
-  params: { locale: Locale };
-}) {
+export default async function OrderConfirmationPage({ params }: { params: Promise<{ locale: Locale }> }) {
+
+  const { locale } = await params; // Extract locale from params
+
   const dictionary = await getDictionary(locale);
 
   return (
