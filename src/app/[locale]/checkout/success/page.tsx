@@ -3,14 +3,11 @@ import { getDictionary } from '../../../lib/dictionaries';
 import { Locale } from '../../../lib/locale';
 import OrderConfirmationClient from './successView';
 
-interface OrderConfirmationPageProps {
-  params: { locale: Locale };
-}
-
 export default async function OrderConfirmationPage({
-  params,
-}: OrderConfirmationPageProps) {
-  const { locale } = params; // Destructure locale from params
+  params: { locale }, // Directly type the destructured `locale` parameter
+}: {
+  params: { locale: Locale };
+}) {
   const dictionary = await getDictionary(locale);
 
   return (
