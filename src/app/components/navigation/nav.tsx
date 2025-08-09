@@ -357,7 +357,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                       <div className="flex flex-col w-4/5">
                         <span className='line-clamp-2 leading-4 mb-1'>{item.name}</span>
                         <span className="text-xs text-neutral-400">
-                          {item.type === 'Sweepstakes' ? `${item.entries} entries` : item.description}
+                          {item.description}
                         </span>
                       </div>
                       <div className="flex w-1/5">
