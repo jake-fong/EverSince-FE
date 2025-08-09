@@ -62,16 +62,16 @@ export default function HomeCurrentGrid({ experiences, locale, dictionary }: Hom
               />
             </div>
             <div className="p-4 bg-white">
-              <h5 className="text-neutral-800 line-clamp-2 min-h-9">
+              <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-9">
                 {experience.title}
-              </h5>
+              </h6>
               {luminaryName && (
-                <p className="text-[15px] font-medium text-neutral-800 mt-2">
+                <p className="text-sm font-medium text-neutral-800 mt-2">
                   {luminaryName}
                 </p>
               )}
               {charityName && (
-                <p className="text-sm font-medium text-neutral-600">
+                <p className="text-[13px] font-medium text-neutral-600">
                   {dictionary.supporting_text} {charityName}
                 </p>
               )}

@@ -66,16 +66,16 @@ export default function HomeUpcomingGrid({ experiences, locale, dictionary }: Ho
               />
             </div>
             <div className="p-4 bg-white">
-              <h5 className="font-medium text-sm text-neutral-800 leading-tight line-clamp-2 min-h-9">
+              <h6 className="text-neutral-800 text-[15px] font-medium line-clamp-2 min-h-9">
                 {experience.title}
-              </h5>
+              </h6>
               {luminaryName && (
-                <p className="text-[15px] font-medium text-neutral-800 mt-2">
+                <p className="text-sm font-medium text-neutral-800 mt-2">
                   {luminaryName}
                 </p>
               )}
               {charityName && (
-                <p className="text-sm font-medium text-neutral-600">
+                <p className="text-[13px] font-medium text-neutral-600">
                   {dictionary.supporting_text} {charityName}
                 </p>
               )}
