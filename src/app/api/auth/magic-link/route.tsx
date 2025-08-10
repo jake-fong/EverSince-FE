@@ -1,5 +1,3 @@
-// [path to your magic link api]/route.tsx
-
 import { NextRequest, NextResponse } from 'next/server';
 import { Magic } from '@magic-sdk/admin';
 import 'server-only';
@@ -7,6 +5,8 @@ import 'server-only';
 const MAGIC_SECRET_KEY = process.env.MAGIC_SECRET_KEY;
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+const KLAVIYO_LIST_ID = process.env.NEXT_PUBLIC_KLAVIYO_LIST_ID
+const KLAVIYO_API_KEY = process.env.NEXT_PUBLIC_KLAVIYO_PRIVATE_KEY
 
 if (!MAGIC_SECRET_KEY) {
   throw new Error('MAGIC_SECRET_KEY is not set in environment variables.');
@@ -28,6 +28,17 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    let locale = 'en';
+    try {
+      const body = await req.json();
+      if (body.locale) {
+        locale = body.locale;
+      }
+    } catch (error: unknown) {
+      console.warn("Could not parse request body for locale, using default.");
+      return NextResponse.json(error instanceof Error ? error.message : 'Failed to parse request body.', { status: 400 });
+    }
+
     const didToken = req.headers.get('authorization')?.substring(7);
     if (!didToken) {
       return NextResponse.json({ message: 'Authorization header is missing' }, { status: 401 });
@@ -55,7 +66,6 @@ export async function POST(req: NextRequest) {
 
     // This block runs only if the user does not exist yet
     if (!user) {
-      console.log(`magic-link API: User with email ${email} not found. Creating new user directly.`);
       
       const createUserUrl = new URL('/api/users', STRAPI_URL);
       const username = email.split('@')[0] + `_${Date.now()}`;
@@ -85,7 +95,6 @@ export async function POST(req: NextRequest) {
       const newlyCreatedUser = await createUserResponse.json();
 
       try {
-        console.log(`Creating referral code for user ID: ${newlyCreatedUser.id}`);
         const referralCode = generateReferralCode();
         const referralCodeUrl = new URL('/api/referral-codes', STRAPI_URL);
 
@@ -110,13 +119,140 @@ export async function POST(req: NextRequest) {
           throw new Error('Failed to create referral code in Strapi.');
         }
 
-        console.log(`Successfully created referral code for user ID: ${newlyCreatedUser.id}`);
       } catch (referralError) {
         console.error(`Failed to create referral code for user ID: ${newlyCreatedUser.id}`, referralError);
       }
 
+      // Subscribe new user to Klaviyo
+      if (KLAVIYO_API_KEY && KLAVIYO_LIST_ID) {
+        try {
+          const klaviyoApiRevision = '2024-07-15'; 
+          let profileId;
+
+          // Step 1: Create or get the profile
+          const profileUrl = `https://a.klaviyo.com/api/profiles/`;
+
+          const profileResponse = await fetch(profileUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: {
+                type: 'profile',
+                attributes: {
+                  email: email,
+                  locale: locale,
+                }
+              }
+            }),
+          });
+
+          if (!profileResponse.ok) {
+            const errorBody = await profileResponse.json();
+            // Check specifically for the duplicate profile error
+            if (profileResponse.status === 409 && errorBody.errors?.[0]?.code === 'duplicate_profile') {
+              profileId = errorBody.errors[0].meta.duplicate_profile_id;
+              console.warn(`Klaviyo profile for ${email} already exists. Using existing ID: ${profileId}`);
+            } else {
+              console.error("Klaviyo Profile Creation API Error:", JSON.stringify(errorBody, null, 2));
+              throw new Error('Failed to create user profile in Klaviyo.');
+            }
+          } else {
+            const profileData = await profileResponse.json();
+            profileId = profileData.data.id;
+          }
+
+          // Step 2: Add the created profile to the list
+          const klaviyoUrl = `https://a.klaviyo.com/api/lists/${KLAVIYO_LIST_ID}/relationships/profiles`;
+
+          const klaviyoResponse = await fetch(klaviyoUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: [
+                {
+                  type: 'profile',
+                  id: profileId,
+                },
+              ],
+            }),
+          });
+
+          if (!klaviyoResponse.ok) {
+            const errorBody = await klaviyoResponse.json();
+            console.error("Klaviyo API Error:", JSON.stringify(errorBody, null, 2));
+            throw new Error('Failed to subscribe user to Klaviyo.');
+          }
+
+          // Step 3: Set subscribed status
+          const statusUrl = `https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/`;
+
+          const statusResponse = await fetch(statusUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: {
+                type: "profile-subscription-bulk-create-job",
+                attributes: {
+                  profiles: {
+                    data: [
+                      {
+                        type: "profile",
+                        id: profileId,
+                        attributes: {
+                          email: email,
+                          subscriptions: {
+                            email: {
+                              marketing: {
+                                consent: "SUBSCRIBED"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                relationships: {
+                  list: {
+                    data: {
+                      type: "list",
+                      id: KLAVIYO_LIST_ID
+                    }
+                  }
+                }
+              }
+            }),
+          });
+
+          if (!statusResponse.ok) {
+            const errorBody = await statusResponse.json();
+            console.error("Klaviyo API Error:", JSON.stringify(errorBody, null, 2));
+            throw new Error('Failed to set user status to subscribed');
+          }
+
+        } catch (klaviyoError) {
+          console.error("Error during Klaviyo subscription:", klaviyoError);
+        }
+      } else {
+        console.warn("Klaviyo API Key or List ID not set. Skipping subscription.");
+      }
+
       user = newlyCreatedUser;
-      console.log(`magic-link API: Successfully created and confirmed user with email ${email}`);
     }
 
     // This part runs for both existing and newly created users

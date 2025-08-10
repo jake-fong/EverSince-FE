@@ -60,6 +60,7 @@ export default function LoginView({
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${didToken}`,
                 },
+                body: JSON.stringify({ locale }),
             });
 
             if (!res.ok) {

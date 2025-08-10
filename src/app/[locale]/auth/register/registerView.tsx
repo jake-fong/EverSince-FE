@@ -62,7 +62,7 @@ export default function RegisterView({ dictionary, locale }: RegisterViewProps) 
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, locale }),
       });
 
       const data = await response.json();
