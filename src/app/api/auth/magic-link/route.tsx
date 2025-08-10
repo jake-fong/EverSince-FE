@@ -145,9 +145,7 @@ export async function POST(req: NextRequest) {
                 type: 'profile',
                 attributes: {
                   email: email,
-                  properties: {
-                    locale: locale
-                  }
+                  locale: locale,
                 }
               }
             }),

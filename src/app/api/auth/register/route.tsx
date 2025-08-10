@@ -112,9 +112,7 @@ export async function POST(request: Request) {
                 type: 'profile',
                 attributes: {
                   email: email,
-                  properties: {
-                    locale: locale,
-                  },
+                  locale: locale,
                 },
               },
             }),
