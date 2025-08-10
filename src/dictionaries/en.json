@@ -163,7 +163,7 @@
     "coming_soon_text": "A new and exciting experience is on its way. Be the first to know when it launches!",
     "first_name_placeholder": "First Name",
     "last_name_placeholder": "Last Name",
-    "email_placeholder": "Enter your email address",
+    "email_placeholder": "Email Address",
     "notify_me_button": "Notify Me",
     "experience_image_alt": "Experience image",
     "video_unsupported_text": "Your browser does not support the video tag.",
@@ -176,6 +176,8 @@
     "fine_heading": "Fine Print",
     "terms_heading": "Terms and Conditions",
     "enter_button": "Enter",
+    "free_entry": "Free Entry",
+    "submit_button": "Submit",
     "price_not_available": "Price not available",
     "countdown": {
       "days": "Days",
