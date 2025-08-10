@@ -56,7 +56,6 @@ interface ExperienceViewProps {
       fixed_price: string;
       categories: string;
       locations: string;
-      about: string;
       account: string;
       login: string;
       logout: string;
