@@ -39,6 +39,7 @@ interface ExperienceViewProps {
       fine_heading: string
       terms_heading: string;
       enter_button: string;
+      free_entry: string;
       price_not_available: string;
       countdown: {
         days: string;
@@ -55,6 +56,7 @@ interface ExperienceViewProps {
       fixed_price: string;
       categories: string;
       locations: string;
+      about: string;
       account: string;
       login: string;
       logout: string;
@@ -171,7 +173,14 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const priceSectionRef = useRef<HTMLDivElement>(null);
   const winnerSectionRef = useRef<HTMLDivElement>(null);
 
-  // Add callback handlers for carousel navigation
+  // State for popup
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [formMessage, setFormMessage] = useState({ text: '', type: '' });
+  
+  // Handlers for carousel navigation
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
   }, [emblaApi]);
@@ -179,9 +188,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const scrollNext = useCallback(() => {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
-  // END MODIFICATION
   
-  // This state is now derived after the hooks
+  // Tab states
   const tabs = [];
   if (experienceData.experienceDescription) {
     tabs.push({ id: 'experience-desc', title: dictionary.experiencePage?.description_tab, content: experienceData.experienceDescription });
@@ -225,6 +233,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     winnerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // Handler for sweepstakes enter button
   const handleSweepstakesEnterClick = (price: number, entries: number) => {
 
     const initialDescription = `${entries} entries`;
@@ -241,6 +250,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     addToCart(item);
   };
 
+  // Handler for fixed price buy button
   const handleFixedPriceBuyClick = () => {
     if (fixedPrice) {
       const item: CartItem = { 
@@ -254,6 +264,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     }
   };
   
+  // Sweepstakes dates props
   const startDate = sweepstakesPrices?.startDate;
   const endDate = sweepstakesPrices?.endDate;
   const today = new Date();
@@ -262,11 +273,93 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const isUpcoming = experience.type === 'Sweepstakes' && (!startDate || new Date(startDate) > today);
   const isPast = experience.type === 'Sweepstakes' && endDate && new Date(endDate) < today;
 
+  // Handler for landing page notification
   const handleNotifySubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const email = new FormData(event.currentTarget).get('email');
     console.log('Email submitted for notification:', email);
     alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
+  };
+
+  // Handler for free entry submission
+  const handleFreeEntrySubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_API_URL;
+    if (!strapiUrl) {
+      setFormMessage({ text: 'Strapi URL is not defined.', type: 'error' });
+      return;
+    }
+
+    // Client-side email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        setFormMessage({ text: 'Please enter a valid email address.', type: 'error' });
+        return;
+    }
+
+    try {
+        // 1: Check for existing entry
+        const existingEntriesResponse = await fetch(`${strapiUrl}/api/free-entries?filters[email][$eqi]=${email}&filters[slug][$eq]=${experienceData.slug}`);
+        const existingEntriesData = await existingEntriesResponse.json();
+
+        if (existingEntriesData.data && existingEntriesData.data.length > 0) {
+            setFormMessage({ text: 'This email has already been used for this experience.', type: 'error' });
+            return;
+        }
+
+        // 2: If no existing entry, create a new one
+        const response = await fetch(`${strapiUrl}/api/free-entries`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                data: {
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    experience: experienceData.title,
+                    slug: experienceData.slug,
+                    language: locale,
+                },
+            }),
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error?.message || 'Failed to submit free entry.');
+        }
+
+        // Handle successful submission
+        console.log('Free Entry Form Submitted Successfully!');
+        setFormMessage({ text: 'Your free entry has been submitted!', type: 'success' });
+        setTimeout(() => {
+          setIsPopupOpen(false); 
+          setFirstName('');
+          setLastName('');
+          setEmail('');
+          setFormMessage({ text: '', type: '' });
+        }, 2000);
+
+    } catch (error: unknown) {
+        console.error('Submission error:', error);
+
+        let errorMessage = 'An unexpected error occurred.';
+        if (error instanceof Error) {
+            errorMessage = error.message;
+        }
+
+        setFormMessage({ text: errorMessage, type: 'error' });
+    }
+  };
+
+  const closePopup = () => {
+    setIsPopupOpen(false);
+    setFormMessage({ text: '', type: '' });
+    setFirstName('');
+    setLastName('');
+    setEmail('');
   };
 
   // Define the number of columns for different screen sizes
@@ -557,27 +650,32 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 </div>
               ) : (
                 sweepstakesPrices && (
-                  <div className="grid grid-cols-4 bg-neutral-100 shadow-xl p-8 gap-4" ref={priceSectionRef}>
-                    <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
-                      <div className="text-5xl mb-4">${sweepstakesPrices.priceOption1}</div>
-                      <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription1}</div>
-                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1)}>{expDict.enter_button}</button>
+                  <div className="flex flex-col justify-center bg-neutral-100 shadow-xl px-8 pt-8" ref={priceSectionRef}>
+                    <div className="grid grid-cols-4 gap-4">
+                      <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
+                        <div className="text-5xl mb-4">${sweepstakesPrices.priceOption1}</div>
+                        <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription1}</div>
+                        <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption1, sweepstakesPrices.priceEntry1)}>{expDict.enter_button}</button>
+                      </div>
+                      <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
+                        <div className="text-5xl mb-4">${sweepstakesPrices.priceOption2}</div>
+                        <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription2}</div>
+                        <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2)}>{expDict.enter_button}</button>
+                      </div>
+                      <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
+                        <div className="text-5xl mb-4">${sweepstakesPrices.priceOption3}</div>
+                        <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription3}</div>
+                        <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3)}>{expDict.enter_button}</button>
+                      </div>
+                      <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
+                        <div className="text-5xl mb-4">${sweepstakesPrices.priceOption4}</div>
+                        <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription4}</div>
+                        <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4)}>{expDict.enter_button}</button>
+                      </div>
                     </div>
-                    <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
-                      <div className="text-5xl mb-4">${sweepstakesPrices.priceOption2}</div>
-                      <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription2}</div>
-                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption2, sweepstakesPrices.priceEntry2)}>{expDict.enter_button}</button>
-                    </div>
-                    <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
-                      <div className="text-5xl mb-4">${sweepstakesPrices.priceOption3}</div>
-                      <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription3}</div>
-                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption3, sweepstakesPrices.priceEntry3)}>{expDict.enter_button}</button>
-                    </div>
-                    <div className="flex flex-col justify-center items-center border-1 aspect-[4/3]">
-                      <div className="text-5xl mb-4">${sweepstakesPrices.priceOption4}</div>
-                      <div className="text-sm font-medium text-center px-8 mb-4">{sweepstakesPrices.priceDescription4}</div>
-                      <button className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm px-12 py-3 cursor-pointer" onClick={() => handleSweepstakesEnterClick(sweepstakesPrices.priceOption4, sweepstakesPrices.priceEntry4)}>{expDict.enter_button}</button>
-                    </div>
+                    <button onClick={() => setIsPopupOpen(true)} className="text-sm font-medium text-neutral-800 hover:text-neutral-600 hover:underline my-6 cursor-pointer">
+                      {expDict.free_entry}
+                    </button>
                   </div>
                 )
               )
@@ -593,6 +691,93 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 </div>
             )}
           </article>
+
+          {/* Popup Modek for free entry form */}
+          {isPopupOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={closePopup}>
+              <div className="bg-white p-8 rounded-lg shadow-xl relative w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+                
+                {/* Close Button */}
+                <button onClick={closePopup} className="absolute top-4 right-4 text-neutral-950 hover:text-neutral-800 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+
+                <h3 className="text-lg font-normal text-neutral-800 mb-4">
+                  {dictionary.experiencePage.free_entry}
+                </h3>
+                
+                <form onSubmit={handleFreeEntrySubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="firstName" className="block text-sm font-semibold text-neutral-800">
+                      {dictionary.experiencePage.first_name_placeholder}
+                    </label>
+                    <input 
+                      type="text" 
+                      id="firstName" 
+                      className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none"
+                      value={firstName}
+                      onChange={(e) => {
+                        const formatted = e.target.value
+                          .split(" ")
+                          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                          .join(" ");
+                        setFirstName(formatted);
+                      }}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className="block text-sm font-semibold text-neutral-800">
+                      {dictionary.experiencePage.last_name_placeholder}
+                    </label>
+                    <input 
+                      type="text" 
+                      id="lastName" 
+                      className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                      value={lastName}
+                      onChange={(e) => {
+                        const formatted = e.target.value
+                          .split(" ")
+                          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                          .join(" ");
+                        setLastName(formatted);
+                      }}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-semibold text-neutral-800">
+                      {dictionary.experiencePage.email_placeholder}
+                    </label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </div>
+                  {/* Display a message to the user */}
+                  {formMessage.text && (
+                    <p className={`mb-4 text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
+                      {formMessage.text}
+                    </p>
+                  )}
+                  <div>
+                    <button 
+                      type="submit" 
+                      className="w-full flex justify-center py-2 px-4 text-sm font-medium text-white bg-neutral-950 hover:bg-neutral-800 focus:outline-none cursor-pointer"
+                    >
+                      {dictionary.experiencePage.enter_button}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
         </main>
       )}
 
