@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 
 const STRAPI_API_URL = process.env.NEXT_PUBLIC_API_URL;
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+const KLAVIYO_LIST_ID = process.env.NEXT_PUBLIC_KLAVIYO_LIST_ID
+const KLAVIYO_API_KEY = process.env.NEXT_PUBLIC_KLAVIYO_PRIVATE_KEY
 
 // Helper function to generate a random alphanumeric code
 function generateReferralCode(length: number = 6): string {
@@ -18,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { email, password } = await request.json();
+    const { email, password, locale} = await request.json();
 
     if (!email || !password) {
       return NextResponse.json(
@@ -62,7 +64,6 @@ export async function POST(request: Request) {
     const newlyCreatedUser = strapiData.user;
     if (newlyCreatedUser) {
       try {
-        console.log(`Creating referral code for user ID: ${newlyCreatedUser.id}`);
         const referralCode = generateReferralCode();
         const referralCodeUrl = new URL('/api/referral-codes', STRAPI_API_URL);
 
@@ -84,12 +85,139 @@ export async function POST(request: Request) {
         if (!referralResponse.ok) {
           const errorBody = await referralResponse.json();
           console.error("Strapi Error creating referral code:", JSON.stringify(errorBody, null, 2));
-          // We don't throw an error here to avoid blocking the user registration
-        } else {
-          console.log(`Successfully created referral code for user ID: ${newlyCreatedUser.id}`);
         }
-      } catch (referralError) {
-        console.error(`Failed to create referral code for user ID: ${newlyCreatedUser.id}`, referralError);
+        } catch (referralError) {
+          console.error(`Failed to create referral code for user ID: ${newlyCreatedUser.id}`, referralError);
+        }
+
+      // Subscribe new user to Klaviyo mailing list
+      if (KLAVIYO_API_KEY && KLAVIYO_LIST_ID) {
+        try {
+          const klaviyoApiRevision = '2024-07-15';
+          let profileId;
+
+          // 1: Attempt to create the profile. If it exists, get the existing ID.
+          const profileUrl = `https://a.klaviyo.com/api/profiles/`;
+
+          const profileResponse = await fetch(profileUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: {
+                type: 'profile',
+                attributes: {
+                  email: email,
+                  properties: {
+                    locale: locale,
+                  },
+                },
+              },
+            }),
+          });
+
+          if (!profileResponse.ok) {
+            const errorBody = await profileResponse.json();
+            if (profileResponse.status === 409 && errorBody.errors?.[0]?.code === 'duplicate_profile') {
+              profileId = errorBody.errors[0].meta.duplicate_profile_id;
+              console.warn(`Klaviyo profile for ${email} already exists. Using existing ID: ${profileId}`);
+            } else {
+              console.error("Klaviyo Profile Creation API Error:", JSON.stringify(errorBody, null, 2));
+              throw new Error('Failed to create user profile in Klaviyo.');
+            }
+          } else {
+            const profileData = await profileResponse.json();
+            profileId = profileData.data.id;
+          }
+
+          // 2: Add the profile to the list
+          const klaviyoUrl = `https://a.klaviyo.com/api/lists/${KLAVIYO_LIST_ID}/relationships/profiles/`;
+
+          const klaviyoResponse = await fetch(klaviyoUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: [
+                {
+                  type: 'profile',
+                  id: profileId,
+                },
+              ],
+            }),
+          });
+
+          if (!klaviyoResponse.ok) {
+            const errorBody = await klaviyoResponse.json();
+            console.error("Klaviyo API Error:", JSON.stringify(errorBody, null, 2));
+            throw new Error('Failed to subscribe user to Klaviyo.');
+          }
+
+          // Step 3: Set subscribed status
+          const statusUrl = `https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/`;
+
+          const statusResponse = await fetch(statusUrl, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+              'accept': 'application/json',
+              'content-type': 'application/json',
+              'revision': klaviyoApiRevision,
+            },
+            body: JSON.stringify({
+              data: {
+                type: "profile-subscription-bulk-create-job",
+                attributes: {
+                  profiles: {
+                    data: [
+                      {
+                        type: "profile",
+                        id: profileId,
+                        attributes: {
+                          email: email,
+                          subscriptions: {
+                            email: {
+                              marketing: {
+                                consent: "SUBSCRIBED"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                relationships: {
+                  list: {
+                    data: {
+                      type: "list",
+                      id: KLAVIYO_LIST_ID
+                    }
+                  }
+                }
+              }
+            }),
+          });
+
+          if (!statusResponse.ok) {
+            const errorBody = await statusResponse.json();
+            console.error("Klaviyo API Error:", JSON.stringify(errorBody, null, 2));
+            throw new Error('Failed to set user status to subscribed');
+          }
+
+        } catch (klaviyoError) {
+          console.error("Error during Klaviyo subscription:", klaviyoError);
+        }
+      } else {
+        console.warn("Klaviyo API Key or List ID not set. Skipping subscription.");
       }
     }
 
