@@ -451,7 +451,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
               <Link 
                 href={`/${locale}/checkout`}
                 onClick={toggleRightSidebar}
-                className="block w-full text-center mt-4 px-3 py-2 text-sm text-white bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
+                className="block w-full text-center mt-4 py-3 text-sm text-white bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
                 {dictionary.cart.checkout}
               </Link>
             </div>
