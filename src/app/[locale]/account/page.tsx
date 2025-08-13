@@ -135,8 +135,6 @@ export default async function AccountPage({ params }: PageProps) {
     getUserData(jwt), // Fetch user data using the token
   ]);
 
-  console.log('Fetched User Data:', userData);
-
   // If no user data is returned (not logged in), redirect to the login page
   if (!userData) {
     redirect(`/${locale}/auth/login`);
