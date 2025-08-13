@@ -41,7 +41,9 @@ interface UserData {
   updatedAt: string;
   firstName?: string;
   lastName?: string;
-  affiliateCode?: string;
+  referral_code?: {
+    code: string;
+  };
 }
 
 interface AccountProps {
@@ -57,7 +59,7 @@ interface AccountProps {
       firstName: string;
       lastName: string;
       email: string;
-      affiliateCode: string;
+      referralCode: string;
       noOrdersYet: string;
       changePassword: string;
       manageAddresses: string;
@@ -233,10 +235,10 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
                   <label className="block text-sm font-medium text-neutral-700">{accDict.email}</label>
                   <input type="email" name="email" value={isEditing ? formData.email : userData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
-                {userData.affiliateCode && (
-                  <div className="col-span-2">
-                    <label className="block text-sm font-medium text-neutral-700">{accDict.affiliateCode}</label>
-                    <input type="text" value={userData.affiliateCode} disabled className="mt-1 w-full p-3 border border-neutral-300 bg-neutral-100"/>
+                {userData.referral_code && (
+                  <div className="col-span-1">
+                    <label className="block text-sm font-medium text-neutral-700">{accDict.referralCode}</label>
+                    <input type="text" value={userData.referral_code?.code} disabled className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                   </div>
                 )}
               </div>
