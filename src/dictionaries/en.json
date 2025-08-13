@@ -121,7 +121,7 @@
     "firstName": "First Name",
     "lastName": "Last Name",
     "email": "Email",
-    "affiliateCode": "Affiliate Code",
+    "referralCode": "My Referral Code",
     "noOrdersYet": "You have not made any purchases yet.",
     "changePassword": "Change Password",
     "manageAddresses": "Manage Addresses",

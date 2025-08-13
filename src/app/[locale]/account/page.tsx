@@ -49,7 +49,9 @@ interface UserData {
   updatedAt: string;
   firstName?: string;
   lastName?: string;
-  affiliateCode?: string;
+  referral_code?: {
+    code: string;
+  };
 }
 
 interface PageProps {
@@ -64,7 +66,7 @@ async function getUserData(token: string | undefined): Promise<UserData | null> 
     return null; // If there's no token, the user is not logged in
   }
 
-  const apiUrl = `${strapiUrl}/api/users/me`;
+  const apiUrl = `${strapiUrl}/api/users/me?populate=*`;
 
   try {
     const response = await fetch(apiUrl, {
@@ -132,6 +134,8 @@ export default async function AccountPage({ params }: PageProps) {
     getDictionary(locale),
     getUserData(jwt), // Fetch user data using the token
   ]);
+
+  console.log('Fetched User Data:', userData);
 
   // If no user data is returned (not logged in), redirect to the login page
   if (!userData) {

@@ -121,7 +121,7 @@
     "firstName": "名字",
     "lastName": "姓氏",
     "email": "電子郵件",
-    "affiliateCode": "推薦代碼",
+    "referralCode": "推薦代碼",
     "noOrdersYet": "您尚未有任何購買記錄。",
     "changePassword": "更改密碼",
     "manageAddresses": "管理地址",
