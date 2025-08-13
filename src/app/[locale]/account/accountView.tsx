@@ -120,7 +120,7 @@ type ActiveTab = 'profile' | 'password' | 'purchases';
 export default function AccountView({ dictionary, userData, orders, locale }: AccountProps) {
   const router = useRouter();
   const { logout, setUser, isAuthLoaded } = useAuth();
-  const [activeTab, setActiveTab] = useState<ActiveTab>('purchases');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('profile');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
