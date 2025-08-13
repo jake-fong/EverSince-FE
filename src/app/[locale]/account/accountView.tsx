@@ -177,12 +177,12 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
                   {orders.map((order) => (
                     <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
                       <div className="flex justify-between items-center">
-                        <h5 className="text-sm text-neutral-800 line-clamp-1">
+                        <h5 className="text-sm text-neutral-800 font-medium line-clamp-1">
                           {order.experiences?.[0]?.name || 'Order Details'}
                         </h5>
-                        <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
+                        <h5 className="text-sm text-neutral-800 font-medium">${order.amount}</h5>
                       </div>
-                      <div className="text-sm text-neutral-600 mt-2">
+                      <div className="text-sm text-neutral-600 font-semibold mt-2">
                         <p>Order ID: {order.orderId}</p>
                         <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
                       </div>
