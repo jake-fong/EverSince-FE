@@ -203,7 +203,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
               <input type="password" placeholder={accDict.current_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.new_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.confirm_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
-              <button type="submit" className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167]">{accDict.update_password_button}</button>
+              <button type="submit" className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.update_password_button}</button>
             </form>
           </div>
         );
