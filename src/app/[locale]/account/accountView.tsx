@@ -120,7 +120,7 @@ type ActiveTab = 'profile' | 'password' | 'purchases';
 export default function AccountView({ dictionary, userData, orders, locale }: AccountProps) {
   const router = useRouter();
   const { logout, setUser, isAuthLoaded } = useAuth();
-  const [activeTab, setActiveTab] = useState<ActiveTab>('purchases');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('profile');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
@@ -177,12 +177,12 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
                   {orders.map((order) => (
                     <div key={order.id} className="p-4 border border-neutral-200 shadow-sm">
                       <div className="flex justify-between items-center">
-                        <h5 className="text-neutral-800 line-clamp-1">
+                        <h5 className="text-sm text-neutral-800 font-medium line-clamp-1">
                           {order.experiences?.[0]?.name || 'Order Details'}
                         </h5>
-                        <p className="font-medium text-sm text-neutral-800">${order.amount}</p>
+                        <h5 className="text-sm text-neutral-800 font-medium">${order.amount}</h5>
                       </div>
-                      <div className="text-sm text-neutral-600 mt-2">
+                      <div className="text-sm text-neutral-600 font-semibold mt-2">
                         <p>Order ID: {order.orderId}</p>
                         <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
                       </div>
@@ -203,7 +203,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
               <input type="password" placeholder={accDict.current_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.new_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
               <input type="password" placeholder={accDict.confirm_password_placeholder} className="w-full p-3 text-sm border border-neutral-300"/>
-              <button type="submit" className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167]">{accDict.update_password_button}</button>
+              <button type="submit" className="text-white py-3 px-6 text-sm font-medium bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">{accDict.update_password_button}</button>
             </form>
           </div>
         );
