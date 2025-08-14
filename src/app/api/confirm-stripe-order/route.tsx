@@ -81,13 +81,13 @@ export async function POST(req: NextRequest) {
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
     const experiencesToSave = cartItems.map((item: CartItem) => ({
-      id: item.id,
       name: item.name,
-      description: item.description,
-      experienceDocumentId: item.experienceDocumentId,
+      slug: item.id,
       type: item.type,
       price: item.price,
       entries: item.type === 'Sweepstakes' ? item.entries : undefined,
+      description: item.description,
+      experienceDocumentId: item.experienceDocumentId,
     }));
 
     const dataToSave = {
