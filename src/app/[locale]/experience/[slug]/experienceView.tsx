@@ -324,6 +324,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 slug: experienceData.slug,
                 language: locale,
                 source: "Form",
+                freeEntries: 1
               },
             }),
         });

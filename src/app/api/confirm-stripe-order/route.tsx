@@ -137,6 +137,14 @@ export async function POST(req: NextRequest) {
             if (referralOwnerEmail) {
               // 3. Find the first sweepstakes item in the cart to associate the free entry with.
               const sweepstakesItem = cartItems.find((item: CartItem) => item.type === 'Sweepstakes');
+
+              // Calculate bonus entries
+              let bonusEntries = 0;
+              if (sweepstakesItem && sweepstakesItem.entries && appliedPromo.value > 0) {
+                const totalEntriesReceived = sweepstakesItem.entries; 
+                const originalEntries = totalEntriesReceived / (1 + appliedPromo.value / 100);
+                bonusEntries = Math.round(originalEntries * (appliedPromo.value / 100));
+              }
               
               // 4. Create the free entry record in Strapi for the referral code owner.
               const freeEntryResponse = await fetch(`${strapiUrl}/api/free-entries`, {
@@ -152,6 +160,7 @@ export async function POST(req: NextRequest) {
                         experience: sweepstakesItem?.name || 'N/A',
                         slug: sweepstakesItem?.id || 'N/A',
                         source: "Referral Code",
+                        freeEntries: bonusEntries
                     },
                 }),
               });
