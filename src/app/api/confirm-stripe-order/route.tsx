@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import jwt, { JwtPayload } from 'jsonwebtoken';
-import { CartItem } from '@/app/core/types';
+import { CartItem} from '@/app/core/types';
+import { sendOrderConfirmation } from '@/app/utils/sendOrderConfirmationEmail';
+
 
 // The token only reliably contains the user ID.
 interface DecodedToken extends JwtPayload {
@@ -97,8 +99,9 @@ export async function POST(req: NextRequest) {
       users_permissions_user: decoded.id,
       paymentMethod: 'Stripe',
       amount: totalAmount,
-      experiences: JSON.stringify(experiencesToSave),
+      experiences: experiencesToSave,
     };
+
     
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
@@ -115,6 +118,9 @@ export async function POST(req: NextRequest) {
       const errorMessage = responseData.error?.message || "Failed to create order in Strapi.";
       return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
+
+    // Send the email confirmation
+    await sendOrderConfirmation(strapiUser.email, dataToSave);
 
     return NextResponse.json({ success: true, order: responseData.data });
 

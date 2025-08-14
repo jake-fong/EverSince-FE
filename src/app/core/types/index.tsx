@@ -24,12 +24,21 @@ export interface CartItem {
   type: 'Fixed Price' | 'Sweepstakes';
   entries?: number;
 }
-
 export interface AppliedPromo {
   code: string;
   type: 'Fixed Price' | 'Sweepstakes';
   value: number;
   applicableItemIds: string[];
+}
+
+export interface OrderDetails {
+  transactionId: string;
+  customerName: string;
+  customerEmail: string;
+  users_permissions_user: number;
+  paymentMethod: string;
+  amount: number;
+  experiences: CartItem[];
 }
 
 export interface Experience {
