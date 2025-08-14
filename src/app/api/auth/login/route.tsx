@@ -53,15 +53,7 @@ export async function POST(req: NextRequest) {
         user: strapiData.user,
     });
 
-    // Set the jwtToken as an HttpOnly cookie
-    // Path: '/' makes it available to all API routes.
-    // HttpOnly: true prevents client-side JS access (security best practice).
-    // Secure: true only if you are on HTTPS (set to false for local HTTP dev).
-    // SameSite: 'Lax' is a good default for security vs. usability.
     response.headers.set('Set-Cookie', `jwtToken=${jwtToken}; Path=/; HttpOnly; Max-Age=${60 * 60 * 24 * 30}; SameSite=Lax; ${process.env.NODE_ENV === 'production' ? 'Secure' : ''}`);
-    
-    console.log('auth/login API: Successfully set jwtToken cookie. Response:', response.headers.get('Set-Cookie'));
-    // --- END CRITICAL FIX ---
 
     return response;
 
