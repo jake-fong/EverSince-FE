@@ -293,7 +293,6 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     // Client-side email validation
     const formData = new FormData(e.currentTarget);
     const emailValue = String(formData.get("email") || "").trim();
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(emailValue)) {
       setFormMessage({ text: 'Please enter a valid email address.', type: 'error' });

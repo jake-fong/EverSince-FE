@@ -7,13 +7,13 @@ interface DecodedToken extends JwtPayload {
   id: number;
 }
 
-const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
-const paypalBaseUrl = "https://api-m.sandbox.paypal.com";
+const PAYPAL_BASE_URL = process.env.PAYPAL_API_BASE_URL;
 
 async function generateAccessToken() {
   const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`).toString("base64");
-  const response = await fetch(`${paypalBaseUrl}/v1/oauth2/token`, {
+  const response = await fetch(`${PAYPAL_BASE_URL}/v1/oauth2/token`, {
     method: "POST", body: "grant_type=client_credentials", headers: { Authorization: `Basic ${auth}` },
   });
   if (!response.ok) throw new Error("Failed to generate PayPal access token");
@@ -23,7 +23,7 @@ async function generateAccessToken() {
 
 async function captureOrder(orderID: string) {
   const accessToken = await generateAccessToken();
-  const response = await fetch(`${paypalBaseUrl}/v2/checkout/orders/${orderID}/capture`, {
+  const response = await fetch(`${PAYPAL_BASE_URL}/v2/checkout/orders/${orderID}/capture`, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
   });
   if (!response.ok) {
@@ -121,8 +121,6 @@ export async function POST(req: NextRequest) {
       amount: totalAmount,
       experiences: JSON.stringify(experiencesToSave),
     };
-
-    console.log("PayPal - Final Data to Save:", dataToSave);
 
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',

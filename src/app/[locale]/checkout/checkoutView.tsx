@@ -21,7 +21,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 	const router = useRouter();
 	
 	const [ total, setTotal ] = useState(0);
-	const { cartItems, clearCart } = useCart();
+	const { cartItems } = useCart();
 	const { user, isLoggedIn, isAuthLoaded, jwt } = useAuth();
 	const [ paymentStatus, setPaymentStatus ] = useState<'idle' | 'success' | 'error' | 'loading'>('idle');
 	const [ paymentMessage, setPaymentMessage ] = useState('');
@@ -112,7 +112,8 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 
       setPaymentStatus('success');
       setPaymentMessage(dictionary?.checkout_page?.payment_success_message || 'Your payment was processed successfully!');
-      clearCart();
+
+      router.push(`/${locale}/checkout/success`);
 
     } catch (error: unknown) {
       console.error('CheckoutPage: Payment failed:', error);
@@ -225,7 +226,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
                 <PayPalScriptProvider options={{
                   clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || '',
                   currency: 'USD',
-                  intent: 'capture'
+                  intent: 'capture', 'data-sdk-integration-source': 'integrationbuilder_sc', 'data-merchant-id': 'your-merchant-id'
                 }}>
                   <PayPalButtons
                     createOrder={createOrder}
