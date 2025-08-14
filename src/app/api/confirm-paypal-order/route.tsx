@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
 		};
 
 
-		const response = await fetch(`${strapiUrl}/api/orders`, {
+		const response = await fetch(`${strapiUrl}/api/orders?populate=*`, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',

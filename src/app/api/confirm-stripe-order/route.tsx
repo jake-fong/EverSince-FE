@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
     };
 
     
-    const response = await fetch(`${strapiUrl}/api/orders`, {
+    const response = await fetch(`${strapiUrl}/api/orders?populate=*`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -166,11 +166,11 @@ export async function POST(req: NextRequest) {
               });
               
               if (!freeEntryResponse.ok) {
-                  const errorBody = await freeEntryResponse.json();
-                  console.error('Failed to create free entry for referral owner:', JSON.stringify(errorBody, null, 2));
+                const errorBody = await freeEntryResponse.json();
+                console.error('Failed to create free entry for referral owner:', JSON.stringify(errorBody, null, 2));
               }
             } else {
-                 console.error('Could not find email for referral code owner.');
+              console.error('Could not find email for referral code owner.');
             }
         }
       } catch (e) {
