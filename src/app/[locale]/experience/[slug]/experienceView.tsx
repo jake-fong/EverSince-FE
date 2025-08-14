@@ -291,10 +291,12 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     }
 
     // Client-side email validation
+    const formData = new FormData(e.currentTarget);
+    const emailValue = String(formData.get("email") || "").trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-        setFormMessage({ text: 'Please enter a valid email address.', type: 'error' });
-        return;
+    if (!emailRegex.test(emailValue)) {
+      setFormMessage({ text: 'Please enter a valid email address.', type: 'error' });
+      return;
     }
 
     try {
@@ -321,6 +323,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     experience: experienceData.title,
                     slug: experienceData.slug,
                     language: locale,
+                    source: "Form",
                 },
             }),
         });
@@ -752,6 +755,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     </label>
                     <input 
                       type="email" 
+                      name="email"
                       id="email" 
                       className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
                       value={email}

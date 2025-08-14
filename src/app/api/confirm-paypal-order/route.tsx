@@ -1,19 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { CartItem } from '@/app/core/types';
+import { sendOrderConfirmation } from '@/app/utils/sendOrderConfirmationEmail';
 
 // The token only reliably contains the user ID.
 interface DecodedToken extends JwtPayload {
   id: number;
 }
 
-const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
-const paypalBaseUrl = "https://api-m.sandbox.paypal.com";
+const PAYPAL_BASE_URL = process.env.PAYPAL_API_BASE_URL;
 
 async function generateAccessToken() {
   const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`).toString("base64");
-  const response = await fetch(`${paypalBaseUrl}/v1/oauth2/token`, {
+  const response = await fetch(`${PAYPAL_BASE_URL}/v1/oauth2/token`, {
     method: "POST", body: "grant_type=client_credentials", headers: { Authorization: `Basic ${auth}` },
   });
   if (!response.ok) throw new Error("Failed to generate PayPal access token");
@@ -23,7 +24,7 @@ async function generateAccessToken() {
 
 async function captureOrder(orderID: string) {
   const accessToken = await generateAccessToken();
-  const response = await fetch(`${paypalBaseUrl}/v2/checkout/orders/${orderID}/capture`, {
+  const response = await fetch(`${PAYPAL_BASE_URL}/v2/checkout/orders/${orderID}/capture`, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
   });
   if (!response.ok) {
@@ -103,13 +104,13 @@ export async function POST(req: NextRequest) {
     const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
     
     const experiencesToSave = cartItems.map((item: CartItem) => ({
-      id: item.id,
       name: item.name,
-      description: item.description,
-      experienceDocumentId: item.experienceDocumentId,
+      slug: item.id,
       type: item.type,
       price: item.price,
       entries: item.type === 'Sweepstakes' ? item.entries : undefined,
+      description: item.description,
+      experienceDocumentId: item.experienceDocumentId,
     }));
     
     const dataToSave = {
@@ -119,10 +120,9 @@ export async function POST(req: NextRequest) {
       users_permissions_user: decoded.id,
       paymentMethod: 'PayPal',
       amount: totalAmount,
-      experiences: JSON.stringify(experiencesToSave),
+      experiences: experiencesToSave,
     };
 
-    console.log("PayPal - Final Data to Save:", dataToSave);
 
     const response = await fetch(`${strapiUrl}/api/orders`, {
       method: 'POST',
@@ -139,6 +139,9 @@ export async function POST(req: NextRequest) {
       const errorMessage = responseData.error?.message || "Failed to create order in Strapi.";
       return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
+
+    // Send the email confirmation
+        await sendOrderConfirmation(strapiUser.email, dataToSave);
 
     return NextResponse.json({ success: true, order: responseData.data });
 

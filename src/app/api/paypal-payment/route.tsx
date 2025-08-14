@@ -1,17 +1,18 @@
 import { NextResponse } from 'next/server';
-import { headers } from 'next/headers';
-
 interface PaymentData {
   name: string;
   email: string;
   amount: string;
   orderID: string;
 }
-const PAYPAL_API_URL = process.env.PAYPAL_API_URL || 'https://api-m.sandbox.paypal.com';
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
+const PAYPAL_BASE_URL = process.env.PAYPAL_API_BASE_URL;
+
 async function getPayPalAccessToken() {
   try {
-    const auth = Buffer.from(`${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`).toString('base64');
-    const response = await fetch('https://api-m.sandbox.paypal.com/v1/oauth2/token', {
+    const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`).toString('base64');
+    const response = await fetch(`${PAYPAL_BASE_URL}/v1/oauth2/token`, {
       method: 'POST',
       headers: {
         'Authorization': `Basic ${auth}`,
@@ -30,7 +31,7 @@ async function capturePayPalOrder(orderID: string, accessToken: string) {
   try {
     console.log(`Capturing order ${orderID} with token ${accessToken.substring(0, 10)}...`);
     
-    const response = await fetch(`${PAYPAL_API_URL}/v2/checkout/orders/${orderID}/capture`, {
+    const response = await fetch(`${PAYPAL_BASE_URL}/v2/checkout/orders/${orderID}/capture`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${accessToken}`,
