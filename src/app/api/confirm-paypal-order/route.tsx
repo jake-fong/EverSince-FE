@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
     }
     const strapiUser = await userResponse.json();
 
-    const { orderID, cartItems } = await req.json();
+    const { orderID, cartItems, appliedPromo } = await req.json();
 
     if (!orderID || !cartItems) {
       return NextResponse.json({ message: 'Missing orderID or cartItems' }, { status: 400 });
@@ -140,8 +140,46 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
 
+    // Free entry logic for referral codes
+    if (appliedPromo?.type === 'Referral') {
+      try {
+        const populateQuery = 'populate=users_permissions_user';
+        const referralCodeResponse = await fetch(`${strapiUrl}/api/referral-codes?filters[code][$eq]=${appliedPromo.code}&${populateQuery}`, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${strapiToken}` },
+        });
+
+        if (referralCodeResponse.ok) {
+            const referralCodeData = await referralCodeResponse.json();
+            const referralOwnerEmail = referralCodeData.data[0]?.users_permissions_user?.email;
+
+            if (referralOwnerEmail) {
+                const sweepstakesItem = cartItems.find((item: CartItem) => item.type === 'Sweepstakes');
+                
+                await fetch(`${strapiUrl}/api/free-entries`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${strapiToken}`,
+                    },
+                    body: JSON.stringify({
+                        data: {
+                            email: referralOwnerEmail,
+                            experience: sweepstakesItem?.name || 'N/A',
+                            slug: sweepstakesItem?.id || 'N/A',
+                            source: "Referral Code",
+                        },
+                    }),
+                });
+            }
+        }
+      } catch (e) {
+        console.error('Error processing referral bonus for PayPal order:', e);
+      }
+    }
+
     // Send the email confirmation
-        await sendOrderConfirmation(strapiUser.email, dataToSave);
+    await sendOrderConfirmation(strapiUser.email, responseData.data);
 
     return NextResponse.json({ success: true, order: responseData.data });
 

@@ -21,7 +21,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
 	const router = useRouter();
 	
 	const [ total, setTotal ] = useState(0);
-	const { cartItems } = useCart();
+	const { cartItems, appliedPromo } = useCart();
 	const { user, isLoggedIn, isAuthLoaded, jwt } = useAuth();
 	const [ paymentStatus, setPaymentStatus ] = useState<'idle' | 'success' | 'error' | 'loading'>('idle');
 	const [ paymentMessage, setPaymentMessage ] = useState('');
@@ -102,6 +102,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
           orderID: data.orderID,
           cartItems: cartItems,
           user: user,
+          appliedPromo: appliedPromo,
         }),
       });
 
@@ -207,7 +208,13 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
                       amount: Math.round(total * 100),
                       currency: "usd",
                     }}>
-                      <StripeElement totalAmount={total} user={user} jwt={jwt} />
+                      <StripeElement 
+                        totalAmount={total} 
+                        user={user} 
+                        jwt={jwt} 
+                        cartItems={cartItems} 
+                        appliedPromo={appliedPromo} 
+                      />
                   </Elements>
                 ) : (
                   <p className="text-neutral-500">{dictionary.checkout_page.loading_payment_options_message}</p>

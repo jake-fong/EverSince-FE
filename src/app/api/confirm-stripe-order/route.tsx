@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     }
     const strapiUser = await userResponse.json();
     
-    const { paymentIntentId, cartItems } = await req.json();
+    const { paymentIntentId, cartItems, appliedPromo } = await req.json();
 
     if (!paymentIntentId || !cartItems) {
       return NextResponse.json({ message: 'Missing paymentIntentId or cartItems' }, { status: 400 });
@@ -119,8 +119,58 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: errorMessage }, { status: response.status });
     }
 
+    // If a referral code was used, create a free entry for the code's owner.
+    if (appliedPromo?.type === 'Referral') {
+      try {
+        // 1. Fetch the referral code and populate the related user data (the owner).
+        const referralCodeResponse = await fetch(`${strapiUrl}/api/referral-codes?filters[code][$eq]=${appliedPromo.code}&populate[users_permissions_user]=true`, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${strapiToken}` },
+        });
+
+        if (referralCodeResponse.ok) {
+            const referralCodeData = await referralCodeResponse.json();
+            
+            // 2. Extract the owner's email from the populated data.
+            const referralOwnerEmail = referralCodeData.data[0].users_permissions_user.email;
+
+            if (referralOwnerEmail) {
+              // 3. Find the first sweepstakes item in the cart to associate the free entry with.
+              const sweepstakesItem = cartItems.find((item: CartItem) => item.type === 'Sweepstakes');
+              
+              // 4. Create the free entry record in Strapi for the referral code owner.
+              const freeEntryResponse = await fetch(`${strapiUrl}/api/free-entries`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${strapiToken}`,
+                },
+                // 5. Construct the payload to match your 'Free Entry' schema.
+                body: JSON.stringify({
+                    data: {
+                        email: referralOwnerEmail,
+                        experience: sweepstakesItem?.name || 'N/A',
+                        slug: sweepstakesItem?.id || 'N/A',
+                        source: "Referral Code",
+                    },
+                }),
+              });
+              
+              if (!freeEntryResponse.ok) {
+                  const errorBody = await freeEntryResponse.json();
+                  console.error('Failed to create free entry for referral owner:', JSON.stringify(errorBody, null, 2));
+              }
+            } else {
+                 console.error('Could not find email for referral code owner.');
+            }
+        }
+      } catch (e) {
+        console.error('Error processing referral bonus:', e);
+      }
+    }
+
     // Send the email confirmation
-    await sendOrderConfirmation(strapiUser.email, dataToSave);
+    await sendOrderConfirmation(strapiUser.email, responseData.data);
 
     return NextResponse.json({ success: true, order: responseData.data });
 
