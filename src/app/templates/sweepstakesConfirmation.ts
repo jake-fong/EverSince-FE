@@ -17,7 +17,7 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
       <body>
         <div class="container">
           <h1>Thank you for your order, ${orderDetails.customerName}!</h1>
-          <p>Your order with ID <strong>${orderDetails.transactionId}</strong> has been successfully placed.</p>
+          <p>Your order with ID <strong>${orderDetails.orderId}</strong> has been successfully placed.</p>
 
           <h2>Order Summary</h2>
           <ul>
