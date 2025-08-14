@@ -316,15 +316,16 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                data: {
-                    firstName: firstName,
-                    lastName: lastName,
-                    email: email,
-                    experience: experienceData.title,
-                    slug: experienceData.slug,
-                    language: locale,
-                    source: "Form",
-                },
+              data: {
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                experience: experienceData.title,
+                slug: experienceData.slug,
+                language: locale,
+                source: "Form",
+                freeEntries: 1
+              },
             }),
         });
 

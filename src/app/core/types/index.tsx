@@ -32,6 +32,7 @@ export interface AppliedPromo {
 }
 
 export interface OrderDetails {
+  orderId: string;
   transactionId: string;
   customerName: string;
   customerEmail: string;

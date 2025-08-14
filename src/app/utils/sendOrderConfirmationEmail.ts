@@ -20,7 +20,7 @@ export async function sendOrderConfirmation(toEmail: string, orderDetails: Order
       ? sweepstakesConfirmation(orderDetails)
       : fixedPriceConfirmation(orderDetails);
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: `EverSince Inc. <${fromAddress}>`,
       to: [toEmail],
       subject: 'Your Order Confirmation',
@@ -31,8 +31,7 @@ export async function sendOrderConfirmation(toEmail: string, orderDetails: Order
       console.error('Error sending order confirmation email:', error);
       throw new Error(`Resend error: ${error.message}`);
     }
-    
-    console.log('Order confirmation email sent successfully:', data);
+  
   } catch (error) {
     console.error(`Failed to send email to ${toEmail}:`, error);
   }

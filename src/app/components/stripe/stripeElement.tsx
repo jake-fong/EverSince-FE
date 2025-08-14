@@ -7,15 +7,17 @@ import {
     PaymentElement,
 } from "@stripe/react-stripe-js";
 
-import { User } from '../../core/types';
+import { User, AppliedPromo, CartItem } from '../../core/types';
 
 interface StripeElementProps {
     totalAmount: number;
-    jwt: string | null; // JWT is handled by HttpOnly cookie, but this prop indicates auth status
+    jwt: string | null;
     user: User | null;
+		cartItems: CartItem[];
+		appliedPromo: AppliedPromo | null;
 }
 
-const StripeElement = ({ totalAmount, jwt, user }: StripeElementProps) => {
+const StripeElement = ({ totalAmount, jwt, user, cartItems, appliedPromo }: StripeElementProps) => {
     const stripe = useStripe();
     const elements = useElements();
     const [errorMessage, setErrorMessage] = useState<string>();
@@ -51,13 +53,23 @@ const StripeElement = ({ totalAmount, jwt, user }: StripeElementProps) => {
         } else if (totalAmount > 0 && !user) {
             setErrorMessage("User data missing. Please log in to proceed.");
         }
-    }, [totalAmount, user]); // Depend on user, not jwt here
+    }, [totalAmount, user, jwt]); // Depend on user, not jwt here
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
             setLoading(true);
             if (!stripe || !elements || !clientSecret) return;
+
+						try {
+							localStorage.setItem('pendingOrderCart', JSON.stringify(cartItems));
+							localStorage.setItem('pendingOrderPromo', JSON.stringify(appliedPromo));
+            } catch (storageError) {
+							console.error("Failed to save order to localStorage", storageError);
+							setErrorMessage("Could not prepare your order. Please try again.");
+							setLoading(false);
+							return;
+						}
 
             const { error: submitError } = await elements.submit();
             if (submitError) {
@@ -75,7 +87,12 @@ const StripeElement = ({ totalAmount, jwt, user }: StripeElementProps) => {
             });
 
             if (error) {
-                setErrorMessage(error.message);
+              // This part will only be reached if there is an immediate error.
+							// If successful, the user is redirected and this code is not run.
+							setErrorMessage(error.message);
+							// Clear local storage if payment fails immediately
+							localStorage.removeItem('pendingOrderCart');
+							localStorage.removeItem('pendingOrderPromo');
             }
             
             setLoading(false);

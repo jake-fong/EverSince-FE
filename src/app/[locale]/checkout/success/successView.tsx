@@ -54,7 +54,14 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
       }
 
       setHasProcessed(true);
-      const itemsToConfirm = [...cartItems];
+
+      // Retrieve cart and promo from localStorage
+      const itemsToConfirm = JSON.parse(localStorage.getItem('pendingOrderCart') || '[]');
+      const appliedPromo = JSON.parse(localStorage.getItem('pendingOrderPromo') || 'null');
+
+      // Clear the stored data after retrieving it
+      localStorage.removeItem('pendingOrderCart');
+      localStorage.removeItem('pendingOrderPromo');
 
       try {
         const response = await fetch('/api/confirm-stripe-order', {
@@ -66,6 +73,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
             paymentIntentId,
             cartItems: itemsToConfirm,
             user,
+            appliedPromo
           }),
         });
 
@@ -75,6 +83,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
         }
 
         setConfirmedItems(itemsToConfirm);
+        
         clearCart();
         setStatus('success');
       } catch (err: unknown) {
