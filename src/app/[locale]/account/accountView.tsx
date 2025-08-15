@@ -222,24 +222,24 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
             <form>
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700">{accDict.firstName}</label>
+                  <label className="block text-sm font-medium text-neutral-800">{accDict.firstName}</label>
                   <input type="text" name="firstName" value={isEditing ? formData.firstName : userData.firstName || ''} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700">{accDict.lastName}</label>
+                  <label className="block text-sm font-medium text-neutral-800">{accDict.lastName}</label>
                   <input type="text" name="lastName" value={isEditing ? formData.lastName : userData.lastName || ''} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700">{accDict.username}</label>
+                  <label className="block text-sm font-medium text-neutral-800">{accDict.username}</label>
                   <input type="text" name="username" value={isEditing ? formData.username : userData.username} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700">{accDict.email}</label>
+                  <label className="block text-sm font-medium text-neutral-800">{accDict.email}</label>
                   <input type="email" name="email" value={isEditing ? formData.email : userData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                 </div>
                 {userData.referral_code && (
                   <div className="col-span-1">
-                    <label className="block text-sm font-medium text-neutral-700">{accDict.referralCode}</label>
+                    <label className="block text-sm font-medium text-neutral-800">{accDict.referralCode}</label>
                     <input type="text" value={userData.referral_code?.code} disabled className="mt-1 w-full p-3 text-sm border border-neutral-300 disabled:bg-neutral-100"/>
                   </div>
                 )}
