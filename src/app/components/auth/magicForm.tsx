@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Magic } from 'magic-sdk'; // Directly import Magic here for creation
+import { Magic } from 'magic-sdk';
 import { Locale } from '../../lib/locale';
-import { useAuth } from '../../../context/authContext'; // Used to suppress TS warning
+import { useAuth } from '../../../context/authContext';
 
 interface MagicSDKError extends Error {
   code?: number;
@@ -55,8 +55,8 @@ export default function MagicLinkAuthForm({
   onLoginAttempt,
   onSuccess, // Renamed to clarify its role
   onError,
-  inputTextColorClass = 'text-gray-800',
-  labelTextColorClass = 'text-gray-700',
+  inputTextColorClass = 'text-neutral-800',
+  labelTextColorClass = 'text-neutral-700',
 }: MagicLinkAuthFormProps) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -69,7 +69,6 @@ export default function MagicLinkAuthForm({
     onLoginAttempt?.();
     setLoading(true);
     onError(''); // Clear previous errors
-    console.log("MagicLinkAuthForm: handleMagicLogin triggered for email:", email);
 
     if (!email) {
       onError(dictionary.error_email_required_magic || 'Email is required.');
@@ -85,14 +84,11 @@ export default function MagicLinkAuthForm({
     }
 
     try {
-      console.log("MagicLinkAuthForm Debug: Calling magic.auth.loginWithMagicLink...");
       // This call will either:
       // 1. Redirect the browser to Magic's hosted page (most common for new sessions/cold start).
       //    In this case, the promise resolves to null/undefined or the redirect happens before it resolves in *this* context.
       // 2. Return a didToken immediately (if user is already authenticated with Magic on this device).
-      const didToken = await magic.auth.loginWithMagicLink({ email }); //
-      
-      console.log("MagicLinkAuthForm Debug: magic.auth.loginWithMagicLink returned:", didToken ? "a DID Token" : "null (redirect to Magic page)");
+      const didToken = await magic.auth.loginWithMagicLink({ email });
 
       if (didToken) {
         // Scenario 2: Magic returned a token immediately (e.g., existing session)
@@ -120,7 +116,6 @@ export default function MagicLinkAuthForm({
       }
     } finally {
       setLoading(false);
-      console.log("MagicLinkAuthForm Debug: handleMagicLogin function completed.");
     }
   };
 
@@ -139,8 +134,8 @@ export default function MagicLinkAuthForm({
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setIsInputFocused(false)}
           className={`
-            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-gray-400
-            placeholder-gray-300 focus:outline-none
+            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-neutral-400
+            placeholder-neutral-300 focus:outline-none
             ${inputTextColorClass}
           `}
           suppressHydrationWarning

@@ -96,6 +96,11 @@ export async function POST(request: Request) {
           const klaviyoApiRevision = '2024-07-15';
           let profileId;
 
+          let formattedLocale = locale;
+          if (locale === 'en') {
+            formattedLocale = 'en-US';
+          }
+
           // 1: Attempt to create the profile. If it exists, get the existing ID.
           const profileUrl = `https://a.klaviyo.com/api/profiles/`;
 
@@ -112,7 +117,7 @@ export async function POST(request: Request) {
                 type: 'profile',
                 attributes: {
                   email: email,
-                  locale: locale,
+                  locale: formattedLocale,
                 },
               },
             }),
@@ -174,6 +179,7 @@ export async function POST(request: Request) {
               data: {
                 type: "profile-subscription-bulk-create-job",
                 attributes: {
+                  historical_import: false,
                   profiles: {
                     data: [
                       {

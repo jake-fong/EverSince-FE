@@ -79,7 +79,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
         const isMagicUserLoggedIn = await magic.user.isLoggedIn();
         if (isMagicUserLoggedIn) {
             await magic.user.logout();
-            console.log("AuthContext: Successfully logged out from Magic session.");
         }
       }
     } catch (error) {

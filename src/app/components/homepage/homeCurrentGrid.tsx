@@ -15,7 +15,7 @@ interface HomeCurrentGridProps {
 export default function HomeCurrentGrid({ experiences, locale, dictionary }: HomeCurrentGridProps) {
   if (!experiences || experiences.length === 0) {
     return (
-      <div className="text-center text-gray-500 py-10">
+      <div className="text-center text-neutral-500 py-10">
         {dictionary.no_current_experiences}
       </div>
     );

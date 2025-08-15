@@ -90,10 +90,10 @@ export async function POST(req: NextRequest) {
 		}
 		const strapiUser = await userResponse.json();
 
-		const { orderID, cartItems, appliedPromo } = await req.json();
+		const { orderID, cartItems, appliedPromo, locale } = await req.json();
 
-		if (!orderID || !cartItems) {
-			return NextResponse.json({ message: 'Missing orderID or cartItems' }, { status: 400 });
+		if ( !orderID || !cartItems || !locale ) {
+			return NextResponse.json({ message: 'Missing orderID, cartItems or locale' }, { status: 400 });
 		}
 		
 		const captureData = await captureOrder(orderID);
@@ -180,7 +180,8 @@ export async function POST(req: NextRequest) {
 											experience: sweepstakesItem?.name || 'N/A',
 											slug: sweepstakesItem?.id || 'N/A',
 											source: "Referral Code",
-											freeEntries: bonusEntries
+											freeEntries: bonusEntries,
+											language: locale
 										},
 									}),
 								});
@@ -194,7 +195,7 @@ export async function POST(req: NextRequest) {
 		}
 
 		// Send the email confirmation
-		await sendOrderConfirmation(strapiUser.email, responseData.data);
+		await sendOrderConfirmation(strapiUser.email, responseData.data, locale);
 
 		return NextResponse.json({ success: true, order: responseData.data });
 

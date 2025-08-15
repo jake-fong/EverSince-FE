@@ -31,21 +31,19 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
   const [ shouldRedirect, setShouldRedirect ] = useState(false);
 
   useEffect(() => {
-      if (isAuthLoaded && !isLoggedIn) {
-          console.log("CheckoutView: User not logged in. Setting up delayed redirect.");
-          const timer = setTimeout(() => {
-              setShouldRedirect(true);
-          }, 3000); // 3000 milliseconds = 3 seconds delay
+    if (isAuthLoaded && !isLoggedIn) {
+      const timer = setTimeout(() => {
+          setShouldRedirect(true);
+      }, 3000); // 3000 milliseconds = 3 seconds delay
 
-          return () => clearTimeout(timer);
-      }
+      return () => clearTimeout(timer);
+    }
   }, [isAuthLoaded, isLoggedIn]);
 
   useEffect(() => {
-      if (shouldRedirect) {
-          console.log("CheckoutView: Initiating redirect to login page.");
-          router.replace(`/${locale}/auth/login`);
-      }
+    if (shouldRedirect) {
+      router.replace(`/${locale}/auth/login`);
+    }
   }, [shouldRedirect, router, locale]);
 
   useEffect(() => {
@@ -86,10 +84,10 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
     setIsProcessing(true);
     
     if (!isLoggedIn || !user) {
-        setPaypalError(dictionary?.checkout_page?.auth_required_message_paypal || 'Authentication required. Please log in to proceed.');
-        setPaymentStatus('error');
-        setIsProcessing(false);
-        return;
+      setPaypalError(dictionary?.checkout_page?.auth_required_message_paypal || 'Authentication required. Please log in to proceed.');
+      setPaymentStatus('error');
+      setIsProcessing(false);
+      return;
     }
 
     try {
@@ -101,8 +99,9 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         body: JSON.stringify({
           orderID: data.orderID,
           cartItems: cartItems,
-          user: user,
+          //user: user,
           appliedPromo: appliedPromo,
+          locale: locale
         }),
       });
 
@@ -213,7 +212,8 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
                         user={user} 
                         jwt={jwt} 
                         cartItems={cartItems} 
-                        appliedPromo={appliedPromo} 
+                        appliedPromo={appliedPromo}
+                        locale={locale}  
                       />
                   </Elements>
                 ) : (

@@ -136,7 +136,9 @@
     "update_password_button": "Update Password",
     "edit_button": "Edit",
     "save_button": "Save",
-    "cancel_button": "Cancel"
+    "cancel_button": "Cancel",
+    "order_id": "Order ID:",
+    "date": "Transaction Date:"
   },
 
   "experience_grid": {
@@ -165,6 +167,8 @@
     "last_name_placeholder": "Last Name",
     "email_placeholder": "Email Address",
     "notify_me_button": "Notify Me",
+    "success": "You are all set!",
+    "success_message": "Thank you for your interest. We will notify you when this experience launches.",
     "experience_image_alt": "Experience image",
     "video_unsupported_text": "Your browser does not support the video tag.",
     "supporting_text": "Supporting",

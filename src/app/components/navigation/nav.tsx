@@ -382,25 +382,25 @@ export default function Nav({ dictionary, locale }: NavProps) {
                     key={item.id}
                     className="relative flex justify-between items-start text-white text-sm bg-neutral-600 p-3"
                   >
-                    <div className="flex flex-row w-full items-center">
+                    <div className="flex flex-row w-full items-start">
                       <div className="flex flex-col w-4/5">
-                        <span className='line-clamp-2 leading-4 mb-1'>{item.name}</span>
-                        <span className="text-xs text-neutral-400">
+                        <h5 className='text-[13px] font-medium line-clamp-2 leading-4 mb-1'>{item.name}</h5>
+                        <span className="text-xs text-neutral-300">
                           {item.description}
                         </span>
                       </div>
-                      <div className="flex w-1/5">
-                        <span className="font-normal">${item.price.toFixed(2)}</span>
+                      <div className="flex flex-row w-1/5 justify-end">
+                        <h5 className="text-[13px] font-medium">${item.price.toFixed(2)}</h5>
                       </div>
                     </div>
 
                     {/* Delete Button (x) */}
                     <button
                       onClick={() => removeFromCart(item.id)}
-                      className="absolute top-0 right-0 text-neutral-400 hover:text-white rounded-full p-1 bg-neutral-600 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 cursor-pointer"
+                      className="absolute top-0 right-0 text-neutral-300 hover:text-white rounded-full p-1 bg-rose-700 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 cursor-pointer"
                       aria-label={`Remove ${item.name} from cart`}
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3 h-3">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                       </svg>
                     </button>
@@ -419,7 +419,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
                   placeholder="Promo code"
-                  className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400"
+                  className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400 focus:outline-none"
                 />
                 <button onClick={handleApplyCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
                   {dictionary.cart.apply}

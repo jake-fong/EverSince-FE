@@ -1,29 +1,23 @@
 import { Resend } from 'resend';
 import { OrderDetails } from '@/app/core/types'
-import { sweepstakesConfirmation } from '@/app/templates/sweepstakesConfirmation';
-import { fixedPriceConfirmation } from '@/app/templates/fixedPriceConfirmation';
+import { emailTemplates, LocaleTemplate } from '@/app/templates/emailTemplates';
 
-// Make sure your RESEND_API_KEY is in your .env file
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function sendOrderConfirmation(toEmail: string, orderDetails: OrderDetails) {
+export async function sendOrderConfirmation(toEmail: string, orderDetails: OrderDetails, locale: string) {
   try {
-    const fromAddress = process.env.RESEND_EMAIL || 'onboarding@yourdomain.com';
+    const fromAddress = process.env.RESEND_EMAIL || 'concierge@eversince.club';
 
-    // Check if any of the experiences are of type 'Sweepstakes'
-    const isSweepstakesOrder = orderDetails.experiences.some(
-      (item) => item.type === 'Sweepstakes'
-    );
+    // Safely get the template for the given locale, falling back to 'en' if not found.
+    const selectedTemplate = emailTemplates[locale as LocaleTemplate] || emailTemplates.en;
     
-    // Choose the correct template based on the condition
-    const emailHtml = isSweepstakesOrder
-      ? sweepstakesConfirmation(orderDetails)
-      : fixedPriceConfirmation(orderDetails);
+    // Choose the correct HTML content using the selected template
+    const emailHtml = selectedTemplate.getHtml(orderDetails);
 
     const { error } = await resend.emails.send({
       from: `EverSince Inc. <${fromAddress}>`,
       to: [toEmail],
-      subject: 'Your Order Confirmation',
+      subject: selectedTemplate.subject,
       html: emailHtml, // Pass the generated HTML string here
     });
 

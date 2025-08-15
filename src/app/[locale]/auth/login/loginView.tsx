@@ -31,7 +31,6 @@ export default function LoginView({
   // useEffect for redirect after full login
   useEffect(() => {
     if (isAuthLoaded && isLoggedIn) {
-      console.log("LoginView: User logged in. Redirecting to homepage.");
       router.replace(`/${locale}`);
     }
   }, [isLoggedIn, isAuthLoaded, router, locale]);
@@ -51,8 +50,6 @@ export default function LoginView({
     setMagicLinkMessageType('success');
     
     if (didToken) {
-        console.log("LoginView: Magic returned DID Token immediately. Authenticating with backend...");
-        
         try {
             const res = await fetch('/api/auth/magic-link', { //
                 method: 'POST',
