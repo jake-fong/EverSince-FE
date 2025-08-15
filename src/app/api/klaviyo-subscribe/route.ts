@@ -89,85 +89,61 @@ export async function POST(req: NextRequest) {
     }
 
     // Step 2: Add the profile to the list
-    const klaviyoUrl = `https://a.klaviyo.com/api/lists/${KLAVIYO_LIST_ID}/relationships/profiles/`;
-    const klaviyoResponse = await fetch(klaviyoUrl, {
+    const subscribeUrl = `https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/`;
+
+  const subscribeResponse = await fetch(subscribeUrl, {
       method: 'POST',
       headers: {
-        'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
-        'accept': 'application/json',
-        'content-type': 'application/json',
-        'revision': klaviyoApiRevision,
+          'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
+          'accept': 'application/json',
+          'content-type': 'application/json',
+          'revision': klaviyoApiRevision,
       },
       body: JSON.stringify({
-        data: [
-          {
-            type: 'profile',
-            id: profileId,
-          },
-        ],
-      }),
-    });
-
-    if (!klaviyoResponse.ok) {
-      const errorBody = await klaviyoResponse.json();
-      console.error("API Route: Klaviyo Add to List API Error:", JSON.stringify(errorBody, null, 2));
-      return NextResponse.json({ message: 'Failed to subscribe user to Klaviyo list.' }, { status: klaviyoResponse.status });
-    }
-
-    // Step 3: Set subscribed status
-    const statusUrl = `https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/`;
-    
-    const statusResponse = await fetch(statusUrl, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Klaviyo-API-Key ${KLAVIYO_API_KEY}`,
-        'accept': 'application/json',
-        'content-type': 'application/json',
-        'revision': klaviyoApiRevision,
-      },
-      body: JSON.stringify({
-        data: {
-          type: "profile-subscription-bulk-create-job",
-          attributes: {
-            historical_import: false,
-            profiles: {
-              data: [
-                {
-                  type: "profile",
-                  id: profileId,
-                  attributes: {
-                    email: email,
-                    subscriptions: {
-                      email: {
-                        marketing: {
-                          consent: "SUBSCRIBED",
-                        }
-                      }
-                    }
+          data: {
+              type: "profile-subscription-bulk-create-job",
+              attributes: {
+                historical_import: false,
+                  profiles: {
+                      data: [
+                          {
+                              type: "profile",
+                              id: profileId,
+                              attributes: {
+                                  email: email,
+                                  subscriptions: {
+                                      email: {
+                                          marketing: {
+                                              consent: "SUBSCRIBED",
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                      ]
                   }
-                }
-              ]
-            }
-          },
-          relationships: {
-            list: {
-              data: {
-                type: "list",
-                id: KLAVIYO_LIST_ID
+              },
+              relationships: {
+                  list: {
+                      data: {
+                          type: "list",
+                          id: KLAVIYO_LIST_ID
+                      }
+                  }
               }
-            }
           }
-        }
       }),
-    });
+  });
 
-    if (!statusResponse.ok) {
-      const errorBody = await statusResponse.json();
-      console.error("API Route: Klaviyo Set Status API Error:", JSON.stringify(errorBody, null, 2));
-      return NextResponse.json({ message: 'Failed to set user status to subscribed.' }, { status: statusResponse.status });
-    }
+  if (!subscribeResponse.ok) {
+      const errorBody = await subscribeResponse.json();
+      console.error("API Route: Klaviyo Subscription API Error:", JSON.stringify(errorBody, null, 2));
+      return NextResponse.json({ message: 'Failed to subscribe user to Klaviyo list.' }, { status: subscribeResponse.status });
+  }
 
-    return NextResponse.json({ message: 'User subscribed successfully to Klaviyo.', profileId: profileId }, { status: 200 });
+  console.log('API Route: Successfully subscribed profile to list and set status to SUBSCRIBED.');
+
+  return NextResponse.json({ message: 'User subscribed successfully to Klaviyo.', profileId: profileId }, { status: 200 });
 
   } catch (error) {
     console.error('API Route: An internal server error occurred.', error);
