@@ -158,8 +158,6 @@ export async function POST(req: NextRequest) {
                 language: locale
               },
             };
-
-            console.log('Free Entry Payload:', JSON.stringify(freeEntryPayload, null, 2));
             
             // 5. Create the free entry record in Strapi for the referral code owner
             const freeEntryResponse = await fetch(`${strapiUrl}/api/free-entries`, {

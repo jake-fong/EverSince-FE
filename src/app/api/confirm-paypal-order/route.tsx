@@ -91,7 +91,6 @@ export async function POST(req: NextRequest) {
 		const strapiUser = await userResponse.json();
 
 		const { orderID, cartItems, appliedPromo, locale } = await req.json();
-		console.log('Received payload:', { orderID, cartItems, appliedPromo, locale });
 
 		if ( !orderID || !cartItems || !locale ) {
 			return NextResponse.json({ message: 'Missing orderID, cartItems or locale' }, { status: 400 });

@@ -276,7 +276,6 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const handleNotifySubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const email = new FormData(event.currentTarget).get('email');
-    console.log('Email submitted for notification:', email);
     alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
   };
 
@@ -335,7 +334,6 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
         }
 
         // Handle successful submission
-        console.log('Free Entry Form Submitted Successfully!');
         setFormMessage({ text: 'Your free entry has been submitted!', type: 'success' });
         setTimeout(() => {
           setIsPopupOpen(false); 

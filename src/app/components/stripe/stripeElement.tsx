@@ -29,8 +29,6 @@ const StripeElement = ({ totalAmount, jwt, user, cartItems, appliedPromo, locale
 					'Authorization': `Bearer ${jwt}`,
 			};
 
-			console.log('StripeElement: Headers constructed for fetch:', requestHeaders);
-
 			fetch(`${process.env.NEXT_PUBLIC_WEB_URL}/api/stripe-payment`, {
 					method: "POST",
 					headers: requestHeaders,
