@@ -73,7 +73,8 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
             paymentIntentId,
             cartItems: itemsToConfirm,
             user,
-            appliedPromo
+            appliedPromo,
+            locale
           }),
         });
 

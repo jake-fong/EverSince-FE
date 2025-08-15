@@ -101,8 +101,9 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         body: JSON.stringify({
           orderID: data.orderID,
           cartItems: cartItems,
-          user: user,
+          //user: user,
           appliedPromo: appliedPromo,
+          locale: locale
         }),
       });
 
@@ -213,7 +214,8 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
                         user={user} 
                         jwt={jwt} 
                         cartItems={cartItems} 
-                        appliedPromo={appliedPromo} 
+                        appliedPromo={appliedPromo}
+                        locale={locale}  
                       />
                   </Elements>
                 ) : (
