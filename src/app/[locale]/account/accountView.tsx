@@ -75,6 +75,8 @@ interface AccountProps {
       edit_button: string;
       save_button: string;
       cancel_button: string;
+      order_id: string;
+      date: string
     };
     navigation: {
       experiences: string;
@@ -185,8 +187,8 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
                         <h5 className="text-sm text-neutral-800 font-medium">${order.amount}</h5>
                       </div>
                       <div className="text-sm text-neutral-600 font-semibold mt-2">
-                        <p>Order ID: {order.orderId}</p>
-                        <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
+                        <p>{accDict.order_id} {order.orderId}</p>
+                        <p>{accDict.date} {new Date(order.createdAt).toLocaleDateString()}</p>
                       </div>
                     </div>
                   ))}
@@ -266,7 +268,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
       <main className="flex justify-center py-8 h-160">
         <div className="w-1/2 bg-neutral-100 shadow-xl flex flex-col h-full">
           <div className="flex-shrink-0">
-            <div className="border-b border-gray-200">
+            <div className="border-b border-neutral-200">
               <nav className="flex" aria-label="Tabs">
                 {tabs.map((tab) => (
                   <button
@@ -275,7 +277,7 @@ export default function AccountView({ dictionary, userData, orders, locale }: Ac
                     className={`flex-1 py-4 text-sm font-semibold focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${
                       activeTab === tab.key
                         ? 'text-black bg-neutral-200'
-                        : 'text-gray-600 hover:text-gray-800'
+                        : 'text-neutral-600 hover:text-neutral-800'
                     }`}
                   >
                     {tab.label}

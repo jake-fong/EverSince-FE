@@ -56,7 +56,7 @@ export default function Footer({ dictionary, locale }: FooterProps) {
 
           <div>
             {dictionary.need_help}{' '}
-            <a href="mailto:concierge@eversince.club" className="underline hover:text-gray-300">
+            <a href="mailto:concierge@eversince.club" className="underline hover:text-neutral-300">
               concierge@eversince.club
             </a>
           </div>

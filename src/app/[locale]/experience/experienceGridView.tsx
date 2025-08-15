@@ -191,7 +191,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
             })}
           </div>
         ) : (
-          <div className="text-center text-gray-500 py-20">
+          <div className="text-center text-neutral-500 py-20">
             <p>{expGridDict.no_results}</p>
           </div>
         )}

@@ -136,7 +136,9 @@
     "update_password_button": "更新密碼",
     "edit_button": "編輯",
     "save_button": "儲存",
-    "cancel_button": "取消"
+    "cancel_button": "取消",
+    "order_id": "交易編號：",
+    "date": "交易日期："
   },
 
   "experience_grid": {

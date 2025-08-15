@@ -136,7 +136,9 @@
     "update_password_button": "Update Password",
     "edit_button": "Edit",
     "save_button": "Save",
-    "cancel_button": "Cancel"
+    "cancel_button": "Cancel",
+    "order_id": "Order ID:",
+    "date": "Transaction Date:"
   },
 
   "experience_grid": {

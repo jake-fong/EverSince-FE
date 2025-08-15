@@ -32,12 +32,6 @@ export interface Order {
   createdAt: string; 
 }
 
-// Type for the raw order item from Strapi API
-interface StrapiOrder {
-  id: number;
-  attributes: Omit<Order, 'id'>;
-}
-
 // This interface should match the data returned by Strapi's /api/users/me
 interface UserData {
   id: number;
@@ -97,7 +91,7 @@ async function getUserOrdersByEmail(email: string, token: string | undefined): P
   if (!token || !email) return [];
 
   // Build the URL safely to filter by the user's email
-  const url = new URL(`${strapiUrl}/api/orders`);
+  const url = new URL(`${strapiUrl}/api/orders?populate=*`);
   url.searchParams.append('filters[customerEmail][$eq]', email);
   url.searchParams.append('sort', 'createdAt:desc');
 

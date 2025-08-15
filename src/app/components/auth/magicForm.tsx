@@ -134,8 +134,8 @@ export default function MagicLinkAuthForm({
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setIsInputFocused(false)}
           className={`
-            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-gray-400
-            placeholder-gray-300 focus:outline-none
+            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-neutral-400
+            placeholder-neutral-300 focus:outline-none
             ${inputTextColorClass}
           `}
           suppressHydrationWarning

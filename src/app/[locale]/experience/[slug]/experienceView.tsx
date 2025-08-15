@@ -521,7 +521,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
                 {tabs.length > 0 && (
                   <div className="bg-neutral-100 shadow-xl mb-8">
-                    <div className="flex border-b border-gray-200">
+                    <div className="flex border-b border-neutral-200">
                       {tabs.map((tab) => (
                         <h6 key={tab.id} className={`flex-1 py-4 text-sm font-medium text-center focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-neutral-800 bg-neutral-200' : 'text-neutral-800'}`} onClick={() => setActiveTabId(tab.id)}>
                           {tab.title}
@@ -549,9 +549,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               
               {/* Right Column */}
               <div className="flex flex-col w-1/3 bg-neutral-100 p-8 shadow-xl">
-                <h1 className="text-4xl text-gray-900 mb-4 leading-9">{experience.title}</h1>
+                <h1 className="text-4xl text-neutral-900 mb-4 leading-9">{experience.title}</h1>
                 {experience.charity?.charityName && 
-                  <h4 className="text-base font-medium text-gray-800 mb-8">
+                  <h4 className="text-base font-medium text-neutral-800 mb-8">
                     {expDict.supporting_text} <span className="text-[#A09167]">{experience.charity.charityName}</span>
                   </h4>
                 }
@@ -597,7 +597,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 
                 {/* Accordion Section */}
                 <div className="bg-neutral-100 px-3 py-4 border-1 border-neutral-300">
-                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsFineOpen(!isFineOpen)} aria-expanded={isFineOpen}>
+                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-neutral-900 focus:outline-none" onClick={() => setIsFineOpen(!isFineOpen)} aria-expanded={isFineOpen}>
                     <h6 className="text-sm font-medium">{expDict.fine_heading}</h6>
                     <span className="text-neutral-950 cursor-pointer">{isFineOpen ? '▲' : '▼'}</span>
                   </button>
@@ -609,7 +609,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 </div>
 
                 <div className="bg-neutral-100 px-3 py-4 border-l-1 border-r-1 border-b-1 border-neutral-300">
-                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-gray-900 focus:outline-none" onClick={() => setIsTermsOpen(!isTermsOpen)} aria-expanded={isTermsOpen}>
+                  <button className="w-full flex justify-between items-center text-left text-sm font-medium text-neutral-900 focus:outline-none" onClick={() => setIsTermsOpen(!isTermsOpen)} aria-expanded={isTermsOpen}>
                     <h6 className="text-sm font-medium">{expDict.terms_heading}</h6>
                     <span className="text-neutral-950 cursor-pointer">{isTermsOpen ? '▲' : '▼'}</span>
                   </button>
@@ -646,7 +646,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                       ))}
                     </Masonry>
                   ) : (
-                    <p className="text-center text-gray-500">{expDict.winner_images_not_available}</p>
+                    <p className="text-center text-neutral-500">{expDict.winner_images_not_available}</p>
                   )}
                 </div>
               ) : (
@@ -687,7 +687,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                     <div className="text-2xl font-bold mb-2">
                       {fixedPrice.price !== null && fixedPrice.price !== undefined ? `$${fixedPrice.price.toFixed(2)}` : expDict.price_not_available}
                     </div>
-                    <div className="text-sm text-gray-700 mb-4">{fixedPrice.quantity} {expDict.items_text}</div>
+                    <div className="text-sm text-neutral-700 mb-4">{fixedPrice.quantity} {expDict.items_text}</div>
                     <button className="bg-black text-white px-8 py-3" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
                 </div>
             )}

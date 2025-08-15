@@ -109,7 +109,7 @@ const StripeElement = ({ totalAmount, jwt, user, cartItems, appliedPromo, locale
 					) : errorMessage ? (
 						<div className='text-xs text-red-600'>{errorMessage}</div>
 					) : (
-						<div className='h-10 w-full bg-gray-200 rounded animate-pulse'></div>
+						<div className='h-10 w-full bg-neutral-200 rounded animate-pulse'></div>
 					)}
 
 					<button disabled={!stripe || loading || !clientSecret || !!errorMessage} className="px-4 py-3 w-full text-sm text-white bg-black disabled:opacity-50 cursor-pointer">
