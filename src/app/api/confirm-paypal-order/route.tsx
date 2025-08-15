@@ -196,7 +196,7 @@ export async function POST(req: NextRequest) {
 		}
 
 		// Send the email confirmation
-		await sendOrderConfirmation(strapiUser.email, responseData.data);
+		await sendOrderConfirmation(strapiUser.email, responseData.data, locale);
 
 		return NextResponse.json({ success: true, order: responseData.data });
 

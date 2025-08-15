@@ -419,7 +419,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
                   placeholder="Promo code"
-                  className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400"
+                  className="flex-grow p-2 border bg-neutral-700 border-neutral-600 text-sm text-white placeholder-neutral-400 focus:outline-none"
                 />
                 <button onClick={handleApplyCode} className="px-4 py-2 bg-[#A09167]/90 hover:bg-[#A09167] text-white text-sm cursor-pointer">
                   {dictionary.cart.apply}
