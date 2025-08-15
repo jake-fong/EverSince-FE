@@ -27,6 +27,8 @@ interface ExperienceViewProps {
       first_name_placeholder: string;
       last_name_placeholder: string;
       email_placeholder: string;
+      success: string;
+      success_message: string;
       notify_me_button: string;
       experience_image_alt: string;
       video_unsupported_text: string;
@@ -172,6 +174,9 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const priceSectionRef = useRef<HTMLDivElement>(null);
   const winnerSectionRef = useRef<HTMLDivElement>(null);
 
+  // State for email notification subscription
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
   // State for popup
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [firstName, setFirstName] = useState('');
@@ -272,11 +277,56 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const isUpcoming = experience.type === 'Sweepstakes' && (!startDate || new Date(startDate) > today);
   const isPast = experience.type === 'Sweepstakes' && endDate && new Date(endDate) < today;
 
-  // Handler for landing page notification
-  const handleNotifySubmit = (event: FormEvent<HTMLFormElement>) => {
+  // Handler for landing page email notification signup
+  const handleNotifySubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const email = new FormData(event.currentTarget).get('email');
-    alert(`${expDict.notify_success_message_start} ${email} ${expDict.notify_success_message_end}`);
+
+    console.log('Client: Submitting form to API route.');
+
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get('email');
+    const firstName = formData.get('firstName');
+    const lastName = formData.get('lastName');
+
+    if (!email || !firstName || !lastName) {
+      setFormMessage({ text: 'Please fill out all fields.', type: 'error' });
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/klaviyo-subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          firstName,
+          lastName,
+          locale: locale,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error('Client: API call failed.', errorData);
+        throw new Error(errorData.message || 'Failed to subscribe.');
+      }
+
+      const result = await response.json();
+      console.log('Client: Subscription successful.', result);
+
+      // On success, set the state to show the success message
+      setIsSubscribed(true);
+
+    } catch (error: unknown) {
+      console.error('Client: An error occurred during subscription.', error);
+      let errorMessage = 'An unexpected error occurred.';
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+      setFormMessage({ text: errorMessage, type: 'error' });
+    }
   };
 
   // Handler for free entry submission
@@ -424,40 +474,59 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                 </div>
               }
 
-              <form onSubmit={handleNotifySubmit} className="w-full">
-                <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
+              {isSubscribed ? (
+              // Success Message
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-neutral-900 mb-4">
+                  {expDict.success}
+                </h2>
+                <p className="text-neutral-700">
+                  {expDict.success_message}
+                </p>
+              </div>
+              ) : (
+                // The original form
+                <form onSubmit={handleNotifySubmit} className="w-full">
+                  <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
 
-                <div className="flex flex-col w-full gap-4">
-                  <div className="flex flex-row gap-x-4">
+                  <div className="flex flex-col w-full gap-4">
+                    <div className="flex flex-row gap-x-4">
+                      <input 
+                        id="email-signup" 
+                        type="name" 
+                        name="firstName" 
+                        required placeholder={expDict.first_name_placeholder} 
+                        className="w-full px-2 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+
+                      <input 
+                        id="email-signup" 
+                        type="name" 
+                        name="lastName" 
+                        required placeholder={expDict.last_name_placeholder} 
+                        className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+                    </div>
+
                     <input 
                       id="email-signup" 
-                      type="name" 
-                      name="firstName" 
-                      required placeholder={expDict.first_name_placeholder} 
-                      className="w-full px-2 py-3 text-black text-sm border-1 border-black focus:outline-none" />
-
-                    <input 
-                      id="email-signup" 
-                      type="name" 
-                      name="lastName" 
-                      required placeholder={expDict.last_name_placeholder} 
+                      type="email" 
+                      name="email" 
+                      required placeholder={expDict.email_placeholder} 
                       className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+
+                    {formMessage.text && (
+                      <p className={`text-center text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
+                        {formMessage.text}
+                      </p>
+                    )}
+
+                    <button 
+                      type="submit" 
+                      className="self-center text-sm text-white bg-neutral-950 hover:bg-neutral-800 font-bold py-2 px-3 cursor-pointer">
+                        {expDict.notify_me_button}
+                    </button>
                   </div>
-
-                  <input 
-                    id="email-signup" 
-                    type="email" 
-                    name="email" 
-                    required placeholder={expDict.email_placeholder} 
-                    className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
-
-                  <button 
-                    type="submit" 
-                    className="self-center text-sm text-white bg-neutral-950 hover:bg-neutral-800 font-bold py-2 px-3 cursor-pointer">
-                      {expDict.notify_me_button}
-                  </button>
-                </div>
-              </form>
+                </form>
+              )}
             </div>
           </div>
         </main>
@@ -683,13 +752,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
             )}
 
             {experience.type === 'Fixed Price' && fixedPrice && (
-                <div className="bg-neutral-100 shadow-xl p-8 flex flex-col items-center">
-                    <div className="text-2xl font-bold mb-2">
-                      {fixedPrice.price !== null && fixedPrice.price !== undefined ? `$${fixedPrice.price.toFixed(2)}` : expDict.price_not_available}
-                    </div>
-                    <div className="text-sm text-neutral-700 mb-4">{fixedPrice.quantity} {expDict.items_text}</div>
-                    <button className="bg-black text-white px-8 py-3" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
+              <div className="bg-neutral-100 shadow-xl p-8 flex flex-col items-center">
+                <div className="text-2xl font-bold mb-2">
+                  {fixedPrice.price !== null && fixedPrice.price !== undefined ? `$${fixedPrice.price.toFixed(2)}` : expDict.price_not_available}
                 </div>
+                <div className="text-sm text-neutral-700 mb-4">{fixedPrice.quantity} {expDict.items_text}</div>
+                <button className="bg-black text-white px-8 py-3" onClick={handleFixedPriceBuyClick}>{expDict.buy_now_button}</button>
+              </div>
             )}
           </article>
 

@@ -129,6 +129,11 @@ export async function POST(req: NextRequest) {
           const klaviyoApiRevision = '2024-07-15'; 
           let profileId;
 
+          let formattedLocale = locale;
+          if (locale === 'en') {
+            formattedLocale = 'en-US';
+          }
+
           // Step 1: Create or get the profile
           const profileUrl = `https://a.klaviyo.com/api/profiles/`;
 
@@ -145,7 +150,7 @@ export async function POST(req: NextRequest) {
                 type: 'profile',
                 attributes: {
                   email: email,
-                  locale: locale,
+                  locale: formattedLocale,
                 }
               }
             }),
