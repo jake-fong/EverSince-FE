@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { email, firstName, lastName, locale } = await req.json();
+    const { email, firstName, lastName, locale, signupSource, signupUrl } = await req.json();
     const klaviyoApiRevision = '2024-07-15';
     let profileId;
 
@@ -42,6 +42,10 @@ export async function POST(req: NextRequest) {
             first_name: firstName,
             last_name: lastName,
             locale: formattedLocale,
+            properties: {
+              signup_source: signupSource,
+              signup_url: signupUrl
+            }
           },
         },
       }),

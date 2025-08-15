@@ -287,6 +287,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
     const email = formData.get('email');
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
+    const signupSource = experienceData.title; // Get from the prop
+    const signupUrl = window.location.href; // Get the URL from the browser
 
     if (!email || !firstName || !lastName) {
       setFormMessage({ text: 'Please fill out all fields.', type: 'error' });
@@ -304,6 +306,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
           firstName,
           lastName,
           locale: locale,
+          signupSource,
+          signupUrl
         }),
       });
 
