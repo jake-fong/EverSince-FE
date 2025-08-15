@@ -112,6 +112,34 @@
     "goToLogin": "Go to Login"
   },
 
+  "forgot_password_page": {
+    "title": "Forgot Password?",
+    "subtitle": "Enter your email to receive a password reset link.",
+    "email_label": "Email address",
+    "error_email_required": "Please enter your email address.",
+    "error_reset_failed": "Failed to send password reset link. Please try again.",
+    "error_unexpected": "An unexpected error occurred. Please try again.",
+    "success_message": "If an account with that email exists, we've sent a password reset link to it.",
+    "loading_button": "Sending...",
+    "submit_button": "Send Reset Link",
+    "back_to_login": "Back to Login"
+  },
+  
+  "reset_password_page": {
+    "title": "Reset Password",
+    "subtitle": "Enter your new password below.",
+    "new_password_label": "New Password",
+    "confirm_password_label": "Confirm New Password",
+    "error_invalid_link": "Invalid or expired password reset link. Please try again.",
+    "error_passwords_match": "Passwords do not match.",
+    "error_reset_failed": "Failed to reset password. Please try again.",
+    "error_unexpected": "An unexpected error occurred. Please try again.",
+    "success_message": "Your password has been reset successfully!",
+    "loading_button": "Resetting...",
+    "submit_button": "Reset Password",
+    "back_to_login": "Back to Login"
+  },
+
   "accountPage": {
     "welcomeMessage": "Welcome",
     "profileInformation": "Profile Information",

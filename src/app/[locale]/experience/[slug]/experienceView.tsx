@@ -134,8 +134,8 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
   });
 
   // Conditionally set styles based on the size prop
-  const numberStyles = size === 'large' ? 'text-4xl' : 'text-5xl';
-  const labelStyles = size === 'large' ? 'text-xs' : 'text-xs';
+  const numberStyles = size === 'large' ? 'text-6xl font-base' : 'text-5xl font-medium';
+  const labelStyles = size === 'large' ? 'text-sm font-semibold' : 'text-xs font-semibold';
 
   const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
     if (value === undefined) return null;
@@ -143,13 +143,13 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
     return (
       <div key={interval} className="flex flex-col items-center mx-2">
         
-        {/* 1. Style for the numbers*/}
-        <span className={`${numberStyles} font-medium mb-1`}>
+        {/* Style for the numbers*/}
+        <span className={`${numberStyles} mb-1`}>
           {String(value).padStart(2, '0')}
         </span>
         
-        {/* 2. Style for the labels (e.g., change text-xs to text-sm for bigger labels) */}
-        <span className={`${labelStyles} uppercase font-semibold`}>
+        {/* Style for the labels */}
+        <span className={`${labelStyles} uppercase`}>
           {dictionary[key]}
         </span>
 
@@ -432,7 +432,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
       {isUpcoming ? (
         // Upcoming Experience Landing Page
         <main>
-          <div className="flex flex-col sm:flex-row w-full gap-8 p-8">
+          <div className="flex flex-col sm:flex-row w-full gap-8 px-8 py-16">
             {/* Image Column */}
             <div className="w-1/2 flex justify-center items-center relative"> 
               {landingImages && Array.isArray(landingImages) && landingImages.length > 0 ? (
@@ -500,14 +500,14 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                         type="name" 
                         name="firstName" 
                         required placeholder={expDict.first_name_placeholder} 
-                        className="w-full px-2 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+                        className="w-full px-2 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
 
                       <input 
                         id="email-signup" 
                         type="name" 
                         name="lastName" 
                         required placeholder={expDict.last_name_placeholder} 
-                        className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
                     </div>
 
                     <input 
@@ -515,7 +515,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                       type="email" 
                       name="email" 
                       required placeholder={expDict.email_placeholder} 
-                      className="w-full px-4 py-3 text-black text-sm border-1 border-black focus:outline-none" />
+                      className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
 
                     {formMessage.text && (
                       <p className={`text-center text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
@@ -525,7 +525,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
                     <button 
                       type="submit" 
-                      className="self-center text-sm text-white bg-neutral-950 hover:bg-neutral-800 font-bold py-2 px-3 cursor-pointer">
+                      className="px-8 py-3 self-center text-sm text-white bg-neutral-950 font-bold hover:bg-neutral-800 cursor-pointer">
                         {expDict.notify_me_button}
                     </button>
                   </div>
@@ -766,7 +766,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
             )}
           </article>
 
-          {/* Popup Modek for free entry form */}
+          {/* Popup modal for free entry form */}
           {isPopupOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={closePopup}>
               <div className="bg-white p-8 rounded-lg shadow-xl relative w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
