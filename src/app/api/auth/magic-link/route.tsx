@@ -213,6 +213,7 @@ export async function POST(req: NextRequest) {
               data: {
                 type: "profile-subscription-bulk-create-job",
                 attributes: {
+                  historical_import: false,
                   profiles: {
                     data: [
                       {

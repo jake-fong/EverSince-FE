@@ -179,6 +179,7 @@ export async function POST(request: Request) {
               data: {
                 type: "profile-subscription-bulk-create-job",
                 attributes: {
+                  historical_import: false,
                   profiles: {
                     data: [
                       {

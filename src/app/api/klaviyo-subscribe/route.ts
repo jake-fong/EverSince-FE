@@ -14,8 +14,6 @@ export async function POST(req: NextRequest) {
     const klaviyoApiRevision = '2024-07-15';
     let profileId;
 
-    console.log(`API Route: Received locale from client: ${locale}`);
-
     // Convert the locale to a specific BCP 47 format if necessary
     let formattedLocale = locale;
     if (locale === 'en') {
@@ -24,7 +22,6 @@ export async function POST(req: NextRequest) {
     // The `zh-Hant` value is already a valid BCP 47 tag.
 
     // Step 1: Attempt to create the profile. If it exists, get the existing ID.
-    console.log('API Route: Step 1 - Creating/fetching Klaviyo profile.');
     const profileUrl = `https://a.klaviyo.com/api/profiles/`;
     const profileResponse = await fetch(profileUrl, {
       method: 'POST',
@@ -80,8 +77,6 @@ export async function POST(req: NextRequest) {
             if (!updateResponse.ok) {
                 const updateErrorBody = await updateResponse.json();
                 console.error("API Route: Klaviyo Profile Update Error:", JSON.stringify(updateErrorBody, null, 2));
-            } else {
-                console.log(`API Route: Successfully updated existing profile ${profileId} with locale.`);
             }
 
         } else {
@@ -91,11 +86,9 @@ export async function POST(req: NextRequest) {
     } else {
         const profileData = await profileResponse.json();
         profileId = profileData.data.id;
-        console.log(`API Route: Successfully created new Klaviyo profile with ID: ${profileId}`);
     }
 
     // Step 2: Add the profile to the list
-    console.log('API Route: Step 2 - Adding profile to list.');
     const klaviyoUrl = `https://a.klaviyo.com/api/lists/${KLAVIYO_LIST_ID}/relationships/profiles/`;
     const klaviyoResponse = await fetch(klaviyoUrl, {
       method: 'POST',
@@ -120,11 +113,10 @@ export async function POST(req: NextRequest) {
       console.error("API Route: Klaviyo Add to List API Error:", JSON.stringify(errorBody, null, 2));
       return NextResponse.json({ message: 'Failed to subscribe user to Klaviyo list.' }, { status: klaviyoResponse.status });
     }
-    console.log('API Route: Successfully added profile to list.');
 
     // Step 3: Set subscribed status
-    console.log('API Route: Step 3 - Setting subscribed status.');
     const statusUrl = `https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/`;
+    
     const statusResponse = await fetch(statusUrl, {
       method: 'POST',
       headers: {
@@ -137,6 +129,7 @@ export async function POST(req: NextRequest) {
         data: {
           type: "profile-subscription-bulk-create-job",
           attributes: {
+            historical_import: false,
             profiles: {
               data: [
                 {
@@ -147,7 +140,7 @@ export async function POST(req: NextRequest) {
                     subscriptions: {
                       email: {
                         marketing: {
-                          consent: "SUBSCRIBED"
+                          consent: "SUBSCRIBED",
                         }
                       }
                     }
@@ -173,7 +166,6 @@ export async function POST(req: NextRequest) {
       console.error("API Route: Klaviyo Set Status API Error:", JSON.stringify(errorBody, null, 2));
       return NextResponse.json({ message: 'Failed to set user status to subscribed.' }, { status: statusResponse.status });
     }
-    console.log('API Route: Successfully set profile status to SUBSCRIBED.');
 
     return NextResponse.json({ message: 'User subscribed successfully to Klaviyo.', profileId: profileId }, { status: 200 });
 
