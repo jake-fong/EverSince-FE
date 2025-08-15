@@ -112,6 +112,34 @@
     "goToLogin": "前往登入頁面"
   },
 
+  "forgot_password_page": {
+    "title": "忘記密碼？",
+    "subtitle": "輸入您的電子郵件以接收重設密碼連結。",
+    "email_label": "電子郵件地址",
+    "error_email_required": "請輸入您的電子郵件地址。",
+    "error_reset_failed": "發送重設密碼連結失敗。請重試。",
+    "error_unexpected": "發生意外錯誤。請重試。",
+    "success_message": "如果該電子郵件存在帳戶，我們已發送重設密碼連結至該信箱。",
+    "loading_button": "發送中...",
+    "submit_button": "發送重設連結",
+    "back_to_login": "返回登入"
+  },
+
+  "reset_password_page": {
+    "title": "重設密碼",
+    "subtitle": "請在下方輸入您的新密碼。",
+    "new_password_label": "新密碼",
+    "confirm_password_label": "確認新密碼",
+    "error_invalid_link": "無效或過期的重設密碼連結。請重試。",
+    "error_passwords_match": "密碼不匹配。",
+    "error_reset_failed": "重設密碼失敗。請重試。",
+    "error_unexpected": "發生意外錯誤。請重試。",
+    "success_message": "您的密碼已成功重設！",
+    "loading_button": "重設中...",
+    "submit_button": "重設密碼",
+    "back_to_login": "返回登入"
+  },
+
   "accountPage": {
     "welcomeMessage": "歡迎",
     "profileInformation": "個人資料",

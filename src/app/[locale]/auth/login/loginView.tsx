@@ -203,14 +203,20 @@ export default function LoginView({
                   <label htmlFor="passwordEmail" className="block text-sm font-medium text-neutral-600">{dictionary.login_page.email_label}</label>
                   <input id="passwordEmail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none" suppressHydrationWarning />
                 </div>
+
                 <div>
                   <div className="flex items-center justify-between">
                     <label htmlFor="password" className="block text-sm font-medium text-neutral-600">{dictionary.login_page.password_label}</label>
-                    <a href="#" className="text-xs font-normal text-[#A09167]/90 hover:text-[#A09167]">{dictionary.login_page.forgot_password}</a>
+                    <Link href="/auth/forgot-password" className="text-xs font-normal text-[#A09167]/90 hover:text-[#A09167]">
+                      {dictionary.login_page.forgot_password}
+                    </Link>
                   </div>
+
                   <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white border border-neutral-300 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none" suppressHydrationWarning />
                 </div>
+
                 {error && <p className="text-sm text-red-400">{error}</p>}
+                
                 <div>
                   <button type="submit" disabled={loading} className="w-full flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium text-white bg-[#A09167]/90 hover:bg-[#A09167] focus:outline-none disabled:opacity-50 cursor-pointer">
                     {loading ? dictionary.login_page.logging_in_button : dictionary.login_page.submit_button}
