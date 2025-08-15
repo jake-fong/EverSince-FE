@@ -1,6 +1,7 @@
+import { Suspense } from 'react';
 import { getDictionary } from '@/app/lib/dictionaries';
 import { Locale } from '@/app/lib/locale';
-import ResetView from './resetView';
+import ResetPasswordView from './resetView';
 
 export default async function ResetPasswordPage({ params }: { params: Promise<{ locale: Locale }> }) {
 	
@@ -8,5 +9,9 @@ export default async function ResetPasswordPage({ params }: { params: Promise<{ 
 
   const dictionary = await getDictionary(locale);
 
-  return <ResetView dictionary={dictionary} locale={locale} />;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResetPasswordView dictionary={dictionary} locale={locale} />
+    </Suspense>
+  );
 }
