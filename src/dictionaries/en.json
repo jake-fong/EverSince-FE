@@ -114,14 +114,14 @@
 
   "forgot_password_page": {
     "title": "Forgot Password?",
-    "subtitle": "Enter your email to receive a password reset link.",
+    "subtitle": "Enter your email to reset your password.",
     "email_label": "Email address",
     "error_email_required": "Please enter your email address.",
     "error_reset_failed": "Failed to send password reset link. Please try again.",
     "error_unexpected": "An unexpected error occurred. Please try again.",
-    "success_message": "If an account with that email exists, we've sent a password reset link to it.",
+    "success_message": "Check your inbox for the reset password email",
     "loading_button": "Sending...",
-    "submit_button": "Send Reset Link",
+    "submit_button": "Reset Password",
     "back_to_login": "Back to Login"
   },
   

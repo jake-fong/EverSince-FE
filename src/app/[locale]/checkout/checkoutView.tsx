@@ -99,7 +99,6 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         body: JSON.stringify({
           orderID: data.orderID,
           cartItems: cartItems,
-          //user: user,
           appliedPromo: appliedPromo,
           locale: locale
         }),
@@ -145,7 +144,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
               <p className="text-neutral-700">{dictionary.checkout_page.auth_required_message_redirecting}</p>
               <button
                 onClick={() => router.push(`/${locale}/auth/login`)}
-                className="mt-6 text-white text-sm px-6 py-2 bg-[#A09167]/90 hover:bg-[#A09167]"
+                className="mt-6 text-white text-sm px-6 py-2 bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer"
             >
                 {dictionary.checkout_page.go_to_login_button}
               </button>
