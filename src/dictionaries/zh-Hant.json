@@ -114,14 +114,14 @@
 
   "forgot_password_page": {
     "title": "忘記密碼？",
-    "subtitle": "輸入您的電子郵件以接收重設密碼連結。",
+    "subtitle": "輸入您的電子郵件以重設您的帳號密碼。",
     "email_label": "電子郵件地址",
     "error_email_required": "請輸入您的電子郵件地址。",
     "error_reset_failed": "發送重設密碼連結失敗。請重試。",
     "error_unexpected": "發生意外錯誤。請重試。",
-    "success_message": "如果該電子郵件存在帳戶，我們已發送重設密碼連結至該信箱。",
+    "success_message": "我們已發送重設密碼電郵至您的信箱。",
     "loading_button": "發送中...",
-    "submit_button": "發送重設連結",
+    "submit_button": "重設密碼",
     "back_to_login": "返回登入"
   },
 
