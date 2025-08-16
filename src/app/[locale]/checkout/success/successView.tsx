@@ -153,7 +153,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
       <p className="text-base text-neutral-600 mb-8">{dictionary.thank_you_message}</p>
       {confirmedItems.length > 0 ? (
         <div className="bg-neutral-100 p-8 shadow-xl w-full max-w-md mb-8">
-          <h4 className="font-medium mb-4 text-neutral-800 border-b pb-2">{dictionary.order_summary_title}</h4>
+          <h4 className="font-medium mb-4 text-neutral-800 border-b-neutral-300 pb-2">{dictionary.order_summary_title}</h4>
           <ul className="space-y-3 mb-4">
             {confirmedItems.map((item: CartItem) => (
               <li key={item.id} className="flex justify-between items-center space-x-3 text-neutral-700 text-sm ">
@@ -165,7 +165,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
               </li>
             ))}
           </ul>
-          <div className="flex justify-between items-center text-base font-semibold pt-4 border-t">
+          <div className="flex justify-between items-center text-base font-semibold pt-4 border-t-neutral-300">
             <span>{dictionary.total_paid_label}</span>
             <span>${totalAmount.toFixed(2)}</span>
           </div>
