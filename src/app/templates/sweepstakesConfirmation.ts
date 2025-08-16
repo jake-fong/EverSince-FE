@@ -61,8 +61,8 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
 
       <body style="margin: 0; padding: 0; background-color: #f4f4f4;">
         <center style="width: 100%; background-color: #f4f4f4; table-layout: fixed; padding-top: 50px; padding-bottom: 50px;">
-          <div style="max-width: 600px; margin: 0 auto;">
-            <table align="center" border="0" cellpadding="0" cellspacing="0" class="main-content" style="background-color: #ffffff; margin: 0 auto; overflow: hidden;">
+          <div style="width: 600px; max-width: 600px; margin: 0 auto;">
+            <table width="600" align="center" border="0" cellpadding="0" cellspacing="0" class="main-content" style="background-color: #ffffff; width: 600px; max-width: 600px; margin: 0 auto; overflow: hidden;">
               <tr>
                 <td class="header" style="padding: 10px; text-align: center;">
                   <img src="https://production-eversince-upload.s3.ap-east-1.amazonaws.com/logo_dark_mode_0aa2533fc5.png" alt="EverSince Inc. Logo" width="60" style="display: block; margin: 0 auto; border: 0;">
@@ -72,9 +72,9 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
               <tr>
                 <td class="content" style="padding: 0px 30px 0px;">
                   <p style="font-size: 14px; font-family: 'Nunito San', Arial, san-serif">Order ID: ${orderDetails.orderId}</p>
-                  <h1 style="color: #A09167; font-size: 28px; font-family: 'Nunito Sans', Arial sans-serif; text-align: center; margin-bottom: 20px;">Thank you for your support!</h1>
+                  <h1 style="color: #A09167; font-size: 48px; font-family: 'Nunito Sans', Arial sans-serif; text-align: center; margin-bottom: 20px;">Thank You!</h1>
                   <p style="font-size: 14px; font-family: 'Nunito Sans', Arial, sans-serif;">Hi ${orderDetails.customerName},</p>
-                  <p style="font-size: 14px; margin: 0 0 20px; font-family: 'Nunito Sans', sans-serif;">You have successfully entered into the following sweepstakes with the chance to win an amazing experience!</p>
+                  <p style="font-size: 14px; margin: 0 0 20px; font-family: 'Nunito Sans', sans-serif;">You have successfully entered into the <strong>"${orderDetails.experiences[0].name}"</strong> sweepstakes with the chance to win an amazing experience!</p>
                   
                   <p style="font-size: 14px; margin: 20px 0 20px; font-family: 'Nunito Sans', sans-serif;">Here is your order summary:</p>
 
@@ -95,7 +95,7 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
                     </tfoot>
                   </table>
 
-                  <p style="font-size: 14px; font-family: 'Nunito Sans', Arial, sans-serif; margin-bottom: 21px;">Wishes you the best of luck in the upcoming draw! </p>
+                  <p style="font-size: 14px; font-family: 'Nunito Sans', Arial, sans-serif; margin-bottom: 21px;">Thank you for supporting a worthy cause and we wish you the best of luck in the upcoming draw! </p>
 
                   <p style="font-size: 14px; font-family: 'Nunito Sans', Arial, sans-serif; margin: 0px 0 0;">Sincerely Yours,</p>	
                   <p style="font-size: 14px; font-family: 'Nunito Sans', Arial, sans-serif; margin: 0px 0 0;">EverSince Concierge Team</p>
