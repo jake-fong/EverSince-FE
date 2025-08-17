@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Locale } from '../../lib/locale';
+import { Locale } from '../../../lib/locale';
 import { useCart } from '../../../context/cartContext';
 import { useAuth } from '../../../context/authContext';
 import { LanguageSwitcher } from './languageSwitcher';

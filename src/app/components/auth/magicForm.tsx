@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Magic } from 'magic-sdk';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 import { useAuth } from '@/context/authContext';
 
 interface MagicSDKError extends Error {

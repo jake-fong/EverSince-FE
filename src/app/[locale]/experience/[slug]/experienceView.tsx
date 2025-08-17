@@ -6,7 +6,7 @@ import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import useEmblaCarousel from 'embla-carousel-react';
 import Masonry from 'react-masonry-css';
 import { useCart } from '@/context/cartContext';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 import { Experience, CartItem } from '@/app/core/types';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';

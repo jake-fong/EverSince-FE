@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Locale } from "@/app/lib/locale";
+import { Locale } from "@/lib/locale";
 
 interface FooterProps {
   dictionary: {

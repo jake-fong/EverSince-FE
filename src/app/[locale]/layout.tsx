@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from "@vercel/analytics/next"
 import "@/app/styles/globals.css";
-import { Locale } from "../lib/locale";
+import { Locale } from "../../lib/locale";
 import { CartProvider } from '../../context/cartContext';
 import { AuthProvider } from '../../context/authContext';
 import { roboto, nunito_sans } from "@/app/styles/fonts";

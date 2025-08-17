@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '../../components/navigation/nav';
 import Footer from '../../components/footer/footer';
-import { Locale } from '../../lib/locale';
+import { Locale } from '../../../lib/locale';
 import { useAuth } from '../../../context/authContext';
 
 // This interface should matches the data returned by Strapi's /api/experiences

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
-import { type Locale } from '@/app/lib/locale';
+import { type Locale } from '@/lib/locale';
 import { Experience } from '@/app/core/types';
 import Nav from '@/app/components/navigation/nav';
 import BannerCarousel from '@/app/components/homepage/homeCarousel';

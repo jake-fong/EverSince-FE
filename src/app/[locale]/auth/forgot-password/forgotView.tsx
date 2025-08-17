@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { type Dictionary } from '@/app/lib/dictionaries';
-import { type Locale } from '@/app/lib/locale';
+import { type Dictionary } from '@/lib/dictionaries';
+import { type Locale } from '@/lib/locale';
 import AuthNav from '@/app/components/navigation/authNav';
 import AuthFooter from '@/app/components/footer/authFooter';
 

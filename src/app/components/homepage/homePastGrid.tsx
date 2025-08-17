@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Experience } from '@/app/core/types';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 
 interface HomePastGridProps {
   experiences: Experience[];

@@ -1,7 +1,7 @@
 'use client';
 
 import { BlocksRenderer, BlocksContent } from '@strapi/blocks-react-renderer';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
 

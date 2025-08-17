@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getDictionary } from '../../../lib/dictionaries';
-import { Locale } from '../../../lib/locale';
+import { getDictionary } from '../../../../lib/dictionaries';
+import { Locale } from '../../../../lib/locale';
 import { Experience } from '@/app/core/types';
 import ExperienceView from './experienceView'; // Corrected: Import ExperienceView
 

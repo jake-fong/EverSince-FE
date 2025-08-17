@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { useStripe, useElements, PaymentElement } from "@stripe/react-stripe-js";
 import { User, AppliedPromo, CartItem } from '@/app/core/types';
-import { Locale } from '@/app/lib/locale'
+import { Locale } from '@/lib/locale'
 
 interface StripeElementProps {
 	totalAmount: number;

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Experience } from '@/app/core/types';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 
 interface ExperienceGridViewProps {
   experiences: Experience[];

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getDictionary } from '@/app/lib/dictionaries';
-import { Locale } from '@/app/lib/locale';
+import { getDictionary } from '@/lib/dictionaries';
+import { Locale } from '@/lib/locale';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
 import PrivacyView from './privacyView';
 

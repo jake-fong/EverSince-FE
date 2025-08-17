@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { getDictionary } from '../../../lib/dictionaries';
-import { Locale } from '../../../lib/locale';
+import { getDictionary } from '../../../../lib/dictionaries';
+import { Locale } from '../../../../lib/locale';
 
 export default async function StaticEmailConfirmationPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
