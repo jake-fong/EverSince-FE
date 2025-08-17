@@ -542,7 +542,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               <div className="w-full lg:w-2/3">
                 {images && images.length > 0 && (
                     <div className="relative">
-                      <div className="embla shadow-2xl mb-8" ref={emblaRef}>
+                      <div className="embla shadow-2xl mb-4 sm:mb-8" ref={emblaRef}>
                         <div className="embla__container">
                           {images.map((img) => (
                             <div key={img.url} className="embla__slide">
@@ -556,22 +556,22 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
                       {/* Previous Button */}
                       <button 
-                        className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full cursor-pointer z-10" 
+                        className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-1 sm:p-2 rounded-full cursor-pointer z-10" 
                         onClick={scrollPrev}
                         aria-label="Previous slide"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 sm:w-6 sm:h-6">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
                       </button>
 
                       {/* Next Button */}
                       <button 
-                        className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full cursor-pointer z-10" 
+                        className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-1 sm:p-2 rounded-full cursor-pointer z-10" 
                         onClick={scrollNext}
                         aria-label="Next slide"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 sm:w-6 sm:h-6">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                       </button>
@@ -596,13 +596,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                   <div className="bg-neutral-100 shadow-xl mb-8">
                     <div className="flex border-b border-neutral-200">
                       {tabs.map((tab) => (
-                        <h6 key={tab.id} className={`flex-1 py-4 px-2 text-xs sm:text-sm font-medium text-center focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-neutral-800 bg-neutral-200' : 'text-neutral-800'}`} onClick={() => setActiveTabId(tab.id)}>
+                        <h6 key={tab.id} className={`flex-1 py-4 px-2 text-sm font-medium text-center focus:outline-none transition-colors duration-200 ease-in-out cursor-pointer ${ activeTabId === tab.id ? 'text-neutral-800 bg-neutral-200' : 'text-neutral-800'}`} onClick={() => setActiveTabId(tab.id)}>
                           {tab.title}
                         </h6>
                       ))}
                     </div>
                     {currentTabContent && (
-                      <div className="prose lg:prose-xl text-sm font-medium p-4 sm:p-8 max-w-none min-h-[300px] overflow-y-auto">
+                      <div className="prose lg:prose-xl text-sm font-medium p-6 sm:p-8 max-w-none min-h-[300px] overflow-y-auto">
                         <BlocksRenderer content={currentTabContent} />
                         {activeTabId === 'luminary-desc' && luminaryProfilePicUrl && (
                           <div className="mt-8 flex justify-center">

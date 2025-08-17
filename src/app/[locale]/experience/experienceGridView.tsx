@@ -138,26 +138,27 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
-      <main className="p-4 sm:p-6 lg:p-8">
-        <div className="flex justify-center sm:justify-start items-center flex-wrap gap-2 mb-6">
-          {filters.map(filter => (
-            <button
-              key={filter.key}
-              onClick={() => {
-                // Update the URL's search parameter to trigger a re-render
-                const newSearchParams = new URLSearchParams(searchParams.toString());
-                newSearchParams.set('filter', filter.key);
-                router.push(`?${newSearchParams.toString()}`);
-              }}
-              className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors duration-200 ${
-                activeFilter === filter.key
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
-              }`}
-            >
-              {filter.label}
-            </button>
-          ))}
+      <main className="p-4 sm:py-6">
+        <div className="w-full">
+          <div className="flex flex-row flex-wrap sm:flex-nowrap gap-2 mb-4">
+            {filters.map(filter => (
+              <button
+                key={filter.key}
+                onClick={() => {
+                  const newSearchParams = new URLSearchParams(searchParams.toString());
+                  newSearchParams.set('filter', filter.key);
+                  router.push(`?${newSearchParams.toString()}`);
+                }}
+                className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors duration-200 flex-shrink-0
+                  ${activeFilter === filter.key
+                    ? 'text-white bg-neutral-900'
+                    : 'text-neutral-700 bg-neutral-100 hover:bg-neutral-300'
+                  }`}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {filteredAndSortedExperiences.length > 0 ? (
