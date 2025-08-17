@@ -138,8 +138,8 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
-      <main className="p-8">
-        <div className="flex justify-start items-center flex-wrap gap-2 mb-6">
+      <main className="p-4 sm:p-6 lg:p-8">
+        <div className="flex justify-center sm:justify-start items-center flex-wrap gap-2 mb-6">
           {filters.map(filter => (
             <button
               key={filter.key}
@@ -149,7 +149,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                 newSearchParams.set('filter', filter.key);
                 router.push(`?${newSearchParams.toString()}`);
               }}
-              className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer ${
+              className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors duration-200 ${
                 activeFilter === filter.key
                   ? 'bg-neutral-900 text-white'
                   : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
@@ -161,7 +161,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
         </div>
 
         {filteredAndSortedExperiences.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
             {filteredAndSortedExperiences.map((experience) => {
               const imageUrl = experience.experienceImage?.[0]?.url;
               const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
@@ -176,15 +176,15 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                       alt={imageAlt}
                       width={600}
                       height={400}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-4 bg-white">
-                    <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-9">
+                    <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[45px]">
                       {experience.title}
                     </h6>
-                    {luminaryName && <p className="text-sm font-medium text-neutral-800 mt-2">{luminaryName}</p>}
-                    {charityName && <p className="text-[13px] font-medium text-neutral-600">{expGridDict.supporting_text} {charityName}</p>}
+                    {luminaryName && <p className="text-sm font-medium text-neutral-800 mt-2 truncate">{luminaryName}</p>}
+                    {charityName && <p className="text-[13px] font-medium text-neutral-600 truncate">{expGridDict.supporting_text} {charityName}</p>}
                   </div>
                 </Link>
               );

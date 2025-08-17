@@ -47,11 +47,11 @@ export default function BannerCarousel({ banners, locale }: { banners: Banner[],
                     style={{ objectFit: 'cover' }}
                     priority={index === 0}
                   />
-                  <div className="absolute inset-0 flex flex-col items-start justify-end bg-black/30 text-center text-white p-8 ">
-                    <div className="text-3xl font-normal">
+                  <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-black/60 to-transparent text-left text-white p-4 md:p-8 lg:p-12">
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-normal">
                       <BlocksRenderer content={banner.heroHeading} />
                     </div>
-                    <div className="text-base">
+                    <div className="text-sm md:text-base">
                       <BlocksRenderer content={banner.heroText} />
                     </div>
                   </div>

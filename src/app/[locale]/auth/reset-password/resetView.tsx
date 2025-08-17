@@ -108,7 +108,7 @@ export default function ResetView({
         <AuthNav locale={locale} />
         
         <div className="flex-grow flex items-center justify-center p-4">
-          <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
+          <div className="w-full max-w-md p-6 sm:p-8 space-y-6 bg-neutral-100 shadow-xl">
             <div className="w-full text-center">
               <Image
                 src="/logo/logo-dark.png"
@@ -117,8 +117,8 @@ export default function ResetView({
                 width={50}
                 className='mx-auto'
               />
-              <h2 className="text-2xl font-normal text-neutral-800">{dictionary.reset_password_page.title}</h2>
-              <p className="text-sm font-medium text-neutral-600">{dictionary.reset_password_page.subtitle}</p>
+              <h2 className="mt-4 text-xl sm:text-2xl font-normal text-neutral-800">{dictionary.reset_password_page.title}</h2>
+              <p className="text-xs sm:text-sm font-medium text-neutral-600">{dictionary.reset_password_page.subtitle}</p>
             </div>
 
             {code && !message ? (
@@ -147,7 +147,7 @@ export default function ResetView({
             {message && (
                 <div className="space-y-4">
                   <p className="text-sm text-center text-green-600">{message}</p>
-                  <p className="text-sm text-center text-neutral-600">
+                  <p className="text-xs sm:text-sm text-center text-neutral-600">
                       <Link href={`/${locale}/auth/login`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                           {dictionary.reset_password_page.back_to_login}
                       </Link>

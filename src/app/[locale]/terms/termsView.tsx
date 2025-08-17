@@ -67,10 +67,10 @@ export default function TermsOfUseView({ termsData, dictionary, locale }: TermsO
       <main>
         {/* Content Section */}
         <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
-          <h3 className="text-xl text-left mb-4">
+          <h1 className="text-2xl text-neutral-800 font-medium text-left mb-6 pb-4 border-b border-neutral-300">
             {title}
-          </h3>
-          <div className="prose lg:prose-xl text-sm font-medium mx-auto">
+          </h1>
+          <div className="prose lg:prose-xl text-sm text-800 font-medium max-w-none">
             <BlocksRenderer content={bodyText} />
           </div>
         </div>

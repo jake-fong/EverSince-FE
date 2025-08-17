@@ -74,7 +74,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
       <main>
         {/* Cover Banner with Overlayed Title */}
         {bannerUrl && (
-          <div className="relative w-full h-48">
+          <div className="relative w-full h-56 md:h-64">
             <Image
               src={bannerUrl}
               alt={bannerAlt || 'About Us Banner'}
@@ -83,12 +83,12 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
               priority
             />
             {/* Dark Overlay for Readability */}
-            <div className="absolute inset-0 bg-black/30" />
+            <div className="absolute inset-0 bg-black/40" />
             {/* Centered Title */}
-            <div className="relative h-full flex justify-center items-center">
-              <h3 className="text-xl text-white text-center">
+            <div className="relative h-full flex justify-center items-center px-4">
+              <h1 className="text-2xl font-medium text-white text-center">
                 {title}
-              </h3>
+              </h1>
             </div>
           </div>
         )}
