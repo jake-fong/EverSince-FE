@@ -7,7 +7,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { BlocksRenderer, BlocksContent } from '@strapi/blocks-react-renderer';
 
-// Define the shape of a single banner object for TypeScript
 type Banner = {
   id: number;
   heroHeading: BlocksContent;
@@ -33,13 +32,12 @@ export default function BannerCarousel({ banners, locale }: { banners: Banner[],
       <div className="embla__container">
         {banners.map((banner, index) => {
 
-          // Construct the new link using locale and the experience slug
           const bannerLink = `/${locale}/experience/${banner.experience.slug}`;
           
           return (
             <div className="embla__slide" key={banner.id}>
               <Link href={bannerLink} className="block">
-                <div className="relative w-full aspect-[4/1]">
+                <div className="relative w-full aspect-video sm:aspect-[4/1]">
                   <Image
                     src={banner.heroBanner.url}
                     alt={banner.heroBanner.alternativeText || 'Hero Banner'}
