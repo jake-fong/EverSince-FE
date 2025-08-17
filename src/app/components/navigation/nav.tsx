@@ -186,7 +186,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
         />
       )}
       
-      <nav className="sticky top-0 z-50 flex w-full justify-between items-center px-8 py-4 bg-neutral-800">
+      <nav className="sticky top-0 z-50 flex w-full justify-between items-center px-4 sm:px-8 py-4 bg-neutral-800">
         <div className="flex justify-center items-center space-x-4">
           {/* Hamburger Icon Button */}
           <button onClick={toggleLeftSidebar} aria-label="Open sidebar">
