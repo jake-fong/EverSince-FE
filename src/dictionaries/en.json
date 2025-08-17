@@ -214,8 +214,8 @@
     "countdown": {
       "days": "Days",
       "hours": "Hours",
-      "minutes": "Minutes",
-      "seconds": "Seconds",
+      "minutes": "Mins",
+      "seconds": "Secs",
       "launching_soon": "Launching Soon!"
     },
     "winner_images_not_available": "Images not available"

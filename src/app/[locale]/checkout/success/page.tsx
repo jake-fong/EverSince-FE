@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import { getDictionary } from '../../../lib/dictionaries';
-import { Locale } from '../../../lib/locale';
+import { getDictionary } from '../../../../lib/dictionaries';
+import { Locale } from '../../../../lib/locale';
 import OrderConfirmationClient from './successView';
 
 export default async function OrderConfirmationPage({ params }: { params: Promise<{ locale: Locale }> }) {

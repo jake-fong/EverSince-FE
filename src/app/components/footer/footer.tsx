@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Locale } from "@/app/lib/locale";
+import { Locale } from "@/lib/locale";
 
 interface FooterProps {
   dictionary: {
@@ -11,7 +11,7 @@ interface FooterProps {
     sweepstakes: string;
     fixed_price: string;
     categories: string;
-    locations: string;
+    locations:string;
     aboutUs: string;
     eversince: string;
     press: string;
@@ -29,11 +29,11 @@ export default function Footer({ dictionary, locale }: FooterProps) {
   const copyrightText = dictionary.copyright_notice.replace('{year}', currentYear.toString());
 
   return (
-    <footer className="flex flex-col px-16 py-16 bg-neutral-800 text-white">
+    <footer className="flex flex-col px-6 py-12 md:px-16 bg-neutral-800 text-white">
       
-      <div className="flex flex-row mb-8">
+      <div className="flex flex-col lg:flex-row mb-8">
         {/* Footer Social Icons Section */}
-        <div className="flex flex-col w-1/2 text-sm justify-start space-y-4">
+        <div className="flex flex-col w-full lg:w-1/2 text-sm space-y-4 items-center text-center lg:items-start lg:text-left mb-12 lg:mb-0">
           <div>{dictionary.connect_with_us}</div>
 
           <div className="flex flex-row space-x-4">
@@ -63,7 +63,7 @@ export default function Footer({ dictionary, locale }: FooterProps) {
         </div>
 
         {/* Footer Link Section */}
-        <div className="flex flex-row w-1/2 space-x-24 justify-start">
+        <div className="grid w-full lg:w-1/2 grid-cols-2 sm:grid-cols-3 gap-y-8 text-center sm:text-left">
 
           <div className="flex flex-col space-y-4 text-sm">
             <div className="font-semibold">
@@ -133,7 +133,7 @@ export default function Footer({ dictionary, locale }: FooterProps) {
         
       </div>
 
-      <p className="text-sm">{copyrightText}</p>
+      <p className="text-sm text-center lg:text-left pt-8 mt-8 border-t border-neutral-700">{copyrightText}</p>
     </footer>
   );
 }

@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { type Dictionary } from '../../../lib/dictionaries';
-import { type Locale } from '../../../lib/locale';
-import { useAuth } from '../../../../context/authContext';
-import AuthNav from '../../../components/navigation/authNav';
-import AuthFooter from '../../../components/footer/authFooter';
-import MagicLinkAuthForm from '../../../components/auth/magicForm';
+import { type Dictionary } from '@/lib/dictionaries';
+import { type Locale } from '@/lib/locale';
+import { useAuth } from '@/context/authContext';
+import AuthNav from '@/app/components/navigation/authNav';
+import AuthFooter from '@/app/components/footer/authFooter';
+import MagicLinkAuthForm from '@/app/components/auth/magicForm';
 
 export default function LoginView({ 
   dictionary, 
@@ -150,7 +150,7 @@ export default function LoginView({
         <AuthNav locale={locale} />
         
         <div className="flex-grow flex items-center justify-center p-4">
-          <div className="w-full max-w-md p-8 space-y-6 bg-neutral-100 shadow-xl">
+          <div className="w-full max-w-md p-6 sm:p-8 space-y-6 bg-neutral-100 shadow-xl">
             <div className="w-full text-center">
               <Image
                 src="/logo/logo-dark.png"
@@ -159,8 +159,8 @@ export default function LoginView({
                 width={50}
                 className='mx-auto'
               />
-              <h2 className="text-2xl font-normal text-neutral-800">{dictionary.login_page.title}</h2>
-              <p className="text-sm font-medium text-neutral-600">{dictionary.login_page.subtitle}</p>
+              <h2 className="mt-4 text-xl sm:text-2xl font-normal text-neutral-800">{dictionary.login_page.title}</h2>
+              <p className="text-xs sm:text-sm font-medium text-neutral-600">{dictionary.login_page.subtitle}</p>
             </div>
             <div className="flex border-b border-neutral-300 mb-6">
               <button
@@ -226,7 +226,7 @@ export default function LoginView({
             )}
 
             {activeTab === 'password' && (
-              <p className="text-sm text-center text-neutral-600">
+              <p className="text-xs sm:text-sm text-center text-neutral-600">
                 {dictionary.login_page.no_account_prompt}{' '}
                 <Link href={`/${locale}/auth/register`} className="font-medium text-[#A09167]/90 hover:text-[#A09167] cursor-pointer">
                   {dictionary.login_page.sign_up_link}

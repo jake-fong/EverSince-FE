@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from 'react'
 import { useStripe, useElements, PaymentElement } from "@stripe/react-stripe-js";
-import { User, AppliedPromo, CartItem } from '../../core/types';
-import { Locale } from '../../lib/locale'
+import { User, AppliedPromo, CartItem } from '@/app/core/types';
+import { Locale } from '@/lib/locale'
 
 interface StripeElementProps {
 	totalAmount: number;
@@ -83,10 +83,7 @@ const StripeElement = ({ totalAmount, jwt, user, cartItems, appliedPromo, locale
 			});
 
 			if (error) {
-			// This part will only be reached if there is an immediate error.
-			// If successful, the user is redirected and this code is not run.
 			setErrorMessage(error.message);
-			// Clear local storage if payment fails immediately
 			localStorage.removeItem('pendingOrderCart');
 			localStorage.removeItem('pendingOrderPromo');
 			localStorage.removeItem('pendingOrderLocale');

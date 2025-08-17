@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Locale } from '../../lib/locale';
+import { Locale } from '../../../lib/locale';
 
 interface LanguageSwitcherProps {
   locale: Locale;

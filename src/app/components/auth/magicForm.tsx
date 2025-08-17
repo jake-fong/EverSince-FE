@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Magic } from 'magic-sdk';
-import { Locale } from '../../lib/locale';
-import { useAuth } from '../../../context/authContext';
+import { Locale } from '@/lib/locale';
+import { useAuth } from '@/context/authContext';
 
 interface MagicSDKError extends Error {
   code?: number;
@@ -134,7 +134,7 @@ export default function MagicLinkAuthForm({
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setIsInputFocused(false)}
           className={`
-            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-neutral-400
+            mt-1 block w-full px-3 py-2 bg-white/20 text-sm border border-neutral-300
             placeholder-neutral-300 focus:outline-none
             ${inputTextColorClass}
           `}

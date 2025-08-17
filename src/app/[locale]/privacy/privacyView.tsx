@@ -1,7 +1,7 @@
 'use client';
 
 import { BlocksRenderer, BlocksContent } from '@strapi/blocks-react-renderer';
-import { Locale } from '@/app/lib/locale';
+import { Locale } from '@/lib/locale';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
 
@@ -66,11 +66,11 @@ export default function Privacy({ privacyData, dictionary, locale }: PrivacyView
       <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Content Section */}
-        <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
-          <h3 className="text-xl text-left mb-4">
+        <div className="container mx-auto max-w-4xl px-4 py-12">
+          <h1 className="text-2xl text-neutral-800 font-medium text-left mb-6 pb-4 border-b border-neutral-300">
             {title}
-          </h3>
-          <div className="prose lg:prose-xl text-sm font-medium mx-auto">
+          </h1>
+          <div className="prose lg:prose-xl text-sm text-neutral-800 font-medium max-w-none">
             <BlocksRenderer content={bodyText} />
           </div>
         </div>

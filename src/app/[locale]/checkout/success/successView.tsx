@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useCart } from '../../../../context/cartContext';
 import { useAuth } from '../../../../context/authContext';
 import { CartItem } from '../../../core/types';
-import { Locale } from '../../../lib/locale';
+import { Locale } from '../../../../lib/locale';
 
 interface SuccessViewProps {
   dictionary: {

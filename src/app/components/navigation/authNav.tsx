@@ -1,5 +1,5 @@
 import { LanguageSwitcher } from './languageSwitcher';
-import { Locale } from '../../lib/locale';
+import { Locale } from '../../../lib/locale';
 
 export default function LoginNav({ locale }: { locale: Locale }) {
   return (

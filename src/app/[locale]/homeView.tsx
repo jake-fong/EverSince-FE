@@ -2,21 +2,21 @@
 
 import Link from 'next/link';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
-import Nav from '../components/navigation/nav';
-import BannerCarousel from '../components/homepage/homeCarousel';
-import HomeCurrentGrid from '../components/homepage/homeCurrentGrid';
-import HomeUpcomingGrid from '../components/homepage/homeUpcomingGrid';
-import HomePastGrid from '../components/homepage/homePastGrid';
-import Footer from '../components/footer/footer';
-import { type Locale } from '../lib/locale';
-import { Experience } from '../core/types';
+import { type Locale } from '@/lib/locale';
+import { Experience } from '@/app/core/types';
+import Nav from '@/app/components/navigation/nav';
+import BannerCarousel from '@/app/components/homepage/homeCarousel';
+import HomeCurrentGrid from '@/app/components/homepage/homeCurrentGrid';
+import HomeUpcomingGrid from '@/app/components/homepage/homeUpcomingGrid';
+import HomePastGrid from '@/app/components/homepage/homePastGrid';
+import Footer from '@/app/components/footer/footer';
 
 interface Banner {
   id: number;
   heroHeading: BlocksContent;
   heroText: BlocksContent;
   heroBanner: {
-    url: string;
+    url:string;
     alternativeText: string | null;
   };
   experience: {
@@ -130,10 +130,10 @@ export default function HomeView({
 
       {banners.length > 0 && <BannerCarousel banners={banners} locale={locale} />}
       
-      <div className="py-16">
-        <div className="flex flex-col px-8 pb-12">
-          <div className="flex flex-row w-full justify-between items-center">
-            <h4 className="text-left text-base mb-4 text-black">
+      <div className="py-8 md:py-16">
+        <div className="flex flex-col px-4 md:px-8 pb-8 md:pb-12">
+          <div className="flex flex-row w-full justify-between items-center mb-4">
+            <h4 className="text-left text-lg md:text-xl font-medium text-black">
               {dictionary.homepage.current_experiences_title}
             </h4>
             <Link href={`/${locale}/experience?filter=current`} className="text-sm font-medium text-neutral-800 hover:text-neutral-600 hover:underline">
@@ -149,9 +149,9 @@ export default function HomeView({
             }} />
         </div>
         
-        <div className="flex flex-col px-8 pb-12">
-          <div className="flex flex-row w-full justify-between items-center">
-            <h4 className="text-left text-base mb-4 text-black">
+        <div className="flex flex-col px-4 md:px-8 pb-8 md:pb-12">
+          <div className="flex flex-row w-full justify-between items-center mb-4">
+            <h4 className="text-left text-lg md:text-xl font-medium text-black">
               {dictionary.homepage.upcoming_experiences_title}
             </h4>
             <Link href={`/${locale}/experience?filter=upcoming`} className="text-sm font-medium text-neutral-800 hover:text-neutral-600 hover:underline">
@@ -167,9 +167,9 @@ export default function HomeView({
             }} />
         </div>
 
-        <div className="flex flex-col px-8">
-          <div className="flex flex-row w-full justify-between items-center">
-            <h4 className="text-left text-base mb-4 text-black">
+        <div className="flex flex-col px-4 md:px-8">
+          <div className="flex flex-row w-full justify-between items-center mb-4">
+            <h4 className="text-left text-lg md:text-xl font-medium text-black">
               {dictionary.homepage.past_experiences_title}
             </h4>
             <Link href={`/${locale}/experience?filter=past`} className="text-sm font-medium text-neutral-800 hover:text-neutral-600 hover:underline">
