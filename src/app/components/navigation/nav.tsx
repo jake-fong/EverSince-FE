@@ -274,14 +274,14 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 strokeWidth={1.5}
                 stroke="currentColor"
                 className="w-6 h-6"
-                strokeLinecap="round" 
+                strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="14 17 9 12 14 7" />
-                <line x1="9" y1="12" x2="21" y2="12" />
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" y1="12" x2="3" y2="12" />
               </svg>
-              <span className="sr-only">{dictionary.navigation.logout || 'Logout'}</span>
+              <span className="sr-only">{dictionary.navigation.login}</span>
             </button>
           ) : (
             // Login Icon when logged out
@@ -293,14 +293,14 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 strokeWidth={1.5}
                 stroke="currentColor"
                 className="w-6 h-6"
-                strokeLinecap="round"
+                strokeLinecap="round" 
                 strokeLinejoin="round"
               >
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                <polyline points="10 17 15 12 10 7" />
-                <line x1="15" y1="12" x2="3" y2="12" />
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="14 17 9 12 14 7" />
+                <line x1="9" y1="12" x2="21" y2="12" />
               </svg>
-              <span className="sr-only">{dictionary.navigation.login}</span>
+              <span className="sr-only">{dictionary.navigation.logout || 'Logout'}</span>
             </Link>
           )}
         </div>
