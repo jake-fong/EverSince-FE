@@ -138,27 +138,26 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
-      <main className="p-4 sm:py-6">
-        <div className="w-full">
-          <div className="flex flex-row flex-wrap sm:flex-nowrap gap-2 mb-4">
-            {filters.map(filter => (
-              <button
-                key={filter.key}
-                onClick={() => {
-                  const newSearchParams = new URLSearchParams(searchParams.toString());
-                  newSearchParams.set('filter', filter.key);
-                  router.push(`?${newSearchParams.toString()}`);
-                }}
-                className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors duration-200 flex-shrink-0
-                  ${activeFilter === filter.key
-                    ? 'text-white bg-neutral-900'
-                    : 'text-neutral-700 bg-neutral-100 hover:bg-neutral-300'
-                  }`}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+
+      <main className="max-w-screen p-4 sm:py-6">
+        <div className="flex flex-nowrap w-full justify-start overflow-auto mb-4 gap-x-2 no-scrollbar">
+          {filters.map(filter => (
+            <button
+              key={filter.key}
+              onClick={() => {
+                const newSearchParams = new URLSearchParams(searchParams.toString());
+                newSearchParams.set('filter', filter.key);
+                router.push(`?${newSearchParams.toString()}`);
+              }}
+              className={`px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors duration-200 flex-shrink-0
+                ${activeFilter === filter.key
+                  ? 'text-white bg-neutral-900'
+                  : 'text-neutral-700 bg-neutral-100 hover:bg-neutral-300'
+                }`}
+            >
+              {filter.label}
+            </button>
+          ))}
         </div>
 
         {filteredAndSortedExperiences.length > 0 ? (
@@ -177,11 +176,11 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                       alt={imageAlt}
                       width={600}
                       height={400}
-                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-48 object-cover transition-transform duration-300"
                     />
                   </div>
                   <div className="p-4 bg-white">
-                    <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[45px]">
+                    <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[30px] sm:min-h-[45px]">
                       {experience.title}
                     </h6>
                     {luminaryName && <p className="text-sm font-medium text-neutral-800 mt-2 truncate">{luminaryName}</p>}
@@ -197,6 +196,7 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
           </div>
         )}
       </main>
+
       <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );

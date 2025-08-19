@@ -43,11 +43,11 @@ export default function HomePastGrid({ experiences, locale, dictionary }: HomePa
                 alt={imageAlt}
                 width={600}
                 height={400}
-                className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-48 object-cover transition-transform duration-300"
               />
             </div>
             <div className="p-4 bg-white">
-              <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[45px]">
+              <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[30px] sm:min-h-[45px]">
                 {experience.title}
               </h6>
               {luminaryName && (
