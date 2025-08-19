@@ -2,15 +2,20 @@ import { OrderDetails } from '@/app/core/types';
 
 export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
 
-  const experiencesList = orderDetails.experiences.map(exp => `
+  const experiencesList = orderDetails.experiences.map(exp => {
+    const quantity = exp.quantity || 1;
+    const subtotal = exp.price * quantity;
+    return `
     <tr>
-      <td style="padding: 8px 0; font-size: 14px; font-family: 'Nunito Sans', sans-serif;">
+      <td style="padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: left; vertical-align: top;">
         ${exp.name}<br/>
-        <span style="font-size:13px; font-family: 'Nunito Sans', sans-serif;">Entries: ${exp.entries}</span>
+        <span style="font-size:13px; font-family: 'Nunito Sans', sans-serif;">${exp.description}</span>
       </td>
-      <td style="padding: 8px 0; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right;">US$${exp.price.toFixed(2)}</td>
+      <td style="padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: center; vertical-align: top;">${quantity}</td>
+      <td style="padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; vertical-align: top;">US$${exp.price.toFixed(2)}</td>
+      <td style="padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; vertical-align: top;">US$${subtotal.toFixed(2)}</td>
     </tr>
-  `).join('');
+  `}).join('');
 
   return /* html */`
     <html xmlns="http://www.w3.org/1999/xhtml">
@@ -81,8 +86,10 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
                   <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
                     <thead>
                       <tr>
-                        <th style="padding: 8px 0; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: left; border-bottom: 1px solid #eee;">Experience</th>
-                        <th style="padding: 8px 0; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; border-bottom: 1px solid #eee;">Price</th>
+                        <th style="width: 55%; padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: left; border-bottom: 1px solid #eee;">Experience</th>
+                        <th style="width: 10%; padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: center; border-bottom: 1px solid #eee;">Qty</th>
+                        <th style="width: 17.5%; padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; border-bottom: 1px solid #eee;">Price</th>
+                        <th style="width: 17.5%; padding: 8px 5px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; border-bottom: 1px solid #eee;">Subtotal</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -90,7 +97,7 @@ export const sweepstakesConfirmation = (orderDetails: OrderDetails): string => {
                     </tbody>
                     <tfoot>
                       <tr>
-                        <td colspan="2" style="padding: 8px 0 16px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; border-top: 1px solid #eee;"><strong>Total Amount:</strong> US$${orderDetails.amount.toFixed(2)}</td>
+                        <td colspan="4" style="padding: 8px 5px 16px; font-size: 14px; font-family: 'Nunito Sans', sans-serif; text-align: right; border-top: 1px solid #eee;"><strong>Total Amount:</strong> US$${orderDetails.amount.toFixed(2)}</td>
                       </tr>
                     </tfoot>
                   </table>

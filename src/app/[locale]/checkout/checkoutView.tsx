@@ -170,7 +170,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
           fill="none" 
-          viewBox="0 0 24 24" 
+          viewBox="0 0 24" 
           strokeWidth={2} 
           stroke="currentColor" 
           className="w-4 h-4 mr-2"
@@ -269,45 +269,49 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
               <>
                 {/* --- HEADER FOR THE LIST --- */}
                 <div className="grid grid-cols-12 gap-4 text-xs font-bold text-neutral-500 uppercase pb-1 border-b border-neutral-300 mb-2">
+                  <div className="col-span-7">Experience</div>
                   <div className="col-span-1">Qty</div>
-                  <div className="col-span-8">Experience</div>
-                  <div className="col-span-3 text-right">Price</div>
+                  <div className="col-span-2 text-right">Price</div>
+                  <div className="col-span-2 text-right">Subtotal</div>
                 </div>
 
                 {/* --- CART ITEMS LIST --- */}
                 <ul className="space-y-4 mb-4 flex-grow">
-                  {cartItems.map((item) => (
-                    <li key={item.priceId} className="grid grid-cols-12 gap-4 text-sm items-start">
-                      {/* Quantity Column */}
-                      <div className="col-span-1 font-semibold">
-                        {item.quantity}
-                      </div>
-                      {/* Experience Column */}
-                      <div className="col-span-8">
-                        <h6 className="font-medium leading-tight">{item.name}</h6>
-                        <p className="text-xs text-neutral-600 mt-1">{item.description}</p>
-                      </div>
-                      {/* Price Column */}
-                      <div className="col-span-3 font-semibold text-right">
-                        US${(item.price).toFixed(2)}
-                      </div>
-                    </li>
-                  ))}
+                  {cartItems.map((item) => {
+                    const itemSubtotal = item.price * (item.quantity || 1);
+                    return (
+                      <li key={item.priceId} className="grid grid-cols-12 gap-4 text-sm items-start">
+                        {/* Experience Column */}
+                        <div className="col-span-7">
+                          <h6 className="font-medium leading-tight">{item.name}</h6>
+                          <p className="text-xs text-neutral-600 mt-1">{item.description}</p>
+                        </div>
+                        {/* Quantity Column */}
+                        <div className="col-span-1 font-semibold">
+                          {item.quantity}
+                        </div>
+                        {/* Price Column */}
+                        <div className="col-span-2 font-semibold text-right">
+                          US${(item.price).toFixed(2)}
+                        </div>
+                        {/* Subtotal Column */}
+                        <div className="col-span-2 font-semibold text-right">
+                          US${itemSubtotal.toFixed(2)}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 {/* --- TOTALS SECTION --- */}
-                <div className="flex-shrink-0 pt-4 border-t border-neutral-300 space-y-2">
-                   <div className="flex justify-between items-center text-sm">
-                      <span>{dictionary.cart.subtotal}</span>
-                      <span>US${subtotal.toFixed(2)}</span>
-                  </div>
+                <div className="flex-shrink-0 pt-2 border-t border-neutral-300 space-y-2">
                   {appliedPromo && discountAmount > 0 && (
-                    <div className="flex justify-between items-center text-sm text-green-600">
+                    <div className="flex justify-between items-center text-sm mb-2">
                       <span>{dictionary.cart.discount} ({appliedPromo.value}%):</span>
                       <span>-US${discountAmount.toFixed(2)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-center text-base font-semibold pt-2">
+                  <div className="flex justify-between items-center text-sm font-semibold">
                     <span>{dictionary.checkout_page.total_label}:</span>
                     <span>US${total.toFixed(2)}</span>
                   </div>
