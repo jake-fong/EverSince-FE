@@ -101,13 +101,14 @@ export async function POST(req: NextRequest) {
 			throw new Error(`PayPal payment not completed. Status: ${captureData.status}`);
 		}
 
-		const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
+		const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0) * (item.quantity || 1), 0);
 		
 		const experiencesToSave = cartItems.map((item: CartItem) => ({
 			name: item.name,
 			slug: item.id,
 			type: item.type,
 			price: item.price,
+			quantity: item.quantity,
 			entries: item.type === 'Sweepstakes' ? item.entries : undefined,
 			description: item.description,
 			experienceDocumentId: item.experienceDocumentId,
