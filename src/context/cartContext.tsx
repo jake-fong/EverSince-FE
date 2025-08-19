@@ -12,6 +12,7 @@ interface CartContextType {
   applyPromoCode: (promo: AppliedPromo) => boolean;
   removePromoCode: () => void;
   updateCartItemWithPromo: (itemId: string, newDescription: string, newEntries: number) => void;
+  cartCount: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -63,28 +64,42 @@ export function CartProvider({ children }: CartProviderProps) {
 
   const addToCart = (item: CartItem) => {
     setCartItems((prevItems) => {
-      const existingItem = prevItems.find(cartItem => cartItem.id === item.id);
+      const existingItem = prevItems.find(cartItem => cartItem.priceId === item.priceId);
+      
       if (existingItem) {
-        return prevItems;
+        // Item with the same slug AND price exists, so update quantity.
+        return prevItems.map((cartItem) =>
+          cartItem.priceId === existingItem.priceId
+            ? {
+                ...cartItem,
+                quantity: (cartItem.quantity || 0) + 1,
+                entries: (cartItem.entries || 0) + (item.entries || 0),
+                description: `${(cartItem.entries || 0) + (item.entries || 0)} entries`,
+              }
+            : cartItem
+          );
+      } else {
+        // No item with this specific price exists, so add it as a new line.
+        return [...prevItems, { ...item, quantity: 1 }];
       }
-      return [...prevItems, item];
     });
   };
 
-  const removeFromCart = (itemId: string) => {
+  const removeFromCart = (priceIdToRemove: string) => {
     setCartItems((prevItems) => {
-        const updatedItems = prevItems.filter(item => item.id !== itemId);
+        const updatedItems = prevItems.filter(item => item.priceId !== priceIdToRemove);
         setAppliedPromo(promo => {
-            if (promo) {
-                const stillApplicableItems = updatedItems.filter(
-                    item => promo.applicableItemIds.includes(item.id)
-                );
-                if (stillApplicableItems.length === 0) {
-                    return null;
-                }
-            }
-            return promo;
-        });
+        if (promo) {
+          const stillApplicableItems = updatedItems.filter(
+              item => promo.applicableItemIds.includes(item.id) // Assuming promo is linked to the base id (slug)
+          );
+          // If no items that the promo applied to are left, remove the promo
+          if (stillApplicableItems.length === 0) {
+              return null;
+          }
+        }
+        return promo;
+    });
         return updatedItems;
     });
   };
@@ -118,6 +133,8 @@ export function CartProvider({ children }: CartProviderProps) {
     ));
   };
 
+  const cartCount = cartItems.reduce((total, item) => total + (item.quantity || 0), 0);
+
   const contextValue: CartContextType = {
     cartItems,
     addToCart,
@@ -127,6 +144,7 @@ export function CartProvider({ children }: CartProviderProps) {
     applyPromoCode,
     removePromoCode,
     updateCartItemWithPromo,
+    cartCount,
   };
 
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/cartContext';
 import { useAuth } from '@/context/authContext';
@@ -20,7 +20,6 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
 export default function CheckoutView({ dictionary, locale }: { dictionary: Dictionary, locale: Locale }) {
 	const router = useRouter();
 	
-	const [ total, setTotal ] = useState(0);
 	const { cartItems, appliedPromo } = useCart();
 	const { user, isLoggedIn, isAuthLoaded, jwt } = useAuth();
 	const [ paymentStatus, setPaymentStatus ] = useState<'idle' | 'success' | 'error' | 'loading'>('idle');
@@ -30,11 +29,28 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
   const [ stripeElementsKey, setStripeElementsKey ] = useState(0);
   const [ shouldRedirect, setShouldRedirect ] = useState(false);
 
+  // --- Price Calculations using useMemo ---
+  const subtotal = useMemo(() => {
+    return cartItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
+  }, [cartItems]);
+
+  const discountAmount = useMemo(() => {
+    if (appliedPromo?.type === 'Fixed Price' && subtotal > 0) {
+      return subtotal * (appliedPromo.value / 100);
+    }
+    return 0;
+  }, [appliedPromo, subtotal]);
+
+  const total = useMemo(() => {
+    const finalTotal = subtotal - discountAmount;
+    return finalTotal > 0 ? finalTotal : 0;
+  }, [subtotal, discountAmount]);
+
   useEffect(() => {
     if (isAuthLoaded && !isLoggedIn) {
       const timer = setTimeout(() => {
           setShouldRedirect(true);
-      }, 3000); // 3000 milliseconds = 3 seconds delay
+      }, 3000);
 
       return () => clearTimeout(timer);
     }
@@ -51,11 +67,6 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
       setStripeElementsKey(prevKey => prevKey + 1);
     }
   }, [paymentStatus]);
-
-  useEffect(() => {
-    const calculatedTotal = cartItems.reduce((acc, item) => acc + (item.price || 0), 0);
-    setTotal(calculatedTotal);
-  }, [cartItems]);
 
   useEffect(() => {
     if (cartItems.length === 0 && paymentStatus === 'idle') {
@@ -249,36 +260,63 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
           )}
 				</div>
 
-				{/* Right Column */}
+				{/* Right Column: Order Summary */}
         <div className="bg-neutral-100 p-4 sm:p-6 shadow-xl flex flex-col min-h-full">
-
-          <h3 className="text-lg font-medium text-neutral-800 mb-6">{dictionary.checkout_page.order_summary_heading}</h3>
+          <h3 className="text-lg font-medium text-neutral-800 mb-4">{dictionary.checkout_page.order_summary_heading}</h3>
           
           <div className="flex-grow flex flex-col justify-between">
             {cartItems.length > 0 ? (
-              <ul className="space-y-3 mb-4">
-                {cartItems.map((item) => (
-                  <li key={item.id} className="flex justify-between items-start text-neutral-800 text-sm pb-2 border-b border-neutral-200 gap-x-4">
-                    <div className="flex-1">
-                      <h6 className="text-sm font-medium mb-2">{item.name}</h6>
-                      <div className="text-sm font-semibold text-neutral-600">{item.description}</div>
+              <>
+                {/* --- HEADER FOR THE LIST --- */}
+                <div className="grid grid-cols-12 gap-4 text-xs font-bold text-neutral-500 uppercase pb-1 border-b border-neutral-300 mb-2">
+                  <div className="col-span-1">Qty</div>
+                  <div className="col-span-8">Experience</div>
+                  <div className="col-span-3 text-right">Price</div>
+                </div>
+
+                {/* --- CART ITEMS LIST --- */}
+                <ul className="space-y-4 mb-4 flex-grow">
+                  {cartItems.map((item) => (
+                    <li key={item.priceId} className="grid grid-cols-12 gap-4 text-sm items-start">
+                      {/* Quantity Column */}
+                      <div className="col-span-1 font-semibold">
+                        {item.quantity}
+                      </div>
+                      {/* Experience Column */}
+                      <div className="col-span-8">
+                        <h6 className="font-medium leading-tight">{item.name}</h6>
+                        <p className="text-xs text-neutral-600 mt-1">{item.description}</p>
+                      </div>
+                      {/* Price Column */}
+                      <div className="col-span-3 font-semibold text-right">
+                        US${(item.price).toFixed(2)}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* --- TOTALS SECTION --- */}
+                <div className="flex-shrink-0 pt-4 border-t border-neutral-300 space-y-2">
+                   <div className="flex justify-between items-center text-sm">
+                      <span>{dictionary.cart.subtotal}</span>
+                      <span>US${subtotal.toFixed(2)}</span>
+                  </div>
+                  {appliedPromo && discountAmount > 0 && (
+                    <div className="flex justify-between items-center text-sm text-green-600">
+                      <span>{dictionary.cart.discount} ({appliedPromo.value}%):</span>
+                      <span>-US${discountAmount.toFixed(2)}</span>
                     </div>
-                    <div className="font-semibold text-right flex-shrink-0">US${item.price.toFixed(2)}</div>
-                  </li>
-                ))}
-              </ul>
+                  )}
+                  <div className="flex justify-between items-center text-base font-semibold pt-2">
+                    <span>{dictionary.checkout_page.total_label}:</span>
+                    <span>US${total.toFixed(2)}</span>
+                  </div>
+                </div>
+              </>
             ) : (
               <p className="text-neutral-600">{dictionary.checkout_page.empty_cart_message}</p>
             )}
-
-            {cartItems.length > 0 && (
-              <div className="flex-shrink-0 flex justify-between items-center text-base font-semibold pt-4 border-t border-neutral-300">
-                <span>{dictionary.checkout_page.total_label}:</span>
-                <span>US${total.toFixed(2)}</span>
-              </div>
-            )}
           </div>
-
         </div>
 			</div>
 		</div>

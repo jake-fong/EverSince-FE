@@ -21,8 +21,10 @@ export interface CartItem {
   name: string;
   description: string;
   price: number;
+  priceId: string;
   type: 'Fixed Price' | 'Sweepstakes';
   entries?: number;
+  quantity?: number;
 }
 export interface AppliedPromo {
   code: string;
