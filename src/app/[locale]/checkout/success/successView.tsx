@@ -42,7 +42,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
   const [hasProcessed, setHasProcessed] = useState(false);
 
   const totalAmount = useMemo(() => {
-    return confirmedItems.reduce((sum, item) => sum + (item.price || 0), 0);
+    return confirmedItems.reduce((sum, item) => sum + (item.price || 0) * (item.quantity || 1), 0);
   }, [confirmedItems]);
 
   useEffect(() => {
@@ -152,27 +152,47 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
       <h3 className="font-normal text-neutral-800 mb-4">{dictionary.payment_successful_title}</h3>
       <p className="text-base text-neutral-600 mb-8">{dictionary.thank_you_message}</p>
       {confirmedItems.length > 0 ? (
-        <div className="bg-neutral-100 p-8 shadow-xl w-full max-w-md mb-8">
-          <h4 className="font-medium mb-4 text-neutral-800 border-b-neutral-300 pb-2">{dictionary.order_summary_title}</h4>
-          <ul className="space-y-3 mb-4">
+        <div className="bg-neutral-100 p-4 sm:p-6 shadow-xl w-full max-w-2xl mb-8">
+          <h4 className="text-lg font-medium text-neutral-800 mb-4">{dictionary.order_summary_title}</h4>
+          
+          {/* --- HEADER FOR THE LIST --- */}
+          <div className="grid grid-cols-12 gap-4 text-xs font-bold text-neutral-500 uppercase pb-1 border-b border-neutral-300 mb-2">
+            <div className="col-span-1">Qty</div>
+            <div className="col-span-8">Experience</div>
+            <div className="col-span-3 text-right">Price</div>
+          </div>
+
+          {/* --- CONFIRMED ITEMS LIST --- */}
+          <ul className="space-y-4 mb-4">
             {confirmedItems.map((item: CartItem) => (
-              <li key={item.priceId} className="flex justify-between items-center space-x-3 text-neutral-700 text-sm ">
-                <div>
-                  <div className="font-semibold leading-tight mb-1">{item.name}</div>
-                  <div className="text-sm text-neutral-600">{item.description}</div>
+              <li key={item.priceId} className="grid grid-cols-12 gap-4 text-sm items-start">
+                {/* Quantity Column */}
+                <div className="col-span-1 font-semibold">
+                  {item.quantity}
                 </div>
-                <div className="font-semibold">${item.price.toFixed(2)}</div>
+                {/* Experience Column */}
+                <div className="col-span-8">
+                  <h6 className="font-medium leading-tight">{item.name}</h6>
+                  <p className="text-xs text-neutral-600 mt-1">{item.description}</p>
+                </div>
+                {/* Price Column */}
+                <div className="col-span-3 font-semibold text-right">
+                  US${(item.price).toFixed(2)}
+                </div>
               </li>
             ))}
           </ul>
-          <div className="flex justify-between items-center text-base font-semibold pt-4 border-t-neutral-300">
+          
+          {/* --- TOTALS SECTION --- */}
+          <div className="flex justify-between items-center text-base font-semibold pt-4 border-t border-neutral-300">
             <span>{dictionary.total_paid_label}</span>
-            <span>${totalAmount.toFixed(2)}</span>
+            <span>US${totalAmount.toFixed(2)}</span>
           </div>
         </div>
       ) : (
         <p className="text-neutral-600">{dictionary.order_details_unavailable}</p>
       )}
+      
       <Link href={`/${locale}`} className=" text-white py-3 px-8 text-sm font-semibold bg-[#A09167]/90 hover:bg-[#A09167] transition-colors duration-200">
         {dictionary.discover_more_button}
       </Link>

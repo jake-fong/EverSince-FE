@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       throw new Error(`PaymentIntent not successful. Status: ${paymentIntent.status}`);
     }
 
-    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0), 0);
+    const totalAmount = cartItems.reduce((sum: number, item: CartItem) => sum + (item.price || 0) * (item.quantity || 1), 0);
     
     const experiencesToSave = cartItems.map((item: CartItem) => ({
       name: item.name,
