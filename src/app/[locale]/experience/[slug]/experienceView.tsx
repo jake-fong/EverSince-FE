@@ -241,7 +241,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const handleSweepstakesEnterClick = (price: number, entries: number) => {
 
     const initialDescription = `${entries} entries`;
-
+    const priceId = `${experience.slug}-${price}`;
+    
     const item: CartItem = { 
       id: `${experience.slug}`, 
       experienceDocumentId: 
@@ -249,8 +250,11 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
       name: `${experience.title}`, 
       description: initialDescription, 
       price: price, 
+      priceId: priceId,
       type: 'Sweepstakes', 
-      entries: entries };
+      entries: entries,
+      quantity: 1,
+    };
     addToCart(item);
   };
 
@@ -262,7 +266,8 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
         experienceDocumentId: experience.documentId, 
         name: `${experience.title}`, 
         description: `${fixedPrice.quantity} ${expDict.items_text}`, 
-        price: fixedPrice.price, 
+        price: fixedPrice.price,
+        priceId: `${experience.slug}`,
         type: 'Fixed Price' };
       addToCart(item);
     }

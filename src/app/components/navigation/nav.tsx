@@ -42,6 +42,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
   const { 
     cartItems, 
+    cartCount,
     removeFromCart, 
     appliedPromo: appliedCode, 
     applyPromoCode: applyCode, 
@@ -153,7 +154,10 @@ export default function Nav({ dictionary, locale }: NavProps) {
   };
 
   // Calculate totals for display in the cart
-  const subtotal = useMemo(() => cartItems.reduce((acc, item) => acc + (item.price || 0), 0), [cartItems]);
+  const subtotal = useMemo(() => {
+    // Multiply the item's price by its quantity for the correct total
+    return cartItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
+  }, [cartItems]);
 
   const discountAmount = useMemo(() => {
     if (appliedCode?.type === 'Fixed Price') {
@@ -256,9 +260,9 @@ export default function Nav({ dictionary, locale }: NavProps) {
             >
               <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7a1 1 0 00.9 1.3H19m-2 4a1 1 0 100-2 1 1 0 000 2zm-10 0a1 1 0 100-2 1 1 0 000 2z" />
             </svg>
-            {cartItems.length > 0 && ( // Conditionally render badge
-              <span className="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 bg-red-500 text-white text-[11px] rounded-full w-4 h-4 flex items-center justify-center leading-none z-10">
-                {cartItems.length} {/* Display item count */}
+            {cartCount > 0 && (
+              <span className="absolute -top-2 -right-2 flex items-center justify-center h-5 w-5 bg-red-500 text-white text-xs rounded-full">
+                {cartCount}
               </span>
             )}
           </button>
@@ -379,7 +383,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
               <ul className="space-y-6">
                 {cartItems.map((item) => (
                   <li
-                    key={item.id}
+                    key={item.priceId}
                     className="relative flex justify-between items-start text-white text-sm bg-neutral-600 p-3"
                   >
                     <div className="flex flex-row w-full items-start">
@@ -396,7 +400,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
 
                     {/* Delete Button (x) */}
                     <button
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => removeFromCart(item.priceId)}
                       className="absolute top-0 right-0 text-neutral-300 hover:text-white rounded-full p-1 bg-rose-700 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 cursor-pointer"
                       aria-label={`Remove ${item.name} from cart`}
                     >

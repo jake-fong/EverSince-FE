@@ -89,6 +89,7 @@ export async function POST(req: NextRequest) {
       type: item.type,
       price: item.price,
       entries: item.type === 'Sweepstakes' ? item.entries : undefined,
+      quantity: item.quantity,
       description: item.description,
       experienceDocumentId: item.experienceDocumentId,
     }));

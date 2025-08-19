@@ -156,7 +156,7 @@ export default function SuccessView({ dictionary, locale }: SuccessViewProps) {
           <h4 className="font-medium mb-4 text-neutral-800 border-b-neutral-300 pb-2">{dictionary.order_summary_title}</h4>
           <ul className="space-y-3 mb-4">
             {confirmedItems.map((item: CartItem) => (
-              <li key={item.id} className="flex justify-between items-center space-x-3 text-neutral-700 text-sm ">
+              <li key={item.priceId} className="flex justify-between items-center space-x-3 text-neutral-700 text-sm ">
                 <div>
                   <div className="font-semibold leading-tight mb-1">{item.name}</div>
                   <div className="text-sm text-neutral-600">{item.description}</div>
