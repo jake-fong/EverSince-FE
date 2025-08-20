@@ -170,7 +170,7 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
           fill="none" 
-          viewBox="0 0 24" 
+          viewBox="0 0 24 24" 
           strokeWidth={2} 
           stroke="currentColor" 
           className="w-4 h-4 mr-2"
@@ -181,7 +181,6 @@ export default function CheckoutView({ dictionary, locale }: { dictionary: Dicti
       </Link>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-				
         {/* Left Column */}
         <div className="bg-neutral-100 p-4 sm:p-6 shadow-xl">
 

@@ -241,13 +241,13 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const handleSweepstakesEnterClick = (price: number, entries: number) => {
 
     const initialDescription = `${entries} entries`;
+    const name = `${experience.title} - US$${price}`
     const priceId = `${experience.slug}-${price}`;
     
     const item: CartItem = { 
-      id: `${experience.slug}`, 
-      experienceDocumentId: 
-      experience.documentId, 
-      name: `${experience.title}`, 
+      id: `${experience.slug}`,
+      name: name,
+      experienceDocumentId: experience.documentId,
       description: initialDescription, 
       price: price, 
       priceId: priceId,
