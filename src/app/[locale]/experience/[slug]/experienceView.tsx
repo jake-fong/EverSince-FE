@@ -504,15 +504,33 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
                         id="firstName-signup" 
                         type="text" 
                         name="firstName" 
-                        required placeholder={expDict.first_name_placeholder} 
-                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
+                        required placeholder={expDict.first_name_placeholder}
+                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none"
+                        value={firstName}
+                        onChange={(e) => {
+                          const formatted = e.target.value
+                            .split(" ")
+                            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                            .join(" ");
+                          setFirstName(formatted);
+                        }}
+                      />
 
                       <input 
                         id="lastName-signup" 
                         type="text" 
                         name="lastName" 
                         required placeholder={expDict.last_name_placeholder} 
-                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
+                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none"
+                        value={lastName}
+                        onChange={(e) => {
+                          const formatted = e.target.value
+                            .split(" ")
+                            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                            .join(" ");
+                          setLastName(formatted);
+                        }}
+                      />
                     </div>
 
                     <input 
