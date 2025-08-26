@@ -134,8 +134,8 @@ const CountdownTimer = ({ targetDate, dictionary, size = 'large' }: CountdownTim
   });
 
   // Conditionally set styles based on the size prop
-  const numberStyles = size === 'large' ? 'text-5xl md:text-6xl font-base' : 'text-4xl md:text-5xl font-medium';
-  const labelStyles = size === 'large' ? 'text-xs md:text-sm font-semibold' : 'text-[10px] md:text-xs font-semibold';
+  const numberStyles = size === 'large' ? 'text-5xl font-base' : 'text-4xl md:text-5xl font-medium';
+  const labelStyles = size === 'large' ? 'text-xs font-semibold' : 'text-[10px] md:text-xs font-semibold';
 
   const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
     if (value === undefined) return null;
@@ -217,7 +217,7 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
   const experience = experienceData;
   const expDict = dictionary.experiencePage;
   const images = experience.experienceImage;
-  const landingImages = experience.landingPageImage;
+  const landingImage = experience.landingPageImage;
   const sweepstakesPrices = experience.sweepstakesPricing;
   const fixedPrice = experience.fixedPricing;
   const luminaryProfilePicUrl = experience.luminary?.luminaryProfilePic?.url;
@@ -437,123 +437,117 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
       {isUpcoming ? (
         // Upcoming Experience Landing Page
         <main>
-          <div className="flex flex-col lg:flex-row w-full gap-8 px-4 sm:px-8 py-8 md:py-16">
-            {/* Image Column */}
-            <div className="w-full lg:w-1/2 flex justify-center items-center relative h-64 md:h-auto min-h-[300px] lg:min-h-0"> 
-              {landingImages && Array.isArray(landingImages) && landingImages.length > 0 ? (
-                landingImages.map((img: { url: string, alternativeText: string }) => (
-                  <div className="embla__slide relative flex-[0_0_100%] h-full" key={img.url}>
-                    <Image
-                      src={img.url}
-                      alt={img.alternativeText || expDict.landing_page_cover_alt}
-                      fill
-                      className="object-cover"
+          <div className="relative w-full h-screen max-h-[720px]">
+            {/* Background Image */}
+            <Image
+              src={landingImage ? landingImage.url : '/images/default-banner.jpg'}
+              alt={landingImage ? (landingImage.alternativeText || expDict.landing_page_cover_alt) : expDict.landing_page_cover_alt}
+              fill
+              className="object-cover"
+              priority
+            />
+            {/* Gradient Overlay for better text contrast */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent lg:bg-gradient-to-r lg:from-black/70 lg:to-transparent"></div>
+
+            {/* Content Container */}
+            <div className="relative z-10 h-full w-full flex flex-col items-center justify-end gap-8 p-4 text-center sm:p-8 lg:flex-row lg:justify-between lg:p-12 lg:text-left xl:p-24">
+              {/* Text Content */}
+              <div className="w-full lg:w-1/2">
+                <div className="text-3xl font-base text-white sm:text-4xl mb-4">
+                  {experience.landingPageHeading ? <BlocksRenderer content={experience.landingPageHeading} /> : <h1>{expDict.coming_soon}</h1>}
+                </div>
+
+                <div className="prose prose-invert max-w-none text-base font-medium leading-tight text-white mb-8">
+                  {experience.landingPageText ? <BlocksRenderer content={experience.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
+                </div>
+              </div>
+
+              {/* Form Card */}
+              <div className="w-full max-w-md bg-neutral-100 p-6 text-center text-black shadow-xl sm:p-8 lg:min-w-[450px] lg:py-12">
+                <div className="mb-4">Launching in</div>
+                {startDate && 
+                  <div className='mb-8'>
+                    <CountdownTimer 
+                      targetDate={startDate} 
+                      dictionary={expDict.countdown} 
+                      size="large"
                     />
                   </div>
-                ))
-              ) : (
-                <div className="embla__slide relative flex-[0_0_100%] h-full">
-                  <Image
-                    src={'/images/default-banner.jpg'}
-                    alt={expDict.landing_page_cover_alt}
-                    fill
-                    className="object-cover"
-                  />
+                }
+
+                {isSubscribed ? (
+                // Success Message
+                <div className="p-8 text-center">
+                  <h2 className="text-2xl font-bold mb-4">
+                    {expDict.success}
+                  </h2>
+                  <p>
+                    {expDict.success_message}
+                  </p>
                 </div>
-              )}   
-            </div>
+                ) 
+                : 
+                (
+                  // The Sign-up form
+                  <form onSubmit={handleNotifySubmit} className="w-full">
+                    <div className="flex w-full flex-col gap-4">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:gap-x-4">
+                        <input 
+                          id="firstName-signup" 
+                          type="text" 
+                          name="firstName" 
+                          required placeholder={expDict.first_name_placeholder}
+                          className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                          value={firstName}
+                          onChange={(e) => {
+                            const formatted = e.target.value
+                              .split(" ")
+                              .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                              .join(" ");
+                            setFirstName(formatted);
+                          }}
+                        />
 
-            {/* Form Column */}
-            <div className="flex flex-col w-full lg:w-1/2 justify-center items-center bg-neutral-100 shadow-xl p-8 sm:p-12 md:p-16">
-              <div className="text-3xl sm:text-4xl mb-4 text-center">
-                {experience.landingPageHeading ? <BlocksRenderer content={experience.landingPageHeading} /> : <h1>{expDict.coming_soon}</h1>}
-              </div>
-
-              <div className="prose prose-invert lg:prose-xl max-w-2xl text-base sm:text-lg text-black leading-relaxed mx-auto mb-8 text-center">
-                {experience.landingPageText ? <BlocksRenderer content={experience.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
-              </div>
-
-              {startDate && 
-                <div className='mb-8'>
-                  <CountdownTimer 
-                    targetDate={startDate} 
-                    dictionary={expDict.countdown} 
-                    size="large"
-                  />
-                </div>
-              }
-
-              {isSubscribed ? (
-              // Success Message
-              <div className="text-center">
-                <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-4">
-                  {expDict.success}
-                </h2>
-                <p className="text-neutral-700">
-                  {expDict.success_message}
-                </p>
-              </div>
-              ) : (
-                // The original form
-                <form onSubmit={handleNotifySubmit} className="w-full">
-                  <label htmlFor="email-signup" className="sr-only">{expDict.email_placeholder}</label>
-
-                  <div className="flex flex-col w-full gap-4">
-                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-x-4">
-                      <input 
-                        id="firstName-signup" 
-                        type="text" 
-                        name="firstName" 
-                        required placeholder={expDict.first_name_placeholder}
-                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none"
-                        value={firstName}
-                        onChange={(e) => {
-                          const formatted = e.target.value
-                            .split(" ")
-                            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                            .join(" ");
-                          setFirstName(formatted);
-                        }}
-                      />
+                        <input 
+                          id="lastName-signup" 
+                          type="text" 
+                          name="lastName" 
+                          required placeholder={expDict.last_name_placeholder} 
+                          className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                          value={lastName}
+                          onChange={(e) => {
+                            const formatted = e.target.value
+                              .split(" ")
+                              .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                              .join(" ");
+                            setLastName(formatted);
+                          }}
+                        />
+                      </div>
 
                       <input 
-                        id="lastName-signup" 
-                        type="text" 
-                        name="lastName" 
-                        required placeholder={expDict.last_name_placeholder} 
-                        className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none"
-                        value={lastName}
-                        onChange={(e) => {
-                          const formatted = e.target.value
-                            .split(" ")
-                            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                            .join(" ");
-                          setLastName(formatted);
-                        }}
+                        id="email-signup" 
+                        type="email" 
+                        name="email" 
+                        required placeholder={expDict.email_placeholder} 
+                        className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
                       />
+
+                      {formMessage.text && (
+                        <p className={`text-center text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-400' : 'text-green-400'}`}>
+                          {formMessage.text}
+                        </p>
+                      )}
+
+                      <button 
+                        type="submit" 
+                        className="mx-auto w-32 cursor-pointer bg-black px-8 py-3 text-sm font-medium text-white">
+                          {expDict.notify_me_button}
+                      </button>
                     </div>
-
-                    <input 
-                      id="email-signup" 
-                      type="email" 
-                      name="email" 
-                      required placeholder={expDict.email_placeholder} 
-                      className="w-full px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 border-1 border-neutral-300 focus:outline-none" />
-
-                    {formMessage.text && (
-                      <p className={`text-center text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
-                        {formMessage.text}
-                      </p>
-                    )}
-
-                    <button 
-                      type="submit" 
-                      className="px-8 py-3 self-center text-sm text-white bg-neutral-950 font-bold hover:bg-neutral-800 cursor-pointer">
-                        {expDict.notify_me_button}
-                    </button>
-                  </div>
-                </form>
-              )}
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </main>

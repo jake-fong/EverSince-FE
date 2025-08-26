@@ -289,7 +289,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
             </button>
           ) : (
             // Login Icon when logged out
-            <Link href={`${locale}/auth/login`} className="text-white cursor-pointer" aria-label="Login">
+            <Link href={`/${locale}/auth/login`} className="text-white cursor-pointer" aria-label="Login">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
