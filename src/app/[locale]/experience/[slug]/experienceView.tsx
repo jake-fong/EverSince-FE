@@ -446,8 +446,6 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
               className="object-cover"
               priority
             />
-            {/* Gradient Overlay for better text contrast */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent lg:bg-gradient-to-r lg:from-black/70 lg:to-transparent"></div>
 
             {/* Content Container */}
             <div className="relative z-10 h-full w-full flex flex-col items-center justify-end gap-8 p-4 text-center sm:p-8 lg:flex-row lg:justify-between lg:p-12 lg:text-left xl:p-24">
