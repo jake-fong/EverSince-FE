@@ -165,8 +165,8 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
             {filteredAndSortedExperiences.map((experience) => {
               const imageUrl = experience.experienceImage?.[0]?.url;
               const imageAlt = experience.experienceImage?.[0]?.alternativeText || experience.title || expGridDict.experience_image_alt;
-              const luminaryName = experience.luminary?.luminaryName;
-              const charityName = experience.charity?.charityName;
+              const luminaryName = experience.luminary?.luminaryName || "TBC"
+              const charityName = experience.charity?.charityName || "TBC"
 
               return (
                 <Link href={`/${locale}/experience/${experience.slug}`} key={experience.id} className="group block overflow-hidden shadow-xl">
@@ -183,8 +183,8 @@ function GridViewContent({ experiences, dictionary, locale }: ExperienceGridView
                     <h6 className="text-neutral-800 text-[15px] font-medium leading-tight line-clamp-2 min-h-[30px] sm:min-h-[45px]">
                       {experience.title}
                     </h6>
-                    {luminaryName && <p className="text-sm font-medium text-neutral-800 mt-2 truncate">{luminaryName}</p>}
-                    {charityName && <p className="text-[13px] font-medium text-neutral-600 truncate">{expGridDict.supporting_text} {charityName}</p>}
+                    <p className="text-sm font-medium text-neutral-800 mt-2 truncate">{luminaryName}</p>
+                    <p className="text-[13px] font-medium text-neutral-600 truncate">{expGridDict.supporting_text} {charityName}</p>
                   </div>
                 </Link>
               );
