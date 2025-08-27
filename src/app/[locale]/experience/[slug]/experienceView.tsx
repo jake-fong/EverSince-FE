@@ -24,6 +24,7 @@ interface ExperienceViewProps {
       landing_page_cover_alt: string;
       coming_soon: string;
       coming_soon_text: string;
+      coming_soon_form_heading: string;
       launching_in: string;
       first_name_placeholder: string;
       last_name_placeholder: string;
@@ -463,9 +464,10 @@ export default function ExperienceView({ dictionary, experienceData, locale }: E
 
               {/* Form Card */}
               <div className="w-full max-w-md bg-neutral-100 p-6 text-center text-black shadow-xl sm:p-8 lg:min-w-[450px] lg:py-12">
+                <h1 className="text-base text-center mb-4">{expDict.coming_soon_form_heading}</h1>
                 {startDate && 
                   <div className='mb-8'>
-                    <div className="mb-4">{expDict.launching_in}</div>
+                    <div className="mb-4 text-sm text-left">{expDict.launching_in}</div>
                     <CountdownTimer 
                       targetDate={startDate} 
                       dictionary={expDict.countdown} 
