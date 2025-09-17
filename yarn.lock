@@ -363,23 +363,23 @@
     ethers "^6.11.1"
     node-fetch "^2.6.7"
 
-"@magic-sdk/commons@^25.4.2":
-  version "25.4.2"
-  resolved "https://registry.yarnpkg.com/@magic-sdk/commons/-/commons-25.4.2.tgz#c19622aae4b9aea57e340715975e5e2b31f18fa9"
-  integrity sha512-R3wJ1NWa+uDH9+Cc6kLjPDCSkelG3VM9pnuHR0zpE52XxiYaL0IplSG8DsjCqt2FeurTgqlUHGUEFrDHIdXEFQ==
+"@magic-sdk/commons@^26.0.0":
+  version "26.0.0"
+  resolved "https://registry.yarnpkg.com/@magic-sdk/commons/-/commons-26.0.0.tgz#a85189070d581a353121bc231c8594300ae4f1b7"
+  integrity sha512-km0E8JyTppNm4l3OKqVnNgnf9lrJEmoJobByZDuVolIa0pBLwszw2A62YNRxDO29qq24iXCNLsk89vxTGXG7FQ==
 
-"@magic-sdk/provider@^29.4.2":
-  version "29.4.2"
-  resolved "https://registry.yarnpkg.com/@magic-sdk/provider/-/provider-29.4.2.tgz#379fe1af334730d1911e6b9e19223543fa271915"
-  integrity sha512-9PbFC3MGY9ipKy3VjVJBwWJyp6QFmrlzXBvVCp/WE8GBDTs9CHh7naQ5pmrOMCc8d9B15ogLuB5/XXkCR1BQQA==
+"@magic-sdk/provider@^30.0.0":
+  version "30.0.0"
+  resolved "https://registry.yarnpkg.com/@magic-sdk/provider/-/provider-30.0.0.tgz#f329c433209c1b9fb617648ee220a38ffda7c930"
+  integrity sha512-zzIXbzTX/b5iRq43c8vVQDY/GUO891uqEgzXuDVbgs+20yRsUCJFJjvDcU9QC16kQ0tJTMAKHYObWayd5mAYbA==
   dependencies:
-    "@magic-sdk/types" "^24.21.0"
+    "@magic-sdk/types" "^25.0.0"
     eventemitter3 "^4.0.4"
 
-"@magic-sdk/types@^24.21.0":
-  version "24.21.0"
-  resolved "https://registry.yarnpkg.com/@magic-sdk/types/-/types-24.21.0.tgz#4b4104037fc51f42a118255f3859a04a18eb6a88"
-  integrity sha512-FVrGoHknzl+rV3GwQisxOvDu0MriBitzHFc4RGPEGOUianc90EhmJj2IFahMfIlh9YzqASpUV2PYgu96AUL/TA==
+"@magic-sdk/types@^25.0.0":
+  version "25.0.0"
+  resolved "https://registry.yarnpkg.com/@magic-sdk/types/-/types-25.0.0.tgz#c2d24eba115eefa79d1cbfb93233aa756db49fbf"
+  integrity sha512-KTIO98+R2CvJfY9LDD549Cx1EswzNRpTSTL5G4KjP71wOI0dVfq/dTRV+kWzUohzBBH5w5v0gmEy6YB82WRl/A==
 
 "@napi-rs/wasm-runtime@^0.2.11", "@napi-rs/wasm-runtime@^0.2.12":
   version "0.2.12"
@@ -2544,14 +2544,14 @@ loose-envify@^1.4.0:
   dependencies:
     js-tokens "^3.0.0 || ^4.0.0"
 
-magic-sdk@^29.4.2:
-  version "29.4.2"
-  resolved "https://registry.yarnpkg.com/magic-sdk/-/magic-sdk-29.4.2.tgz#884ed515e058601499d22a4a18a720a78aa0309b"
-  integrity sha512-m5DFM+FUxAwDkmG8cuGKp9aIcJfIrI7TUoL5oL2ywumVAPAfBdJys0Udda7nZMJMN0mtHAhYPhqoOSqDU9HvgA==
+magic-sdk@^30.0.0:
+  version "30.0.0"
+  resolved "https://registry.yarnpkg.com/magic-sdk/-/magic-sdk-30.0.0.tgz#84156cc7cf937636b4b0d07f3236185e64eb68b3"
+  integrity sha512-FKrKJw90kvgNC8d3ROst6Y6aahsQDFdXBXkaqwuoDTNoUqy1lvVESGpuwt5fHb5LAtrCsEVbcWKnUm5dk3ouBA==
   dependencies:
-    "@magic-sdk/commons" "^25.4.2"
-    "@magic-sdk/provider" "^29.4.2"
-    "@magic-sdk/types" "^24.21.0"
+    "@magic-sdk/commons" "^26.0.0"
+    "@magic-sdk/provider" "^30.0.0"
+    "@magic-sdk/types" "^25.0.0"
     localforage "^1.7.4"
 
 magic-string@^0.30.18:
