@@ -15,15 +15,16 @@ interface PageProps {
 
 // --- Data Fetching Functions (These are Server Functions) ---
 async function getExperience(slug: string, locale: Locale): Promise<Experience | null> {
-  const refinedApiUrl = `${strapiUrl}/api/experiences?filters[slug][$eq]=${slug}&locale=${locale}&populate[experienceImage]=true&populate[landingPageImage]=true&populate[luminary][populate][luminaryProfilePic]=true&populate[charity][populate][charityProfilePic]=true&populate[sweepstakesPricing]=true&populate[fixedPricing]=true&populate[winner][populate][users_permissions_users]=true&populate[winner][populate][winnerImages]=true`;
+  const refinedApiUrl = `${strapiUrl}/api/experiences?filters[slug][$eq]=${slug}&locale=${locale}&populate[experienceImage]=true&populate[luminary][populate][luminaryProfilePic]=true&populate[charity][populate][charityProfilePic]=true&populate[sweepstakesPricing]=true&populate[fixedPricing]=true&populate[winner][populate][users_permissions_users]=true&populate[winner][populate][winnerImages]=true&populate[landingPage][populate][landingImage]=true&populate[landingHero][populate][landingHeroImage]=true`;
   try {
     const response = await fetch(refinedApiUrl, { next: { revalidate: 60 } });
     if (!response.ok) return null;
+    
     const data = await response.json();
     if (data.data && data.data.length > 0) {
-      // Assuming the API returns an array, take the first element
       return data.data[0];
     }
+    
     return null;
   } catch (error) {
     console.error("Experience fetch error:", error);
