@@ -19,11 +19,12 @@ async function getExperience(slug: string, locale: Locale): Promise<Experience |
   try {
     const response = await fetch(refinedApiUrl, { next: { revalidate: 60 } });
     if (!response.ok) return null;
+    
     const data = await response.json();
     if (data.data && data.data.length > 0) {
-      // Assuming the API returns an array, take the first element
       return data.data[0];
     }
+    
     return null;
   } catch (error) {
     console.error("Experience fetch error:", error);
