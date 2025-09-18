@@ -86,7 +86,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
           </div>
         )}
 
-        <div className="px-24">
+        <div className="px-12 sm:px-24">
           <div className="bg-neutral-50 px-4 py-8 shadow-xl text-center relative z-10 -mt-8">
             {isSubscribed ? (
               <div>
