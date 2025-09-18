@@ -75,7 +75,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
       <div className="max-w-5xl mx-auto">
         
         {heroData?.landingHeroImage && (
-          <div className="relative w-full overflow-hidden rounded-lg shadow-lg aspect-video">
+          <div className="relative w-full overflow-hidden shadow-lg aspect-video">
             <Image
               src={heroData.landingHeroImage.url}
               alt={heroData.landingHeroImage.alternativeText || 'Hero banner image'}
