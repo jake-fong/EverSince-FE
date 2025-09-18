@@ -72,7 +72,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
   return (
     <div className="py-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         
         {heroData?.landingHeroImage && (
           <div className="relative w-full overflow-hidden shadow-lg aspect-video">
