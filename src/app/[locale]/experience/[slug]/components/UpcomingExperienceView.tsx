@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import { Experience } from '@/app/core/types';
 import { Locale } from '@/lib/locale';
-import CountdownTimer from './Countdown';
+import CountdownTimer from './CountdownTimer';
 
 interface UpcomingExperienceViewProps {
     experienceData: Experience;

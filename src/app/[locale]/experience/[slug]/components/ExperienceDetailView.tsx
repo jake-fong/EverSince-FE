@@ -7,7 +7,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { useCart } from '@/context/cartContext';
 import { Experience, CartItem } from '@/app/core/types';
 import { Locale } from '@/lib/locale';
-import CountdownTimer from './Countdown';
+import CountdownTimer from './CountdownTimer';
 import SweepstakesPricing from './SweepstakesPricing';
 import WinnerGallery from './WinnerGallery';
 import FixedPricePurchase from './FixedPricePurchase';
