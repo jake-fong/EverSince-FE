@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import { Experience } from '@/app/core/types';
 import { Locale } from '@/lib/locale';
-import CountdownTimer from './CountdownTimer';
 
 interface UpcomingExperienceViewProps {
     experienceData: Experience;
@@ -13,23 +12,12 @@ interface UpcomingExperienceViewProps {
     dictionary: {
       experiencePage: {
         landing_page_cover_alt: string;
-        coming_soon: string;
-        coming_soon_text: string;
-        coming_soon_form_heading: string;
-        launching_in: string;
         first_name_placeholder: string;
         last_name_placeholder: string;
         email_placeholder: string;
         notify_me_button: string;
         success: string;
         success_message: string;
-        countdown: {
-          days: string;
-          hours: string;
-          minutes: string;
-          seconds: string;
-          launching_soon: string;
-        };
       }
     };
 }
@@ -44,13 +32,8 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
   const handleNotifySubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const currentEmail = formData.get('email');
-    const signupSource = experienceData.title;
-    const signupUrl = window.location.href;
-
-    if (!currentEmail || !firstName || !lastName) {
+    
+    if (!email || !firstName || !lastName) {
       setFormMessage({ text: 'Please fill out all fields.', type: 'error' });
       return;
     }
@@ -58,16 +41,14 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
     try {
       const response = await fetch('/api/klaviyo-subscribe', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: currentEmail,
-          firstName,
-          lastName,
-          locale: locale,
-          signupSource,
-          signupUrl
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            email, 
+            firstName, 
+            lastName, 
+            locale, 
+            signupSource: experienceData.title,
+            signupUrl: window.location.href,
         }),
       });
 
@@ -75,7 +56,6 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to subscribe.');
       }
-
       setIsSubscribed(true);
 
     } catch (error: unknown) {
@@ -87,87 +67,127 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
     }
   };
 
-  const landingImage = experienceData.landingPageImage;
-  const startDate = experienceData.sweepstakesPricing?.startDate;
+  const heroData = experienceData.landingHero;
+  const infoCards = experienceData.landingPage;
 
   return (
-    <div className="relative w-full h-screen max-h-[720px]">
-        <Image
-            src={landingImage?.url ?? '/images/default-banner.jpg'}
-            alt={landingImage?.alternativeText || expDict.landing_page_cover_alt}
-            fill
-            className="object-cover"
-            priority
-        />
-        <div className="relative z-10 h-full w-full flex flex-col items-center justify-end gap-8 p-4 text-center sm:p-8 lg:flex-row lg:justify-between lg:p-12 lg:text-left xl:p-24">
-            <div className="w-full lg:w-1/2">
-                <div className="text-3xl font-base text-white sm:text-4xl mb-4">
-                    {experienceData.landingPageHeading ? <BlocksRenderer content={experienceData.landingPageHeading} /> : <h1>{expDict.coming_soon}</h1>}
+    <div className="py-8">
+      <div className="max-w-5xl mx-auto">
+        
+        {heroData?.landingHeroImage && (
+          <div className="relative w-full overflow-hidden rounded-lg shadow-lg aspect-video">
+            <Image
+              src={heroData.landingHeroImage.url}
+              alt={heroData.landingHeroImage.alternativeText || 'Hero banner image'}
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
+
+        <div className="px-24">
+          <div className="bg-neutral-50 px-4 py-8 shadow-xl text-center relative z-10 -mt-8">
+            {isSubscribed ? (
+              <div>
+                <h2 className="text-2xl font-serif text-neutral-800 mb-2">{expDict.success}</h2>
+                <p className="text-stone-600">{expDict.success_message}</p>
+              </div>
+            ) : (
+              <>
+                <div className="prose prose-stone max-w-xl mx-auto text-center mb-6">
+                  {heroData?.landingHeroTitle && (
+                    <div className="text-3xl mb-2">
+                      {heroData.landingHeroTitle}
+                    </div>
+                  )}
+                  {heroData?.landingHeroText && (
+                    <div>
+                      {heroData.landingHeroText}
+                    </div>
+                  )}
                 </div>
-                <div className="prose prose-invert max-w-none text-base font-medium leading-tight text-white mb-8">
-                    {experienceData.landingPageText ? <BlocksRenderer content={experienceData.landingPageText} /> : <p>{expDict.coming_soon_text}</p>}
-                </div>
-            </div>
-            <div className="w-full max-w-md bg-neutral-100 p-6 text-center text-black shadow-xl sm:p-8 lg:min-w-[450px] lg:py-12">
-                <h1 className="text-base text-center mb-4">{expDict.coming_soon_form_heading}</h1>
-                {startDate && (
-                    <div className='mb-8'>
-                    <div className="mb-4 text-sm text-left">{expDict.launching_in}</div>
-                    <CountdownTimer targetDate={startDate} dictionary={expDict.countdown} size="large" />
-                    </div>
+                <form onSubmit={handleNotifySubmit} className="flex flex-col gap-3 max-w-xl mx-auto">
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      type="text"
+                      name="firstName"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      placeholder={expDict.first_name_placeholder}
+                      required
+                      className="flex-grow border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      name="lastName"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      placeholder={expDict.last_name_placeholder}
+                      required
+                      className="flex-grow border border-stone-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                    />
+                  </div>
+                  <input
+                    type="email"
+                    name="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={expDict.email_placeholder}
+                    required
+                    className="w-full border border-stone-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-neutral-700 hover:bg-neutral-800 text-white text-sm font-medium px-6 py-3 cursor-pointer transition-colors"
+                  >
+                    {expDict.notify_me_button}
+                  </button>
+                </form>
+                {formMessage.text && (
+                  <p className={`mt-4 text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
+                    {formMessage.text}
+                  </p>
                 )}
-                {isSubscribed ? (
-                    <div className="p-8 text-center">
-                    <h2 className="text-2xl font-bold mb-4">{expDict.success}</h2>
-                    <p>{expDict.success_message}</p>
-                    </div>
-                ) : (
-                  <form onSubmit={handleNotifySubmit} className="w-full">
-                    <div className="flex w-full flex-col gap-4">
-                      <div className="flex flex-col gap-4 sm:flex-row sm:gap-x-4">
-                        <input 
-                          id="firstName-signup" 
-                          type="text" 
-                          name="firstName" 
-                          required placeholder={expDict.first_name_placeholder}
-                          className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
-                          value={firstName}
-                          onChange={(e) => setFirstName(e.target.value)}
-                        />
-                        <input 
-                          id="lastName-signup" 
-                          type="text" 
-                          name="lastName" 
-                          required placeholder={expDict.last_name_placeholder} 
-                          className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
-                          value={lastName}
-                          onChange={(e) => setLastName(e.target.value)}
-                        />
-                      </div>
-                      <input 
-                        id="email-signup" 
-                        type="email" 
-                        name="email" 
-                        required placeholder={expDict.email_placeholder} 
-                        className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                      />
-                      {formMessage.text && (
-                        <p className={`text-center text-sm font-semibold ${formMessage.type === 'error' ? 'text-red-400' : 'text-green-400'}`}>
-                          {formMessage.text}
-                        </p>
-                      )}
-                      <button 
-                        type="submit" 
-                        className="mx-auto w-32 cursor-pointer bg-black px-8 py-3 text-sm font-medium text-white">
-                          {expDict.notify_me_button}
-                      </button>
-                    </div>
-                  </form>
-                )}
-            </div>
+              </>
+            )}
+          </div>
         </div>
+        
+        {/* Mapped Informational Cards */}
+        <div className="px-24 flex flex-col gap-4 mt-4">
+            {infoCards && infoCards.map((card, index) => (
+              <div
+                key={card.id}
+                className={`bg-neutral-50 p-6 shadow-xl flex flex-col md:flex-row gap-6 items-center ${
+                  index % 2 !== 0 ? 'md:flex-row-reverse' : ''
+                }`}
+              >
+                {/* Image Section */}
+                {card.landingImage && (
+                  <div className="w-full md:w-1/2 flex-shrink-0">
+                    <Image
+                      src={card.landingImage.url}
+                      alt={card.landingImage.alternativeText || 'Informational image'}
+                      width={400}
+                      height={400}
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* Text Section */}
+                <div className="w-full md:w-1/2 text-center md:text-left">
+                  <div className="text-2xl">{card.landingInfoTitle}</div>
+                  <div className="prose prose-stone max-w-none">
+                    <BlocksRenderer content={card.landingInfoText} />
+                  </div>
+                </div>
+              </div>
+            ))}
+        </div>
+
+      </div>
     </div>
   );
 }

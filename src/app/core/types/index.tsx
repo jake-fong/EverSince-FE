@@ -98,12 +98,24 @@ export interface Experience {
     price: number;
     quantity: number;
   };
-  landingPageImage?: {
-    url: string;
-    alternativeText: string;
-  }
-  landingPageHeading?: BlocksContent;
-  landingPageText?: BlocksContent;
+  landingHero?: {
+    id: number;
+    landingHeroTitle: string;
+    landingHeroText: string;
+    landingHeroImage: {
+      url: string;
+      alternativeText?: string;
+    };
+  };
+  landingPage?: {
+    id: number;
+    landingImage: {
+      url: string;
+      alternativeText?: string;
+    };
+    landingInfoTitle: string;
+    landingInfoText: BlocksContent;
+  }[];
   winner?: {
     users_permissions_users: {
       username: string;
