@@ -72,10 +72,10 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
   return (
     <div className="py-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         
         {heroData?.landingHeroImage && (
-          <div className="relative w-full overflow-hidden shadow-lg aspect-video">
+          <div className="relative w-full overflow-hidden shadow-xl aspect-video">
             <Image
               src={heroData.landingHeroImage.url}
               alt={heroData.landingHeroImage.alternativeText || 'Hero banner image'}
@@ -91,18 +91,18 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
             {isSubscribed ? (
               <div>
                 <h2 className="text-2xl font-serif text-neutral-800 mb-2">{expDict.success}</h2>
-                <p className="text-stone-600">{expDict.success_message}</p>
+                <p className="text-neutral-600">{expDict.success_message}</p>
               </div>
             ) : (
               <>
                 <div className="prose prose-stone max-w-xl mx-auto text-center mb-6">
                   {heroData?.landingHeroTitle && (
-                    <div className="text-3xl mb-2">
+                    <div className="text-2xl mb-2">
                       {heroData.landingHeroTitle}
                     </div>
                   )}
                   {heroData?.landingHeroText && (
-                    <div>
+                    <div className="text-sm">
                       {heroData.landingHeroText}
                     </div>
                   )}
