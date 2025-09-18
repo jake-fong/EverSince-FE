@@ -178,8 +178,8 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
                 {/* Text Section */}
                 <div className="w-full md:w-1/2 text-center md:text-left">
-                  <div className="text-2xl">{card.landingInfoTitle}</div>
-                  <div className="prose prose-stone max-w-none">
+                  <div className="text-xl">{card.landingInfoTitle}</div>
+                  <div className="prose prose-stone max-w-none text-sm">
                     <BlocksRenderer content={card.landingInfoText} />
                   </div>
                 </div>
