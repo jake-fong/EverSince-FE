@@ -200,8 +200,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
                 {/* Text Section */}
                 <div className="w-full md:w-1/2 text-center md:text-left">
-                  {/* These fields might need updating based on your final Strapi schema */}
-                  <div className="text-xl">{/* card.landingInfoTitle */}</div>
+                  <div className="text-xl">{card.landingInfoTitle}</div>
                   <div className="prose prose-stone max-w-none text-sm">
                     <BlocksRenderer content={card.landingInfoText} />
                   </div>
