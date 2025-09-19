@@ -16,7 +16,6 @@ interface Dictionary {
     coming_soon: string;
     coming_soon_text: string;
     coming_soon_form_heading: string;
-    launching_in: string;
     first_name_placeholder: string;
     last_name_placeholder: string;
     email_placeholder: string;
