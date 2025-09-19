@@ -100,7 +100,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
           <div className="bg-neutral-50 px-4 py-8 shadow-xl text-center relative z-10 -mt-8">
             {isSubscribed ? (
               <div>
-                <h2 className="text-2xl font-serif text-neutral-800 mb-2">{expDict.success}</h2>
+                <h2 className="text-2xl font-medium text-neutral-800 mb-2">{expDict.success}</h2>
                 <p className="text-neutral-600">{expDict.success_message}</p>
               </div>
             ) : (
