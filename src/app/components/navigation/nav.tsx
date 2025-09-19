@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { LogOut, LogIn } from "lucide-react";
 import { Locale } from '../../../lib/locale';
 import { useCart } from '../../../context/cartContext';
 import { useAuth } from '../../../context/authContext';
@@ -40,14 +41,14 @@ export default function Nav({ dictionary, locale }: NavProps) {
   const { user, isLoggedIn, logout, isAuthLoaded } = useAuth();
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(false);
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
-  const { 
-    cartItems, 
+  const {
+    cartItems,
     cartCount,
-    removeFromCart, 
-    appliedPromo: appliedCode, 
-    applyPromoCode: applyCode, 
-    removePromoCode: removeAppliedCode, 
-    updateCartItemWithPromo: updateCartItemWithBonus 
+    removeFromCart,
+    appliedPromo: appliedCode,
+    applyPromoCode: applyCode,
+    removePromoCode: removeAppliedCode,
+    updateCartItemWithPromo: updateCartItemWithBonus
   } = useCart();
   const [codeInput, setCodeInput] = useState('');
   const [codeMessage, setCodeMessage] = useState({ type: '', text: '' });
@@ -107,13 +108,13 @@ export default function Nav({ dictionary, locale }: NavProps) {
             setCodeMessage({ type: 'error', text: 'A code is already applied. Please remove it first.' });
         }
         return;
-      } 
+      }
       
       if (promoResponse.status === 404) {
         const referralResponse = await fetch(`${strapiUrl}/api/referral-codes/validate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
+          body: JSON.stringify({
             code: codeInput,
             userId: user?.id
           }),
@@ -142,7 +143,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
           const referralErrorData = await referralResponse.json();
           throw new Error(referralErrorData.error?.message || 'Invalid referral code.');
         }
-      } 
+      }
       
       const promoErrorData = await promoResponse.json();
       throw new Error(promoErrorData.error?.message || 'Invalid code.');
@@ -232,10 +233,10 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 strokeWidth={1.5}
                 stroke="currentColor"
                 className="w-6 h-6"
-                strokeLinecap="round" 
+                strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path  
+                <path
                   d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.438.995s.145.755.438.995l1.003.827c.424.35.534.954.26 1.431l-1.296 2.247a1.125 1.125 0 01-1.37.49l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.127c-.332.183-.582.495-.645.87l-.213 1.281c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.063-.374-.313-.686-.645-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.37-.49l-1.296-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.437-.995s-.145-.755-.437-.995l-1.004-.827a1.125 1.125 0 01-.26-1.431l1.296-2.247a1.125 1.125 0 011.37-.49l1.217.456c.355.133.75.072 1.076-.124.072-.044.146-.087.22-.127.332-.183.582.495.645-.87l.213-1.281z"
                 />
                 <path
@@ -270,41 +271,15 @@ export default function Nav({ dictionary, locale }: NavProps) {
           {/* Account/Logout/Login Icon */}
           {isLoggedIn ? (
             // Logout Icon when logged in
-            <button onClick={handleLogoutClick} className="text-white hover:text-[#A09167] cursor-pointer" aria-label="Logout">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-6 h-6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                <polyline points="10 17 15 12 10 7" />
-                <line x1="15" y1="12" x2="3" y2="12" />
-              </svg>
-              <span className="sr-only">{dictionary.navigation.login}</span>
+            <button onClick={handleLogoutClick} className="text-white hover:text-[#A09167] cursor-pointer" aria-label={dictionary.navigation.logout}>
+              <LogOut className="w-6 h-6" strokeWidth={1.5} />
+              <span className="sr-only">{dictionary.navigation.logout}</span>
             </button>
           ) : (
             // Login Icon when logged out
-            <Link href={`/${locale}/auth/login`} className="text-white cursor-pointer" aria-label="Login">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-6 h-6"
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-              >
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="14 17 9 12 14 7" />
-                <line x1="9" y1="12" x2="21" y2="12" />
-              </svg>
-              <span className="sr-only">{dictionary.navigation.logout || 'Logout'}</span>
+            <Link href={`/${locale}/auth/login`} className="text-white hover:text-[#A09167] cursor-pointer" aria-label={dictionary.navigation.login}>
+              <LogIn className="w-6 h-6" strokeWidth={1.5} />
+              <span className="sr-only">{dictionary.navigation.login}</span>
             </Link>
           )}
         </div>
@@ -418,7 +393,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
           {cartItems.length > 0 && (
             <div className="mt-auto pt-4 border-t border-neutral-700">
               <div className="flex space-x-2">
-                <input 
+                <input
                   type="text"
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
@@ -452,7 +427,7 @@ export default function Nav({ dictionary, locale }: NavProps) {
                 </div>
               </div>
 
-              <Link 
+              <Link
                 href={`/${locale}/checkout`}
                 onClick={toggleRightSidebar}
                 className="block w-full text-center mt-4 py-3 text-sm text-white bg-[#A09167]/90 hover:bg-[#A09167] cursor-pointer">
