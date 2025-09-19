@@ -5,19 +5,27 @@ import Image from 'next/image';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import { Experience } from '@/app/core/types';
 import { Locale } from '@/lib/locale';
+// 1. Import the CountdownTimer component
+import CountdownTimer from './CountdownTimer';
 
 interface UpcomingExperienceViewProps {
     experienceData: Experience;
     locale: Locale;
     dictionary: {
       experiencePage: {
-        landing_page_cover_alt: string;
         first_name_placeholder: string;
         last_name_placeholder: string;
         email_placeholder: string;
         notify_me_button: string;
         success: string;
         success_message: string;
+        countdown: {
+          days: string;
+          hours: string;
+          minutes: string;
+          seconds: string;
+          launching_soon: string;
+        };
       }
     };
 }
@@ -69,6 +77,8 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
   const heroData = experienceData.landingHero;
   const infoCards = experienceData.landingPage;
+  // 3. Get the startDate for the timer
+  const startDate = experienceData.sweepstakesPricing?.startDate;
 
   return (
     <div className="py-8">
@@ -95,7 +105,7 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
               </div>
             ) : (
               <>
-                <div className="prose prose-stone max-w-xl mx-auto text-center mb-6">
+                <div className="prose prose-stone max-w-2xl mx-auto text-center mb-6">
                   {heroData?.landingHeroTitle && (
                     <div className="text-2xl mb-2">
                       {heroData.landingHeroTitle}
@@ -107,6 +117,18 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
                     </div>
                   )}
                 </div>
+
+                {/* This entire block will only render if `startDate` exists */}
+                {startDate && (
+                  <div className='mb-6 max-w-xl mx-auto'>
+                    <CountdownTimer 
+                      targetDate={startDate} 
+                      dictionary={expDict.countdown} 
+                      size="large"
+                    />
+                  </div>
+                )}
+
                 <form onSubmit={handleNotifySubmit} className="flex flex-col gap-3 max-w-xl mx-auto">
                   <div className="flex flex-col sm:flex-row gap-3">
                     <input
@@ -178,7 +200,8 @@ export default function UpcomingExperienceView({ experienceData, dictionary, loc
 
                 {/* Text Section */}
                 <div className="w-full md:w-1/2 text-center md:text-left">
-                  <div className="text-xl">{card.landingInfoTitle}</div>
+                  {/* These fields might need updating based on your final Strapi schema */}
+                  <div className="text-xl">{/* card.landingInfoTitle */}</div>
                   <div className="prose prose-stone max-w-none text-sm">
                     <BlocksRenderer content={card.landingInfoText} />
                   </div>
