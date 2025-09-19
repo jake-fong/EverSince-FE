@@ -19,7 +19,6 @@ interface UpcomingExperienceViewProps {
         notify_me_button: string;
         success: string;
         success_message: string;
-        launching_in: string;
         countdown: {
           days: string;
           hours: string;
