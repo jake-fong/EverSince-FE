@@ -6,7 +6,7 @@ import AboutUsView from './aboutView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-// Type for About Us data from Strapi
+// --- Type for About Us data from Strapi ---
 interface AboutUsData {
   id: number;
   title: string;
@@ -17,6 +17,13 @@ interface AboutUsData {
     url: string;
     alternativeText: string;
   };
+}
+
+// --- PageProps interface exactly like Privacy page ---
+interface PageProps {
+  params: Promise<{
+    locale: Locale;
+  }>;
 }
 
 // --- Data Fetching Function ---
@@ -35,10 +42,10 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
     if (!entry) return null;
 
     return {
-      id: entry.id ?? 0,
-      title: entry.title ?? '',
-      metaTitle: entry.metaTitle ?? '',
-      metaDescription: entry.metaDescription ?? '',
+      id: entry.id,
+      title: entry.title,
+      metaTitle: entry.metaTitle,
+      metaDescription: entry.metaDescription,
       bodyText: Array.isArray(entry.bodyText) ? entry.bodyText : [],
       coverBanner: {
         url: entry.coverBanner?.url ?? '',
@@ -51,13 +58,9 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
   }
 }
 
-// --- Page Component (exactly like Privacy page) ---
-interface PageProps {
-  params: { locale: Locale };
-}
-
+// --- Page Component (identical to Privacy page) ---
 export default async function AboutUsPage({ params }: PageProps) {
-  const { locale } = params;
+  const { locale } = await params;
 
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
