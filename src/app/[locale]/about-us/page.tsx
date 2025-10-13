@@ -19,7 +19,6 @@ interface AboutUsData {
   };
 };
 
-
 interface PageProps {
   params: Promise<{
     locale: Locale;
@@ -28,18 +27,17 @@ interface PageProps {
 
 // --- Data Fetching Function ---
 async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
-  // The API endpoint for a single type is typically the plural name
   const apiUrl = `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`;
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
     if (!response.ok) {
-      console.error("Failed to fetch 'About Us' data.");
+      console.error(`Failed to fetch 'About Us' data for locale: ${locale}`);
       return null;
     }
     const data = await response.json();
-    return data.data || null; // Single types return a single data object
+    return data.data || null;
   } catch (error) {
-    console.error("'About Us' fetch error:", error);
+    console.error(`'About Us' fetch error for locale: ${locale}:`, error);
     return null;
   }
 }
@@ -48,7 +46,6 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
 export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
 
-  // Fetch all necessary data in parallel
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
     getAboutUsData(locale),
@@ -56,10 +53,10 @@ export default async function AboutPage({ params }: PageProps) {
 
   // If no data is found for the about page, return a 404
   if (!aboutData) {
+    console.warn(`No 'About Us' data found for locale: ${locale}. Rendering 404 page.`);
     notFound();
   }
 
-  // Render the Client Component and pass down the server-fetched data as props
   return (
     <AboutUs
       dictionary={dictionary}
