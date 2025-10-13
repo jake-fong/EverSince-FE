@@ -34,8 +34,23 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
       console.error(`Failed to fetch 'About Us' data for locale: ${locale}`);
       return null;
     }
-    const data = await response.json();
-    return data.data || null;
+
+    const resJson = await response.json();
+    const entry = resJson.data;
+
+    if (!entry) return null;
+
+    return {
+      id: entry.id,
+      title: entry.title || '',
+      metaTitle: entry.metaTitle || '',
+      metaDescription: entry.metaDescription || '',
+      bodyText: Array.isArray(entry.bodyText) ? entry.bodyText : [],
+      coverBanner: {
+        url: entry.coverBanner?.url || '',
+        alternativeText: entry.coverBanner?.alternativeText || '',
+      },
+    };
   } catch (error) {
     console.error(`'About Us' fetch error for locale: ${locale}:`, error);
     return null;
