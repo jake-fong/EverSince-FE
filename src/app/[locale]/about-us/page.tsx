@@ -1,70 +1,65 @@
-import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/lib/locale';
+import AboutUs from './aboutView';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
-import AboutUsView from './aboutView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-// --- TypeScript Interfaces for Strapi v5 Data ---
-interface Media {
-  url: string;
-  alternativeText: string;
-}
-
 interface AboutUsData {
+  id: number;
   title: string;
-  coverBanner: Media | null;
   metaTitle: string;
   metaDescription: string;
-  bodyText: BlocksContent | null;
-};
-
-// --- THIS IS THE FIX ---
-// The 'params' object is passed directly, it is not a Promise.
-interface PageProps {
-  params: {
-    locale: Locale;
+  bodyText: BlocksContent; // ✅ Use the proper type
+  coverBanner: {
+    url: string;
+    alternativeText: string;
   };
 }
 
-// --- Data Fetching Function for Strapi v5 ---
-async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
-  const apiUrl = `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`;
-  try {
-    const response = await fetch(apiUrl, { next: { revalidate: 60 } });
-    if (!response.ok) {
-      console.error(`Failed to fetch 'About Us' data for locale: ${locale}, Status: ${response.status}`);
-      return null;
-    }
-    const data: AboutUsData = await response.json();
-    return data || null;
-  } catch (error) {
-    console.error(`'About Us' fetch error for locale: ${locale}:`, error);
-    return null;
-  }
-}
-
-// --- Page Component (Server Component) ---
-export default async function AboutPage({ params }: PageProps) {
-  // --- THIS IS THE FIX ---
-  // We access 'locale' directly from the params object without 'await'.
+export default async function AboutPage({
+  params,
+}: {
+  params: { locale: Locale };
+}) {
   const { locale } = params;
 
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
-    getAboutUsData(locale),
+    (async (): Promise<AboutUsData> => {
+      try {
+        const res = await fetch(
+          `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`,
+          { next: { revalidate: 60 } }
+        );
+        const json = await res.json();
+        const entry = json?.data;
+
+        return {
+          id: entry?.id ?? 0,
+          title: entry?.title ?? '',
+          metaTitle: entry?.metaTitle ?? '',
+          metaDescription: entry?.metaDescription ?? '',
+          bodyText: Array.isArray(entry?.bodyText)
+            ? (entry.bodyText as BlocksContent)
+            : [],
+          coverBanner: {
+            url: entry?.coverBanner?.url ?? '',
+            alternativeText: entry?.coverBanner?.alternativeText ?? '',
+          },
+        };
+      } catch {
+        return {
+          id: 0,
+          title: '',
+          metaTitle: '',
+          metaDescription: '',
+          bodyText: [],
+          coverBanner: { url: '', alternativeText: '' },
+        };
+      }
+    })(),
   ]);
 
-  if (!aboutData) {
-    notFound();
-  }
-
-  return (
-    <AboutUsView
-      dictionary={dictionary}
-      aboutData={aboutData}
-      locale={locale}
-    />
-  );
+  return <AboutUs dictionary={dictionary} aboutData={aboutData} locale={locale} />;
 }

@@ -1,28 +1,23 @@
 'use client';
 
 import Image from 'next/image';
-import { BlocksRenderer, BlocksContent } from '@strapi/blocks-react-renderer';
+import { BlocksContent, BlocksRenderer } from '@strapi/blocks-react-renderer';
 import { Locale } from '@/lib/locale';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
 
-// --- TypeScript Interfaces for Strapi v5 Data ---
-interface Media {
-  url: string;
-  alternativeText: string;
-}
-
 interface AboutUsData {
+  id: number;
   title: string;
-  coverBanner: Media | null;
   metaTitle: string;
   metaDescription: string;
-  bodyText: BlocksContent | null;
-};
+  bodyText: BlocksContent; // ✅ Matches BlocksRenderer
+  coverBanner: {
+    url: string;
+    alternativeText: string;
+  };
+}
 
-// --- THIS IS THE FIX ---
-// This interface now precisely matches the dictionary structure
-// expected by the Nav and Footer components.
 interface AboutViewProps {
   aboutData: AboutUsData;
   dictionary: {
@@ -67,39 +62,33 @@ interface AboutViewProps {
   locale: Locale;
 }
 
-export default function AboutUsView({ aboutData, dictionary, locale }: AboutViewProps) {
-  if (!aboutData) {
-    return null;
-  }
-
+export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProps) {
   const { title, bodyText, coverBanner } = aboutData;
+  const bannerUrl = coverBanner?.url;
+  const bannerAlt = coverBanner?.alternativeText || 'About Us Banner';
 
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main>
-        {coverBanner?.url && (
+        {bannerUrl && (
           <div className="relative w-full h-56 md:h-64">
-            <Image
-              src={coverBanner.url}
-              alt={coverBanner.alternativeText || 'About Us Banner'}
-              fill
-              className="object-cover"
-              priority
-            />
+            <Image src={bannerUrl} alt={bannerAlt} fill className="object-cover" priority />
             <div className="absolute inset-0 bg-black/40" />
             <div className="relative h-full flex justify-center items-center px-4">
-              <h1 className="text-2xl font-medium text-white text-center">
-                {title || ''}
-              </h1>
+              {title && (
+                <h1 className="text-2xl font-medium text-white text-center">{title}</h1>
+              )}
             </div>
           </div>
         )}
 
         <div className="container mx-auto px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            {Array.isArray(bodyText) && bodyText.length > 0 && (
+            {bodyText.length > 0 ? (
               <BlocksRenderer content={bodyText} />
+            ) : (
+              <p className="text-center text-gray-500">Content coming soon.</p>
             )}
           </div>
         </div>
