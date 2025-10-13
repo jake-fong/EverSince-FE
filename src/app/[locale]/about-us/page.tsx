@@ -67,11 +67,14 @@ export default async function AboutUsPage({ params }: PageProps) {
     getAboutUsData(locale),
   ]);
 
-  console.log('AboutUs fetch result', aboutData);
-
   if (!aboutData) {
-    notFound();
-  }
+  console.warn(`About Us data is null for locale: ${locale}`);
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <p>About Us content is not available at the moment.</p>
+    </div>
+  );
+}
 
   return (
     <AboutUsView
