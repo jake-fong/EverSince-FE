@@ -64,6 +64,11 @@ interface AboutViewProps {
 }
 
 export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProps) {
+  // Add a null check for aboutData itself for extra safety
+  if (!aboutData) {
+    return null; // Or return a loading/error component
+  }
+
   const { title, bodyText, coverBanner } = aboutData;
   const bannerUrl = coverBanner?.url;
   const bannerAlt = coverBanner?.alternativeText;
@@ -96,7 +101,8 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            <BlocksRenderer content={bodyText} />
+            {/* THIS IS THE FIX: Check if bodyText is an array before rendering */}
+            {Array.isArray(bodyText) && <BlocksRenderer content={bodyText} />}
           </div>
         </div>
       </main>
