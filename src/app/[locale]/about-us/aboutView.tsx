@@ -71,6 +71,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main>
+        {/* Cover Banner */}
         {bannerUrl && (
           <div className="relative w-full h-56 md:h-64">
             <Image src={bannerUrl} alt={bannerAlt} fill className="object-cover" priority />
@@ -83,6 +84,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
           </div>
         )}
 
+        {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
             {bodyText.length > 0 ? (

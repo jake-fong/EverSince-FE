@@ -5,8 +5,12 @@ import { BlocksContent } from '@strapi/blocks-react-renderer';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-export default async function AboutPage({ params }: { params: { locale: string } }) {
-  const locale = params.locale as Locale;
+export default async function AboutPage({
+  params,
+}: {
+  params: Record<string, string>; // ✅ ESLint-safe type
+}) {
+  const locale: Locale = params.locale as Locale;
 
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
@@ -31,7 +35,9 @@ export default async function AboutPage({ params }: { params: { locale: string }
           title: entry?.title ?? '',
           metaTitle: entry?.metaTitle ?? '',
           metaDescription: entry?.metaDescription ?? '',
-          bodyText: Array.isArray(entry?.bodyText) ? (entry.bodyText as BlocksContent) : [],
+          bodyText: Array.isArray(entry?.bodyText)
+            ? (entry.bodyText as BlocksContent)
+            : [],
           coverBanner: {
             url: entry?.coverBanner?.url ?? '',
             alternativeText: entry?.coverBanner?.alternativeText ?? '',
