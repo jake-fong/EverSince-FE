@@ -77,27 +77,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main>
-        {/* Cover Banner with Overlayed Title */}
-        {bannerUrl && (
-          <div className="relative w-full h-56 md:h-64">
-            <Image
-              src={bannerUrl}
-              alt={bannerAlt || 'About Us Banner'}
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Dark Overlay for Readability */}
-            <div className="absolute inset-0 bg-black/40" />
-            {/* Centered Title */}
-            <div className="relative h-full flex justify-center items-center px-4">
-              {/* Check if title exists before rendering */}
-              <h1 className="text-2xl font-medium text-white text-center">
-                {title}
-              </h1>
-            </div>
-          </div>
-        )}
+        
 
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
