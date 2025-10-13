@@ -28,12 +28,12 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
       console.error(`Failed to fetch About Us for locale: ${locale}`);
       return null;
     }
+
     const json = await response.json();
     const entry = json?.data;
 
     if (!entry) return null;
 
-    // Defensive defaults
     return {
       id: entry.id ?? 0,
       title: entry.title ?? '',
