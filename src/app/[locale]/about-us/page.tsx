@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/lib/locale';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
@@ -27,34 +26,54 @@ interface PageProps {
 }
 
 // --- Data Fetching Function ---
-async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
+async function getAboutUsData(locale: Locale): Promise<AboutUsData> {
   const apiUrl = `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`;
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
-    if (!response.ok) {
-      console.error(`Failed to fetch About Us for locale: ${locale}`);
-      return null;
-    }
-
     const json = await response.json();
     const entry = json?.data;
 
-    if (!entry) return null;
+    // Instead of returning null, return a fallback object
+    if (!entry) {
+      console.warn(`No About Us entry for locale: ${locale}`);
+      return {
+        id: 0,
+        title: 'About Us',
+        metaTitle: 'About Us',
+        metaDescription: 'About Us',
+        bodyText: [],
+        coverBanner: {
+          url: '',
+          alternativeText: 'Banner not available',
+        },
+      };
+    }
 
     return {
-      id: entry.id,
-      title: entry.title,
-      metaTitle: entry.metaTitle,
-      metaDescription: entry.metaDescription,
+      id: entry.id ?? 0,
+      title: entry.title ?? '',
+      metaTitle: entry.metaTitle ?? '',
+      metaDescription: entry.metaDescription ?? '',
       bodyText: Array.isArray(entry.bodyText) ? entry.bodyText : [],
       coverBanner: {
         url: entry.coverBanner?.url ?? '',
-        alternativeText: entry.coverBanner?.alternativeText ?? '',
+        alternativeText: entry.coverBanner?.alternativeText ?? 'Banner',
       },
     };
   } catch (error) {
     console.error(`About Us fetch error for locale ${locale}:`, error);
-    return null;
+    // Return safe fallback
+    return {
+      id: 0,
+      title: 'About Us',
+      metaTitle: 'About Us',
+      metaDescription: 'About Us',
+      bodyText: [],
+      coverBanner: {
+        url: '',
+        alternativeText: 'Banner not available',
+      },
+    };
   }
 }
 
