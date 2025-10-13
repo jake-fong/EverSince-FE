@@ -2,11 +2,11 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/lib/locale';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
-import AboutUs from './aboutView';
+import AboutUsView from './aboutView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-// Define the type for the data fetched from Strapi
+// Type for About Us data from Strapi
 interface AboutUsData {
   id: number;
   title: string;
@@ -17,12 +17,6 @@ interface AboutUsData {
     url: string;
     alternativeText: string;
   };
-};
-
-interface PageProps {
-  params: Promise<{
-    locale: Locale;
-  }>;
 }
 
 // --- Data Fetching Function ---
@@ -31,34 +25,51 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
     if (!response.ok) {
-      console.error(`Failed to fetch 'About Us' data for locale: ${locale}`);
+      console.error(`Failed to fetch About Us for locale: ${locale}`);
       return null;
     }
-    const data = await response.json();
-    return data.data || null;
+    const json = await response.json();
+    const entry = json?.data;
+
+    if (!entry) return null;
+
+    // Defensive defaults
+    return {
+      id: entry.id ?? 0,
+      title: entry.title ?? '',
+      metaTitle: entry.metaTitle ?? '',
+      metaDescription: entry.metaDescription ?? '',
+      bodyText: Array.isArray(entry.bodyText) ? entry.bodyText : [],
+      coverBanner: {
+        url: entry.coverBanner?.url ?? '',
+        alternativeText: entry.coverBanner?.alternativeText ?? '',
+      },
+    };
   } catch (error) {
-    console.error(`'About Us' fetch error for locale: ${locale}:`, error);
+    console.error(`About Us fetch error for locale ${locale}:`, error);
     return null;
   }
 }
 
-// --- Page Component (Server Component) ---
-export default async function AboutPage({ params }: PageProps) {
-  const { locale } = await params;
+// --- Page Component ---
+interface PageProps {
+  params: { locale: Locale };
+}
+
+export default async function AboutUsPage({ params }: PageProps) {
+  const { locale } = params;
 
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
     getAboutUsData(locale),
   ]);
 
-  // If no data is found for the about page, return a 404
   if (!aboutData) {
-    console.warn(`No 'About Us' data found for locale: ${locale}. Rendering 404 page.`);
     notFound();
   }
 
   return (
-    <AboutUs
+    <AboutUsView
       dictionary={dictionary}
       aboutData={aboutData}
       locale={locale}
