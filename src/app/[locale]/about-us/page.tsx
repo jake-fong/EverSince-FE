@@ -67,6 +67,8 @@ export default async function AboutUsPage({ params }: PageProps) {
     getAboutUsData(locale),
   ]);
 
+  console.log('AboutUs fetch result', aboutData);
+
   if (!aboutData) {
     notFound();
   }
