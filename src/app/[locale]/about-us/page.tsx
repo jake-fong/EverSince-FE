@@ -26,11 +26,11 @@ interface AboutUsData {
   };
 }
 
-interface PageProps {
-  params: {
-    locale: Locale;
-  };
-}
+// interface PageProps {
+//   params: {
+//     locale: Locale;
+//   };
+// }
 
 // --- Data Fetching Function ---
 async function getAboutUsData(locale: Locale): Promise<AboutUsData> {
@@ -65,7 +65,7 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData> {
 }
 
 // --- Page Component ---
-export default async function AboutPage({ params }: PageProps) {
+export default async function AboutPage({ params }: { params: { locale: Locale } }) {
   const { locale } = params;
 
   const [dictionary, aboutData] = await Promise.all([
