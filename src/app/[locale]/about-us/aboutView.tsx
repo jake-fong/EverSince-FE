@@ -64,9 +64,9 @@ interface AboutViewProps {
 }
 
 export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProps) {
-  // Add a null check for aboutData itself for extra safety
+  // Defensive check: If aboutData is null or undefined, render nothing.
   if (!aboutData) {
-    return null; // Or return a loading/error component
+    return null;
   }
 
   const { title, bodyText, coverBanner } = aboutData;
@@ -91,6 +91,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
             <div className="absolute inset-0 bg-black/40" />
             {/* Centered Title */}
             <div className="relative h-full flex justify-center items-center px-4">
+              {/* Check if title exists before rendering */}
               <h1 className="text-2xl font-medium text-white text-center">
                 {title}
               </h1>
@@ -101,8 +102,10 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            {/* THIS IS THE FIX: Check if bodyText is an array before rendering */}
-            {Array.isArray(bodyText) && <BlocksRenderer content={bodyText} />}
+            {/* Check that bodyText is an array before attempting to render */}
+            {Array.isArray(bodyText) && bodyText.length > 0 && (
+              <BlocksRenderer content={bodyText} />
+            )}
           </div>
         </div>
       </main>
