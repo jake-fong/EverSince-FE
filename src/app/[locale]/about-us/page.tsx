@@ -28,6 +28,9 @@ interface PageProps {
 // --- Data Fetching Function ---
 async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
   const apiUrl = `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`;
+
+  console.log('Fetching from:', `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`);
+
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
     if (!response.ok) {
