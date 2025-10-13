@@ -5,12 +5,8 @@ import { BlocksContent } from '@strapi/blocks-react-renderer';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Record<string, string>; // ✅ ESLint-safe type
-}) {
-  const locale: Locale = params.locale as Locale;
+export default async function AboutPage({ params }: { params: Record<string, unknown> }) {
+  const locale = params.locale as Locale;
 
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
