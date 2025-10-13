@@ -77,14 +77,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main>
-        
-
-        {/* Content Section */}
-        <div className="container mx-auto px-4 py-12 sm:py-16">
-          <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            Test
-          </div>
-        </div>
+        Hello
       </main>
       <Footer dictionary={dictionary.footer} locale={locale} />
     </>
