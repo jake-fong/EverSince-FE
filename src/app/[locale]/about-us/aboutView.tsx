@@ -82,10 +82,7 @@ export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProp
         {/* Content Section */}
         <div className="container mx-auto px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            {/* Check that bodyText is an array before attempting to render */}
-            {Array.isArray(bodyText) && bodyText.length > 0 && (
-              <BlocksRenderer content={bodyText} />
-            )}
+            Test
           </div>
         </div>
       </main>
