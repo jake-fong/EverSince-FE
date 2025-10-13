@@ -7,7 +7,7 @@ import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
 
 // Type for About Us data prop
-interface AboutUsData {
+export interface AboutUsData {
   id: number;
   title: string;
   metaTitle: string;
@@ -19,6 +19,7 @@ interface AboutUsData {
   };
 }
 
+// Props for AboutUsView component
 interface AboutUsViewProps {
   aboutData: AboutUsData;
   dictionary: {
@@ -72,11 +73,18 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
+
       <main>
         {/* Cover Banner */}
         {bannerUrl && (
           <div className="relative w-full h-56 md:h-64">
-            <Image src={bannerUrl} alt={bannerAlt} fill className="object-cover" priority />
+            <Image
+              src={bannerUrl}
+              alt={bannerAlt}
+              fill
+              className="object-cover"
+              priority
+            />
             <div className="absolute inset-0 bg-black/40" />
             <div className="relative h-full flex justify-center items-center px-4">
               <h1 className="text-2xl font-medium text-white text-center">{title}</h1>
@@ -86,6 +94,7 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
 
         {/* Content Section */}
         <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
+          <h1 className="sr-only">{title}</h1>
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
             {Array.isArray(bodyText) && bodyText.length > 0 ? (
               <BlocksRenderer content={bodyText} />
@@ -95,6 +104,7 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
           </div>
         </div>
       </main>
+
       <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
