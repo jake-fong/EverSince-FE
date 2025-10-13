@@ -69,50 +69,9 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
   const bannerUrl = coverBanner?.url;
   const bannerAlt = coverBanner?.alternativeText ?? 'About Us Banner';
 
-  // Safe dictionary defaults
-  const safeDictionary = {
-    navigation: dictionary?.navigation ?? {
-      experiences: '',
-      sweepstakes: '',
-      fixed_price: '',
-      categories: '',
-      locations: '',
-      account: '',
-      login: '',
-      logout: '',
-    },
-    cart: dictionary?.cart ?? {
-      shopping_cart: '',
-      your_cart_is_empty: '',
-      apply: '',
-      discount: '',
-      subtotal: '',
-      total: '',
-      checkout: '',
-    },
-    footer: dictionary?.footer ?? {
-      connect_with_us: '',
-      need_help: '',
-      experience: '',
-      experiences: '',
-      sweepstakes: '',
-      fixed_price: '',
-      categories: '',
-      locations: '',
-      aboutUs: '',
-      eversince: '',
-      press: '',
-      impact: '',
-      support: '',
-      privacy: '',
-      termsofuse: '',
-      copyright_notice: '',
-    },
-  };
-
   return (
     <>
-      <Nav dictionary={safeDictionary} locale={locale} />
+      <Nav dictionary={dictionary} locale={locale} />
       <main>
         {/* Cover Banner */}
         {bannerUrl && (
@@ -126,7 +85,7 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
         )}
 
         {/* Content Section */}
-        <div className="container mx-auto px-4 py-12 sm:py-16">
+        <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
             {Array.isArray(bodyText) && bodyText.length > 0 ? (
               <BlocksRenderer content={bodyText} />
@@ -136,7 +95,7 @@ export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsVi
           </div>
         </div>
       </main>
-      <Footer dictionary={safeDictionary.footer} locale={locale} />
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </>
   );
 }

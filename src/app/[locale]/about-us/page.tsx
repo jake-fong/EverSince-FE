@@ -51,7 +51,7 @@ async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
   }
 }
 
-// --- Page Component ---
+// --- Page Component (exactly like Privacy page) ---
 interface PageProps {
   params: { locale: Locale };
 }
