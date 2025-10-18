@@ -1,12 +1,11 @@
-import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/lib/locale';
 import { BlocksContent } from '@strapi/blocks-react-renderer';
-import AboutUs from './aboutView';
+import AboutUsView from './aboutView';
 
 const strapiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-// Define the type for the data fetched from Strapi
+// --- Type for About Us data from Strapi ---
 interface AboutUsData {
   id: number;
   title: string;
@@ -17,9 +16,9 @@ interface AboutUsData {
     url: string;
     alternativeText: string;
   };
-};
+}
 
-
+// --- PageProps interface exactly like Privacy page ---
 interface PageProps {
   params: Promise<{
     locale: Locale;
@@ -27,41 +26,77 @@ interface PageProps {
 }
 
 // --- Data Fetching Function ---
-async function getAboutUsData(locale: Locale): Promise<AboutUsData | null> {
-  // The API endpoint for a single type is typically the plural name
+async function getAboutUsData(locale: Locale): Promise<AboutUsData> {
   const apiUrl = `${strapiUrl}/api/about-us?populate=coverBanner&locale=${locale}`;
   try {
     const response = await fetch(apiUrl, { next: { revalidate: 60 } });
-    if (!response.ok) {
-      console.error("Failed to fetch 'About Us' data.");
-      return null;
+    const json = await response.json();
+    const entry = json?.data;
+
+    // Instead of returning null, return a fallback object
+    if (!entry) {
+      console.warn(`No About Us entry for locale: ${locale}`);
+      return {
+        id: 0,
+        title: 'About Us',
+        metaTitle: 'About Us',
+        metaDescription: 'About Us',
+        bodyText: [],
+        coverBanner: {
+          url: '',
+          alternativeText: 'Banner not available',
+        },
+      };
     }
-    const data = await response.json();
-    return data.data || null; // Single types return a single data object
+
+    return {
+      id: entry.id ?? 0,
+      title: entry.title ?? '',
+      metaTitle: entry.metaTitle ?? '',
+      metaDescription: entry.metaDescription ?? '',
+      bodyText: Array.isArray(entry.bodyText) ? entry.bodyText : [],
+      coverBanner: {
+        url: entry.coverBanner?.url ?? '',
+        alternativeText: entry.coverBanner?.alternativeText ?? 'Banner',
+      },
+    };
   } catch (error) {
-    console.error("'About Us' fetch error:", error);
-    return null;
+    console.error(`About Us fetch error for locale ${locale}:`, error);
+    // Return safe fallback
+    return {
+      id: 0,
+      title: 'About Us',
+      metaTitle: 'About Us',
+      metaDescription: 'About Us',
+      bodyText: [],
+      coverBanner: {
+        url: '',
+        alternativeText: 'Banner not available',
+      },
+    };
   }
 }
 
-// --- Page Component (Server Component) ---
-export default async function AboutPage({ params }: PageProps) {
+// --- Page Component (identical to Privacy page) ---
+export default async function AboutUsPage({ params }: PageProps) {
   const { locale } = await params;
 
-  // Fetch all necessary data in parallel
   const [dictionary, aboutData] = await Promise.all([
     getDictionary(locale),
     getAboutUsData(locale),
   ]);
 
-  // If no data is found for the about page, return a 404
   if (!aboutData) {
-    notFound();
-  }
-
-  // Render the Client Component and pass down the server-fetched data as props
+  console.warn(`About Us data is null for locale: ${locale}`);
   return (
-    <AboutUs
+    <div className="container mx-auto px-4 py-12">
+      <p>About Us content is not available at the moment.</p>
+    </div>
+  );
+}
+
+  return (
+    <AboutUsView
       dictionary={dictionary}
       aboutData={aboutData}
       locale={locale}

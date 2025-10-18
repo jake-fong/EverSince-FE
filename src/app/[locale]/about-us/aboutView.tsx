@@ -6,7 +6,7 @@ import { Locale } from '@/lib/locale';
 import Nav from '@/app/components/navigation/nav';
 import Footer from '@/app/components/footer/footer';
 
-// Define the type for the data passed as a prop
+// Type for About Us data prop
 interface AboutUsData {
   id: number;
   title: string;
@@ -17,9 +17,9 @@ interface AboutUsData {
     url: string;
     alternativeText: string;
   };
-};
+}
 
-interface AboutViewProps {
+interface AboutUsViewProps {
   aboutData: AboutUsData;
   dictionary: {
     navigation: {
@@ -40,7 +40,7 @@ interface AboutViewProps {
       subtotal: string;
       total: string;
       checkout: string;
-    }
+    };
     footer: {
       connect_with_us: string;
       need_help: string;
@@ -63,40 +63,35 @@ interface AboutViewProps {
   locale: Locale;
 }
 
-export default function AboutUs({ aboutData, dictionary, locale }: AboutViewProps) {
+export default function AboutUsView({ aboutData, dictionary, locale }: AboutUsViewProps) {
   const { title, bodyText, coverBanner } = aboutData;
+
   const bannerUrl = coverBanner?.url;
-  const bannerAlt = coverBanner?.alternativeText;
+  const bannerAlt = coverBanner?.alternativeText ?? 'About Us Banner';
 
   return (
     <>
       <Nav dictionary={dictionary} locale={locale} />
       <main>
-        {/* Cover Banner with Overlayed Title */}
+        {/* Cover Banner */}
         {bannerUrl && (
           <div className="relative w-full h-56 md:h-64">
-            <Image
-              src={bannerUrl}
-              alt={bannerAlt || 'About Us Banner'}
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Dark Overlay for Readability */}
+            <Image src={bannerUrl} alt={bannerAlt} fill className="object-cover" priority />
             <div className="absolute inset-0 bg-black/40" />
-            {/* Centered Title */}
             <div className="relative h-full flex justify-center items-center px-4">
-              <h1 className="text-2xl font-medium text-white text-center">
-                {title}
-              </h1>
+              <h1 className="text-2xl font-medium text-white text-center">{title}</h1>
             </div>
           </div>
         )}
 
         {/* Content Section */}
-        <div className="container mx-auto px-4 py-12 sm:py-16">
+        <div className="container mx-auto max-w-4xl px-4 py-12 sm:py-16">
           <div className="prose lg:prose-xl max-w-4xl text-sm font-medium mx-auto">
-            <BlocksRenderer content={bodyText} />
+            {Array.isArray(bodyText) && bodyText.length > 0 ? (
+              <BlocksRenderer content={bodyText} />
+            ) : (
+              <p>No content available.</p>
+            )}
           </div>
         </div>
       </main>
