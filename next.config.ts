@@ -33,16 +33,17 @@ if (isProduction) {
 
 // Define the main Next.js configuration object.
 const nextConfig: NextConfig = {
-  // Assign the conditionally built remotePatterns array to the images configuration.
   images: {
     remotePatterns, // This is now correctly typed
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
-      // Don't bundle these modules on the client.
       config.externals.push('bufferutil', 'utf-8-validate');
     }
     return config;
+  },
+  env: {
+    VERCEL_GIT_COMMIT_MESSAGE: process.env.VERCEL_GIT_COMMIT_MESSAGE,
   },
 };
 

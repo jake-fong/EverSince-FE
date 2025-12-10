@@ -1,0 +1,38 @@
+name: Discord Notification
+
+# Trigger only when Vercel finishes a deployment
+on: [deployment_status]
+
+jobs:
+  notify:
+    # Only run if the deployment finished (Success or Failure)
+    if: |
+      github.event.deployment_status.state == 'success' ||
+      github.event.deployment_status.state == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Commit Message
+        id: get_commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+        run: |
+          # Fetch commit message safely
+          MSG=$(gh api repos/${{ github.repository }}/commits/${{ github.event.deployment.sha }} --jq '.commit.message' || echo "No message available")
+          # Get just the first line
+          CLEAN_MSG=$(echo "$MSG" | head -n 1)
+          echo "message=$CLEAN_MSG" >> "$GITHUB_OUTPUT"
+
+      - name: Send Discord Notification
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          title: "EverSince Deployment ${{ github.event.deployment_status.state == 'success' && 'Success' || 'Failed' }}"
+          description: |
+            **Project:** ${{ github.repository }}
+            **Commit:** ${{ steps.get_commit.outputs.message }}
+            **Status:** ${{ github.event.deployment_status.state }}
+            **Environment:** ${{ github.event.deployment.environment }}
+          # Green for Success, Red for Failure
+          color: ${{ github.event.deployment_status.state == 'success' && '0x28a745' || '0xdc3545' }}
+          url: ${{ github.event.deployment_status.target_url }}
